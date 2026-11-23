@@ -13,7 +13,8 @@
     "lint": "eslint",
     "format": "prettier --write . && eslint --fix",
     "check": "prettier --check .",
-    "deploy": "pnpm run build && wrangler deploy"
+    "deploy": "pnpm run build && wrangler deploy",
+    "add-creator": "node scripts/add-creator.mjs"
   },
   "dependencies": {
     "@ffmpeg/ffmpeg": "0.12.15",

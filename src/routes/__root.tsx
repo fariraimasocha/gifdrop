@@ -1,4 +1,4 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { HeadContent, Scripts, createRootRoute, useLocation } from '@tanstack/react-router'
 import { Toaster } from 'react-hot-toast'
 import { TooltipProvider } from '#/components/ui/tooltip'
 import { PromoBanner, SiteFooter, SiteHeader } from '#/components/site-header'
@@ -61,15 +61,16 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const isPrivate = useLocation({ select: (location) => location.pathname.startsWith('/creator/') })
   return (
     <html lang="en">
       <head>
         <HeadContent />
-        <script
+        {!isPrivate && <script
           defer
           src="https://cloud.umami.is/script.js"
           data-website-id="d3c5d72d-69b2-4445-8fe8-acd10b295b39"
-        />
+        />}
       </head>
       <body>
         <TooltipProvider delayDuration={200}>
@@ -95,7 +96,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           }}
         />
         <Scripts />
-        {CF_BEACON_TOKEN && (
+        {!isPrivate && CF_BEACON_TOKEN && (
           <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })} />
         )}
       </body>

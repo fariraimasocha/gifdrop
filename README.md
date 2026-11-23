@@ -26,3 +26,37 @@ node --experimental-strip-types src/lib/media.test.ts   # link resolver self-che
 node --experimental-strip-types src/lib/downloader.test.ts  # video downloaders self-check
 pnpm run deploy                            # build + wrangler deploy
 ```
+
+## Creator referral stats
+
+Based on FitMyCV’s creator flow:
+
+- Public referral link: `/r/<code>` redirects to the homepage, preserving UTM tags.
+- Private dashboard: `/creator/<code>.<random-token>` shows lifetime visitors and clicks, with copy-link and refresh controls.
+- First-touch attribution: a 30-day, HttpOnly cookie credits the first creator. Repeat openings count as clicks only; another creator’s link does not earn another visitor within that window. Counts estimate browsers, not people. Known bots, previews, prefetches and HEAD requests are excluded.
+- One SQLite-backed Cloudflare Durable Object per creator stores counters persistently. No external database is needed. Deployment applies the `creator-v1` migration.
+- Stats responses are uncached and marked noindex, with no-referrer headers; third-party analytics scripts are omitted on the private page. Anyone holding the stats URL can view it.
+
+One-time production setup:
+
+```bash
+pnpm exec wrangler secret put CREATOR_ADMIN_SECRET
+pnpm run deploy
+```
+
+Choose a long random admin secret. Set the same value as `CREATOR_ADMIN_SECRET` in your shell (keep it out of source control), then create a creator:
+
+```bash
+pnpm add-creator tariro "Tariro M"
+```
+
+This prints both URLs. Repeating a code returns its existing URLs and preserves its name and counters. Only authenticated admin requests can create creators or retrieve their private URLs. For local development set the secret in `.env`, run the app, and set `CREATOR_SITE_URL=http://localhost:3000` when running the command. The local store is separate from production.
+
+To check the referral flow against a local production build (creates test creators only in local storage):
+
+```bash
+pnpm run build
+pnpm exec wrangler dev --config dist/server/wrangler.json --local --port 3012 --var CREATOR_ADMIN_SECRET:local-test-only
+# In another terminal:
+node scripts/test-creators.mjs
+```

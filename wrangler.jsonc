@@ -3,7 +3,9 @@
   "name": "gifdrop",
   "compatibility_date": "2025-09-02",
   "compatibility_flags": ["nodejs_compat"],
-  "main": "@tanstack/react-start/server-entry",
+  "main": "./src/server.ts",
+  "durable_objects": { "bindings": [{ "name": "CREATORS", "class_name": "CreatorStats" }] },
+  "migrations": [{ "tag": "creator-v1", "new_sqlite_classes": ["CreatorStats"] }],
   "observability": { "enabled": true },
   // Serve only on gifdrop.xyz; workers.dev off so Google sees one domain
   "workers_dev": false,

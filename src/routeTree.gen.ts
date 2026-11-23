@@ -23,6 +23,7 @@ import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as ApiVideoFileRouteImport } from './routes/api/video-file'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as CreatorTokenRouteImport } from './routes/creator.$token'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -95,6 +96,11 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CreatorTokenRoute = CreatorTokenRouteImport.update({
+  id: '/creator/$token',
+  path: '/creator/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/creator/$token': typeof CreatorTokenRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRoutesByTo {
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/creator/$token': typeof CreatorTokenRoute
   '/blog': typeof BlogIndexRoute
 }
 export interface FileRoutesById {
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/creator/$token': typeof CreatorTokenRoute
   '/blog/': typeof BlogIndexRoute
 }
 export interface FileRouteTypes {
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/api/video'
     | '/api/video-file'
     | '/blog/$slug'
+    | '/creator/$token'
     | '/blog/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/api/video'
     | '/api/video-file'
     | '/blog/$slug'
+    | '/creator/$token'
     | '/blog'
   id:
     | '__root__'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/api/video'
     | '/api/video-file'
     | '/blog/$slug'
+    | '/creator/$token'
     | '/blog/'
   fileRoutesById: FileRoutesById
 }
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   ApiVideoRoute: typeof ApiVideoRoute
   ApiVideoFileRoute: typeof ApiVideoFileRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  CreatorTokenRoute: typeof CreatorTokenRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
 
@@ -313,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/creator/$token': {
+      id: '/creator/$token'
+      path: '/creator/$token'
+      fullPath: '/creator/$token'
+      preLoaderRoute: typeof CreatorTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiVideoRoute: ApiVideoRoute,
   ApiVideoFileRoute: ApiVideoFileRoute,
   BlogSlugRoute: BlogSlugRoute,
+  CreatorTokenRoute: CreatorTokenRoute,
   BlogIndexRoute: BlogIndexRoute,
 }
 export const routeTree = rootRouteImport
