@@ -71,6 +71,11 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           src="https://cloud.umami.is/script.js"
           data-website-id="d3c5d72d-69b2-4445-8fe8-acd10b295b39"
         />}
+        {!isPrivate && <script
+          defer
+          src="https://open-analytics.farirai.workers.dev/js/script.js"
+          data-website-id="545h701d0z370u05"
+        />}
       </head>
       <body>
         <TooltipProvider delayDuration={200}>
