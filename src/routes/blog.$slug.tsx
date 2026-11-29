@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
+import { GuideRows, cover } from '#/components/blog-guides'
 import { POSTS, getPost } from '#/content/posts'
 import { md } from '#/lib/md'
 import { SITE_URL } from '#/lib/site'
@@ -15,7 +16,7 @@ export const Route = createFileRoute('/blog/$slug')({
     const schema = {
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.date, url, author: { '@type': 'Organization', name: 'gifdrop' } },
+        { '@type': 'BlogPosting', headline: p.title, description: p.description, datePublished: p.date, dateModified: p.updated ?? p.date, url, author: { '@type': 'Organization', name: 'gifdrop' } },
         { '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
       ],
     }
@@ -39,85 +40,47 @@ function PostPage() {
   const p = Route.useLoaderData()
   const more = POSTS.filter((x) => x.slug !== p.slug).slice(0, 3)
   const mins = Math.max(1, Math.round(p.body.split(/\s+/).length / 230))
-  const date = new Date(p.date).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' })
+  const displayDate = p.updated ?? p.date
+  const date = new Date(displayDate).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
+  const [topic] = cover(p)
+  const [intro, ...sections] = p.body.trim().split(/^## /m)
+  const parts = sections.map((section) => {
+    const end = section.indexOf('\n')
+    const title = section.slice(0, end)
+    return { title, body: section.slice(end), id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '') }
+  })
+  const contents = <ul>{parts.map(({ title, id }) => <li key={id}><a href={'#' + id}>{title}</a></li>)}<li><a href="#questions">Questions</a></li></ul>
   return (
-    <main className="mx-auto w-full max-w-[44rem] px-4 pt-10 pb-24 sm:pt-16">
-      <nav aria-label="Breadcrumb" className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-        <Link to="/blog" className="hover:text-foreground">
-          ← Guides
-        </Link>
-      </nav>
-      <h1 className="mt-6 font-display text-[clamp(2.1rem,6vw,3.25rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-balance">{p.title}</h1>
-      <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{p.description}</p>
-      <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 border-y border-border py-3 font-mono text-xs tracking-wider text-muted-foreground uppercase">
-        <span className="font-medium text-foreground">gifdrop</span>
-        <span aria-hidden>·</span>
-        <time dateTime={p.date}>{date}</time>
-        <span aria-hidden>·</span>
-        <span>{mins} min read</span>
-      </p>
-
-      {/* own static content through an escaping renderer (#/lib/md), so innerHTML is safe here */}
-      <article className="prose-post mt-10" dangerouslySetInnerHTML={{ __html: md(p.body) }} />
-
-      {/* bottomless pit: the end of the post is the start of a sticker */}
-      <section className="mt-14 overflow-hidden rounded-2xl bg-foreground p-7 text-background sm:p-9">
-        <p className="font-mono text-xs tracking-wider text-brand uppercase">Try it · 30 seconds</p>
-        <h2 className="mt-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.02em]">Make one now.</h2>
-        <p className="mt-2 text-background/70">Paste a link or pick a clip. Free, no app, no watermark.</p>
-        <Link
-          to="/"
-          hash="make"
-          className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink transition hover:bg-[#7fdcae]"
-        >
-          Make a sticker →
-        </Link>
-      </section>
-
-      <section className="mt-16" aria-labelledby="questions">
-        <h2 id="questions" className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-          Questions
-        </h2>
-        <div className="mt-4 border-t border-border">
-          {p.faq.map(([q, a]) => (
-            <details key={q} className="group border-b border-border py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
-                {q}
-                <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border border-border text-sm transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p className="pt-3 pr-8 leading-relaxed text-muted-foreground">{a}</p>
-            </details>
-          ))}
+    <main className="guide-shell article-shell">
+      <header className="article-heading">
+        <nav aria-label="Breadcrumb"><Link to="/blog">← Sharing guides</Link><span aria-hidden> / </span>{topic}</nav>
+        <h1>{p.title}</h1>
+        <p className="article-deck">{p.description}</p>
+        <div className="article-meta"><img src="/favicon.svg" alt="" width="20" height="20" /><b>gifdrop</b><time dateTime={displayDate}>{p.updated ? 'Updated ' : ''}{date}</time><span>{mins} min read</span></div>
+      </header>
+      <div className="article-layout">
+        <aside className="article-rail">
+          <nav aria-label="Article sections" className="desktop-contents"><h2 className="guide-label">On this page</h2>{contents}</nav>
+          <details className="mobile-contents"><summary>On this page</summary><nav aria-label="Article sections">{contents}</nav></details>
+        </aside>
+        <div className="reading-column">
+          <article className="prose-post">
+            <div className="article-answer" dangerouslySetInnerHTML={{ __html: md(intro) }} />
+            {parts.map(({ title, id, body }) => <section key={id} aria-labelledby={id}><h2 id={id}>{title}</h2><div dangerouslySetInnerHTML={{ __html: md(body) }} /></section>)}
+          </article>
+          <section id="questions" className="guide-faq">
+            <h2>Questions</h2>
+            {p.faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden>+</span></summary><p>{a}</p></details>)}
+          </section>
+          <div className="article-tools">
+            {p.slug === 'send-twitter-x-video-gif-on-whatsapp'
+              ? <Link className="guide-button" to="/twitter-video-downloader">Download an X video <span aria-hidden>→</span></Link>
+              : <Link className="guide-button" to="/" hash="make">Make a sticker <span aria-hidden>→</span></Link>}
+          </div>
         </div>
-      </section>
-
-      <section className="mt-16" aria-labelledby="more">
-        <h2 id="more" className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
-          Keep reading
-        </h2>
-        <ul className="mt-4 grid gap-3">
-          {more.map((x) => (
-            <li key={x.slug}>
-              <Link
-                to="/blog/$slug"
-                params={{ slug: x.slug }}
-                className="group flex items-start justify-between gap-6 rounded-xl border border-border bg-card p-5 transition hover:border-foreground"
-              >
-                <span>
-                  <span className="block font-display text-lg leading-snug font-semibold tracking-[-0.01em]">{x.title}</span>
-                  <span className="mt-1 line-clamp-2 block text-sm text-muted-foreground">{x.description}</span>
-                </span>
-                <span aria-hidden className="mt-1 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-foreground">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      </div>
+      <section className="guide-archive" aria-labelledby="more"><h2 id="more">Keep reading</h2><GuideRows posts={more} /></section>
     </main>
   )
 }

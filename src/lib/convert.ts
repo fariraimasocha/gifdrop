@@ -16,8 +16,8 @@ const LADDER = [
   { side: 256, fps: 8, colors: 48 },
 ]
 
-export type StickerOptions = { start: number; secs: number; side: 512 | 320; crop: boolean }
-export const DEFAULTS: StickerOptions = { start: 0, secs: 3, side: 512, crop: false }
+export type StickerOptions = { start: number; secs: number; side: 512 | 320 | 'custom'; width: number; height: number; border: number; color: string; crop: boolean }
+export const DEFAULTS: StickerOptions = { start: 0, secs: 3, side: 512, width: 512, height: 512, border: 0, color: '#ffffff', crop: false }
 export const MAX_SECS = 4
 
 let ffmpeg: Promise<FFmpeg> | null = null
@@ -42,7 +42,14 @@ export async function toSticker(
   file: File,
   o: StickerOptions = DEFAULTS,
   onStage?: (s: string) => void,
-): Promise<{ file: File; side: number }> {
+): Promise<{ file: File; width: number; height: number }> {
+  const custom = o.side === 'custom'
+  if (custom && ![o.width, o.height].every(n => Number.isInteger(n) && n >= 64 && n <= 512)) {
+    throw new Error('Choose a width and height from 64 to 512 pixels.')
+  }
+  if (!Number.isInteger(o.border) || o.border < 0 || o.border > 24 || !/^#[a-f0-9]{6}$/i.test(o.color)) {
+    throw new Error('Choose a valid border color and a width from 0 to 24 pixels.')
+  }
   onStage?.('Warming up…')
   const f = await load()
   const input = file.type === 'image/gif' ? 'in.gif' : 'in.mp4'
@@ -50,17 +57,23 @@ export async function toSticker(
 
   try {
     let out: Uint8Array | null = null
-    let side: number = o.side
-    for (const [i, a] of LADDER.filter((r) => r.side <= o.side).entries()) {
-      side = a.side
+    let width = o.width
+    let height = o.height
+    const attempts = o.side === 'custom' ? LADDER : LADDER.filter((r) => r.side <= Number(o.side))
+    for (const [i, a] of attempts.entries()) {
+      width = custom ? o.width : a.side
+      height = custom ? o.height : a.side
+      const border = custom ? o.border : Math.round(o.border * a.side / Number(o.side))
+      const w = width - border * 2
+      const h = height - border * 2
       onStage?.(i === 0 ? 'Making your sticker…' : 'Squeezing it for WhatsApp…')
-      // fit = whole clip, padded with transparency; crop = fill the square, trim the edges
+      const scale = `scale=w=${w}:h=${h}:flags=lanczos:force_original_aspect_ratio=`
       const frame = o.crop
-        ? `scale=w=${side}:h=${side}:force_original_aspect_ratio=increase:flags=lanczos,crop=${side}:${side},setsar=1,format=rgba,`
-        : `scale=w=${side}:h=${side}:force_original_aspect_ratio=decrease:flags=lanczos,setsar=1,format=rgba,` +
-          `pad=w=${side}:h=${side}:x=-1:y=-1:color=black@0,`
+        ? `${scale}increase,format=rgba,crop=${w}:${h},`
+        : `${scale}decrease,format=rgba,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2:color=black@0,`
+      const edge = border ? `pad=${width}:${height}:${border}:${border}:color=0x${o.color.slice(1)},` : ''
       const vf =
-        `fps=${a.fps},${frame}split[a][b];` +
+        `fps=${a.fps},${frame}${edge}setsar=1,split[a][b];` +
         `[a]palettegen=max_colors=${a.colors}:reserve_transparent=1:stats_mode=diff[p];` +
         `[b][p]paletteuse=dither=none:alpha_threshold=128:diff_mode=rectangle`
       const code = await f.exec(['-ss', String(o.start), '-t', String(o.secs), '-i', input, '-vf', vf, '-loop', '0', '-an', '-y', 'out.gif'])
@@ -68,7 +81,7 @@ export async function toSticker(
       out = (await f.readFile('out.gif')) as Uint8Array
       if (out.byteLength <= TARGET) break
     }
-    return { file: new File([out!.slice()], `gifdrop-sticker-${Date.now()}.gif`, { type: 'image/gif' }), side }
+    return { file: new File([out!.slice()], `gifdrop-sticker-${Date.now()}.gif`, { type: 'image/gif' }), width, height }
   } finally {
     await f.deleteFile(input).catch(() => {})
     await f.deleteFile('out.gif').catch(() => {})

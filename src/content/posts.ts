@@ -5,330 +5,313 @@ export type Post = {
   title: string
   description: string
   date: string
+  updated?: string
   body: string
   faq: [string, string][]
 }
 
 export const POSTS: Post[] = [
   {
-    slug: 'gif-to-whatsapp-sticker',
-    title: 'How to Turn Any GIF Into a WhatsApp Sticker (iPhone & Android)',
+    slug: 'send-twitter-x-video-gif-on-whatsapp',
+    title: 'How do I send a video or GIF from X to WhatsApp?',
     description:
-      'Turn any GIF into an animated WhatsApp sticker in under a minute. No app, no sign-up: make it square and small, copy it, paste it in a chat.',
-    date: '2026-11-18',
+      'Send a Twitter video that plays inside a WhatsApp chat, share the original X post, or turn a few seconds into a GIF or sticker on iPhone and Android.',
+    date: '2026-11-29',
+    updated: '2026-11-29',
     body: `
-**Short answer:** open [gifdrop](/), drop in the GIF (or paste its link), tap **Make a sticker**, then press and hold the result, tap **Copy image**, and paste it into a WhatsApp chat. WhatsApp shows a **Custom sticker** preview. Send it, tap it, and save it to Favorites so it lives in your sticker tray.
+To send the actual video, copy the X post link, save its MP4, then attach that file in WhatsApp. Your friend can play it in the chat without opening X. If you want them to read the replies or see who posted it, paste the post link into the chat instead.
 
-That's the whole thing. The rest of this post explains why most GIFs don't become stickers on their own, so you can fix it when one refuses.
+## How do I send the video without the Twitter link?
 
-## Why a normal GIF doesn't become a sticker
+1. Open the post containing the video on X. Tap **Share** and copy the link. Look for **/status/** followed by a number in the address.
+2. Open the [X video downloader](/twitter-video-downloader), paste the post link and load it. For a post with several videos, find the one you want in the results. Pick an MP4 and tap **Download**.
+3. **On iPhone**, open the download in Files. Use **Share**, then **Save Video** to put it in Photos. **On Android**, look in Downloads. You can also open the saved video and use your phone’s share menu to choose WhatsApp.
+4. Open the WhatsApp chat, choose the saved video from the attachment or photo picker, play the preview, then send. If the sound is the punchline, check the speaker control before sending.
 
-WhatsApp treats GIFs and stickers as two different things. A GIF is a message: it gets a grey box, a GIF badge and sits in a bubble. A sticker floats on its own with no background. When you paste an image, WhatsApp decides which one you get based on the file itself:
+If X offers **Download video** for that post, you can save it there and go straight to the attachment step. Availability depends on the account and the post. [X’s video download guidance](https://help.x.com/en/using-x/x-videos).
 
-- **Shape.** Stickers are square. A wide or tall GIF looks wrong unless it's padded to a square.
-- **Transparency.** Stickers have no background. The padding has to be see-through, not black or white.
-- **Size.** Animated stickers have to stay small. Big files get sent as a regular GIF instead.
+## What if the post says GIF?
 
-gifdrop handles all three on your phone: it fits the clip in a 512 × 512 square, pads the sides with transparent pixels, and shrinks the file until it's small enough.
+The download can still end in **.mp4**. Attach it as a video if all you need is for your friend to see it move. For a short looping GIF, load the post in gifdrop, select up to four seconds, tap **Make a sticker**, then **Download GIF**. To send it in GIF mode, you can also select the short video in WhatsApp and tap **GIF** if that option appears in the media preview. [Step-by-step X GIF guide](/blog/twitter-gif-to-whatsapp-sticker).
 
-## Step by step
+## How do I save the reaction as a sticker?
 
-1. **Get the GIF.** Save it from GIPHY or Tenor, or just copy the link. X (Twitter) GIFs work from the post link too.
-2. **Open gifdrop** in Safari or Chrome on your phone. Paste the link, or tap the drop area and pick the file.
-3. **Pick the moment.** Choose up to 4 seconds. Shorter clips are smaller and loop better.
-4. **Choose framing.** *Fit entire clip* keeps everything with transparent edges. *Square crop* fills the square and trims the sides.
-5. **Tap Make a sticker.** The conversion runs in your browser. Nothing is uploaded.
-6. **Copy it.** Press and hold the animation and tap **Copy image**.
-7. **Paste in WhatsApp.** Open any chat, hold the message box, tap **Paste**. You should see **Custom sticker** above the preview. Send.
-8. **Keep it.** Tap the sticker you just sent and choose **Add to Favorites**.
+Load the post in gifdrop, trim to the gesture, and tap **Make a sticker**. Hold the finished animation and choose **Copy image**, then paste it in a WhatsApp chat. If the preview says **Custom sticker**, send it and tap it to add it to Favorites. [Make a sticker from an X video](/blog/twitter-video-to-whatsapp-sticker).
 
-## If it sends as a GIF instead
+## How do I share the original post?
 
-The file was too big for WhatsApp to treat as a sticker. Go back, choose **Compact (320 × 320)** or a shorter clip, make it again, copy and paste again. We wrote a full guide on [why WhatsApp sends stickers as GIFs](/blog/whatsapp-sticker-sent-as-gif).
+Tap **Share** on the X post. Choose WhatsApp if it appears, or copy the link and paste it into your chat. This keeps the caption and conversation a tap away. People opening a protected post still need access on X. [X’s WhatsApp sharing guide](https://help.x.com/en/using-x/whatsapp-share).
 `,
     faq: [
-      ['Do I need an app to turn a GIF into a WhatsApp sticker?', 'No. gifdrop runs in your phone’s browser. You copy the finished sticker and paste it straight into a WhatsApp chat.'],
-      ['Does this work on WhatsApp Web?', 'No. Pasting an image as a custom sticker only works in the WhatsApp mobile app on iPhone and Android.'],
-      ['Will the sticker stay animated?', 'Yes, as long as you copy it by pressing and holding the animation and tapping Copy image. Screenshots and photo edits freeze it.'],
+      ['Why does WhatsApp only show a Twitter link?', 'Copy link puts the post address on your clipboard. To share the media itself, download the MP4 and select the saved file in the chat.'],
+      ['Can I send the video to someone who doesn’t use X?', 'Yes. Send the saved MP4 as a WhatsApp video attachment so they can play it inside the chat.'],
+      ['What if the downloader can’t find the video?', 'Open the link and check that it points to the original public post with moving media. If the post is unavailable, use a copy you already have or ask the creator to share the file.'],
+    ],
+  },
+  {
+    slug: 'twitter-video-to-whatsapp-sticker',
+    title: 'How to Turn a Twitter (X) Video Into a WhatsApp Sticker',
+    description:
+      'Start with a public X post, trim the video to one reaction, and copy the animated sticker into a WhatsApp chat on your phone.',
+    date: '2026-11-29',
+    updated: '2026-11-29',
+    body: `
+Copy the link to the X post that contains the video and open [gifdrop](/) on your phone. Load the link, trim the video to the reaction you want, then tap **Make a sticker**. Copy the finished animation and paste it into WhatsApp.
+
+If you want the whole video with sound, follow [how to send an X video in WhatsApp](/blog/send-twitter-x-video-gif-on-whatsapp). For a reaction you can keep in your sticker tray, start here.
+
+## Which Twitter link do I copy?
+
+1. Open the post with the video on X (Twitter). Tap the share icon and copy the link to the post. A post address looks like **x.com/username/status/123456789**. If someone quoted the video, open the original post first.
+2. In gifdrop, paste the link into **Paste a video or GIF link**. If you paste by hand, tap the arrow to load the clip.
+3. Drag the trim window to the moment you want. Drag its edges to select up to four seconds. For a double take, start just before the person turns and end when their expression settles. The sticker plays silently.
+4. Check the framing. **Square crop** works well for a face in the middle of a wide shot. If two people exchange a glance from opposite sides of the frame, **Fit entire clip** keeps both in view.
+
+## Send the reaction in WhatsApp
+
+Tap **Make a sticker**. Press and hold the finished animation and choose **Copy image**. Open the WhatsApp chat, hold the message field, and tap **Paste**. When the preview says **Custom sticker**, send it. To use it in another chat later, tap the sent sticker and add it to Favorites.
+
+## If the X link won’t load
+
+Check that the link opens the post with the original video. A profile link gives gifdrop no clip to load, and a protected post can require a login. If the post has several clips and the editor picks a different one, use the [X video downloader](/twitter-video-downloader) to select the MP4 you want. If you already have the video saved on your phone, pick the file in gifdrop and use the same trim and framing controls.
+`,
+    faq: [
+      ['Do I have to download the Twitter video first?', 'For a public post that gifdrop can load, the post link is enough. You can also start with a saved video file.'],
+      ['What if WhatsApp previews my clip as a GIF?', 'Return to gifdrop, shorten the selection to one gesture, and choose Compact. Make the sticker again and copy the new animation.'],
+    ],
+  },
+  {
+    slug: 'gif-to-whatsapp-sticker',
+    title: 'How to Convert a GIF to a WhatsApp Sticker on Your Phone',
+    description:
+      'Make an animated WhatsApp sticker from a saved GIF or a GIF link. Choose the framing, copy the moving image, and save it to Favorites.',
+    date: '2026-11-18',
+    updated: '2026-11-29',
+    body: `
+Open [gifdrop](/) on your phone, choose your GIF, and tap **Make a sticker**. Press and hold the finished animation, choose **Copy image**, then paste it into a WhatsApp chat. Look for **Custom sticker** in the preview before you send.
+
+## Choose your GIF and frame the loop
+
+1. If the GIF is saved on your phone, tap the file picker and select it. If you found it on GIPHY, open the individual GIF and copy its share link. Paste that address into the link field and tap the arrow to load it.
+2. Watch the opening of the GIF. For a GIF file, gifdrop uses up to the first four seconds. If your favorite moment happens later, trim the GIF before opening it here.
+3. Choose **Fit entire clip** if the GIF has a caption near the edge. This keeps the words in frame and pads the spare space with transparency. For a close-up reaction, try **Square crop** and check that the face stays in view.
+4. Tap **Make a sticker** and wait for the finished animation to appear.
+
+## Copy it into a chat and keep it
+
+Press and hold the moving image itself and tap **Copy image**. Open WhatsApp on your phone, press and hold the message field, and tap **Paste**. Once you see the **Custom sticker** preview, send it. Tap the sticker in the conversation and choose **Add to Favorites** to find it in your sticker tray next time.
+
+## Why did the animation stop moving?
+
+Play the result on gifdrop first. If it moves there, open the page in your phone’s browser, hold the moving image itself, and copy it again. A screenshot only captures one frame. If the original file is already still, start again from the GIF’s page.
+
+If the preview shows a regular GIF, go back to gifdrop and remake it at **Compact** quality. Copy the new animation and try pasting again. [More fixes for stickers that send as GIFs](/blog/whatsapp-sticker-sent-as-gif).
+`,
+    faq: [
+      ['Can I keep the whole GIF in the square?', 'Yes. Choose Fit entire clip to keep the full frame. Square crop trims the outer edges of a wide or tall GIF. Both options use up to the first four seconds.'],
+      ['Can I use a GIF I found on X?', 'Yes. Paste the link to the individual X post. When its animation loads as a video, you can move the trim window to the reaction you want.'],
     ],
   },
   {
     slug: 'how-to-make-animated-whatsapp-stickers',
-    title: 'How to Make Animated WhatsApp Stickers From Any Video',
+    title: 'How do I make an animated WhatsApp sticker from a video?',
     description:
-      'Make animated WhatsApp stickers from videos, GIFs, TikToks or Reels. Free, in your browser, no sticker-maker app and no watermark.',
+      'Turn a saved video into a moving WhatsApp sticker. Pick the start and end of the reaction, frame it for a chat, then copy the loop and save it to Favorites.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** pick a video or GIF, cut it to 4 seconds or less, make it a small square with a transparent background, then copy and paste it into WhatsApp. [gifdrop](/) does the cutting, squaring and shrinking for you in the browser.
+Open [gifdrop](/) on your phone and choose a saved MP4. Drag the trim window to the part you want, tap **Make a sticker**, and copy the moving image. Paste it into a WhatsApp chat and check for the **Custom sticker** preview before sending.
 
-## What makes a sticker animated
+## Which part of my video should I use?
 
-An animated WhatsApp sticker is just a short, looping, square image with a transparent background and a small file size. You don't need a sticker pack, a developer account or a special app to send one. You need the file to look right to WhatsApp. (The exact limits are in our [sticker size guide](/blog/whatsapp-sticker-size-requirements).)
+Think of the exact reply you want to send. For a dog raising one eyebrow, start just before the eyebrow lifts and end after it settles. A one-second look can say more in a chat than the four seconds of someone calling the dog beforehand.
 
-## The fastest way: from any clip
+1. Drag the whole trim window to find the moment, then drag its edges to adjust the length. gifdrop accepts up to four seconds.
+2. Try **Square crop** for a face in the center. Choose **Fit entire clip** for two people at opposite edges or a caption you need to read.
+3. Make the sticker and watch one full loop. If the first frame gives away the punchline, go back and move the start a little earlier.
 
-1. Open [gifdrop](/) on your phone.
-2. Paste a link from X, TikTok, Instagram, GIPHY or Tenor, or pick a video from your camera roll.
-3. Drag to the best moment. One to three seconds is the sweet spot: long enough to read, short enough to loop.
-4. Pick **High** quality for most clips. Pick **Compact** for busy camera footage, which compresses badly.
-5. Tap **Make a sticker**, then press and hold the result and tap **Copy image**.
-6. Paste into any WhatsApp chat and send. Tap it and **Add to Favorites** to keep it.
+## How do I save it for another conversation?
 
-## Picking a clip that works as a sticker
+Press and hold the finished animation, choose **Copy image**, and paste into the WhatsApp message field. Send the sticker preview, tap the sent sticker, and add it to Favorites. If you get a GIF bubble, try [these preview checks](/blog/whatsapp-sticker-sent-as-gif).
 
-The best stickers are reactions. Something that reads in one glance, even at thumbnail size:
-
-- **One subject, big in frame.** A face or an animal filling the square beats a wide crowd shot.
-- **A clear action.** A nod, a shrug, a jump, a slow blink. Avoid clips where the joke is in the audio. Stickers are silent.
-- **A natural loop.** Clips that end close to where they start loop smoothly. Start on the movement, not before it.
-- **Little camera shake.** Shaky footage changes every pixel every frame, which makes the file huge.
-
-## Making a full sticker pack instead
-
-If you want a named pack of 3 to 30 stickers that friends can install, you need a sticker-maker app or WhatsApp's developer sample app, because packs have extra rules (a tray icon, a minimum count, a publisher name). For sending a reaction today, copy and paste is faster and needs nothing installed.
+Working from a public post? Start with the instructions for [X videos](/blog/twitter-video-to-whatsapp-sticker), [TikToks](/blog/tiktok-to-whatsapp-sticker), or [Instagram Reels](/blog/instagram-reel-to-whatsapp-sticker).
 `,
     faq: [
-      ['How long can an animated WhatsApp sticker be?', 'Keep it short. gifdrop caps clips at 4 seconds because longer clips rarely fit WhatsApp’s size limit for stickers.'],
-      ['Can I make a sticker with sound?', 'No. WhatsApp stickers are silent. If the joke depends on audio, send the clip as a video instead.'],
-      ['Is there a watermark?', 'No. gifdrop is free and adds no watermark.'],
+      ['Can I keep the original sound?', 'gifdrop makes silent animated loops. Send the original video attachment when the words or music matter.'],
+      ['Can I use a GIF from my phone?', 'Yes. Pick the GIF in the same file picker. GIF files use up to the first four seconds, while videos have a movable trim window.'],
     ],
   },
   {
     slug: 'tiktok-to-whatsapp-sticker',
-    title: 'How to Turn a TikTok Into a WhatsApp Sticker',
+    title: 'How do I turn a TikTok into a WhatsApp sticker?',
     description:
-      'Copy a TikTok link, paste it into gifdrop, keep the best 4 seconds and paste it into WhatsApp as an animated sticker. No downloads, no watermark.',
+      'Use a public TikTok link or a saved video to make a WhatsApp reaction sticker. Trim a gesture, keep the caption in frame, and save it to your sticker tray.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** in TikTok tap **Share → Copy link**. Open [gifdrop's TikTok page](/tiktok), tap **Paste**, choose the best few seconds, tap **Make a sticker**, then press and hold the animation, **Copy image**, and paste it into a WhatsApp chat.
+On TikTok, open the video, tap **Share**, and choose **Copy link**. Load it in the [TikTok sticker maker](/tiktok). Pick a short reaction, tap **Make a sticker**, and copy the animation into WhatsApp.
 
-## Step by step
+## How do I keep the caption and the reaction?
 
-1. **Copy the link.** On the TikTok, tap the share arrow, then **Copy link**.
-2. **Paste it into gifdrop.** Open [gifdrop.xyz/tiktok](/tiktok) and tap **Paste**. The clip loads in a few seconds.
-3. **Trim it.** TikToks are long and stickers are short. Drag to the moment with the reaction and pick a length from 1 to 4 seconds.
-4. **Frame it.** Most TikToks are tall. *Fit entire clip* keeps the whole frame with transparent sides. *Square crop* zooms in on the middle, which is usually where the face is.
-5. **Make, copy, paste.** Tap **Make a sticker**, hold the result, tap **Copy image**, open WhatsApp and paste.
+1. Drag the trim window to the beat where the expression changes. Watch the loop with the sound off. If the joke needs the last line of dialogue, consider sending the video.
+2. Try **Fit entire clip** when the caption stretches across the screen. Try **Square crop** when the face is in the middle and the empty space above it makes it hard to see.
+3. Tap **Make a sticker**. Hold the finished animation and choose **Copy image**. Paste into a WhatsApp chat and look for **Custom sticker**. Send it and tap it to add it to Favorites.
 
-## Tips for TikTok clips
+## What if the TikTok link won’t load?
 
-- **Square crop is usually better.** A tall clip shrunk into a square leaves a thin strip in the middle. Cropping keeps the subject big.
-- **Skip the captions.** On-screen text gets tiny at sticker size. Pick a moment without it if you can.
-- **Choose Compact for busy videos.** Fast cuts, filters and confetti make big files. Compact keeps it under WhatsApp's sticker limit.
+Open the link to check it leads to a public video. A profile or a photo slideshow gives the converter no video clip to trim. If you have a saved MP4, pick it from your phone in gifdrop. TikTok also offers **Share → Save video** when the creator allows downloads. [TikTok’s download instructions](https://support.tiktok.com/en/using-tiktok/exploring-videos/video-downloads).
 
-## Private or removed TikToks
-
-gifdrop can only fetch public videos. If a link doesn't load, the video is probably private, age-restricted or deleted. Save the video to your phone (if the creator allows downloads) and pick the file instead.
+For the full dance or dialogue, save the MP4 with the [TikTok video downloader](/tiktok-video-downloader) and attach it in WhatsApp.
 `,
     faq: [
-      ['Do I need to download the TikTok first?', 'No. Paste the TikTok link and gifdrop fetches the public video for you.'],
-      ['Why is my TikTok sticker so small in the middle?', 'TikToks are tall. Switch Framing to Square crop to fill the sticker.'],
-      ['Is it legal to make stickers from TikToks?', 'Making a sticker for a private chat is personal use. Don’t sell or republish other people’s videos.'],
+      ['Can I use a TikTok that’s already in my gallery?', 'Yes. Open the sticker maker and choose the saved MP4. You can skip copying the post link.'],
+      ['Why does the person look tiny in my sticker?', 'Fitting a tall video into a square can leave a narrow image. Try Square crop and check that the face and any important words stay visible.'],
     ],
   },
   {
     slug: 'instagram-reel-to-whatsapp-sticker',
-    title: 'How to Turn an Instagram Reel Into a WhatsApp Sticker',
+    title: 'How do I turn an Instagram Reel into a WhatsApp sticker?',
     description:
-      'Turn the best moment of an Instagram Reel into an animated WhatsApp sticker. Paste the link, trim, copy, paste. Free and no app.',
+      'Copy a public Instagram Reel link or choose a saved MP4, then trim and frame the reaction for WhatsApp. Here’s what to do if the Reel won’t load.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** in Instagram tap **Share → Copy link** on the Reel. Paste it into [gifdrop's Instagram page](/instagram), pick up to 4 seconds, tap **Make a sticker**, then hold the animation, tap **Copy image** and paste it into WhatsApp.
+Open the Reel, tap the share icon and choose **Copy link**. Paste the link into the [Instagram sticker maker](/instagram), select up to four seconds and tap **Make a sticker**. Hold the result, copy the image and paste it into your WhatsApp chat.
 
-## Step by step
+## How do I pick a frame that works in a chat?
 
-1. **Copy the Reel link.** Tap the paper-plane icon under the Reel, then **Copy link**.
-2. **Paste it into gifdrop.** Open [the Instagram page](/instagram) and tap **Paste**.
-3. **Keep the best bit.** Drag to the reaction you want. Two seconds is plenty for most.
-4. **Pick Square crop.** Reels are tall. Cropping keeps faces big.
-5. **Make, copy, paste.** Tap **Make a sticker**, press and hold the result, **Copy image**, then paste into any WhatsApp chat.
+A Reel can fill your phone screen while the sticker is only a small square in a conversation. For a reaction shot, start the trim window when the person looks up. Choose **Square crop** and watch the preview through the end of the gesture. If their face moves out of the square, choose **Fit entire clip**. That also keeps subtitles near the bottom visible.
 
-## When the link won't load
+## Why won’t my Instagram link open in the converter?
 
-Instagram limits what can be fetched from outside the app. Links from **private accounts** will never work, and some public Reels are blocked too. If a link fails:
+Open the Reel itself and copy its link again. A profile address points to a collection of posts. gifdrop needs the address of one Reel or video post. Private or unavailable Reels may open for you while signed in and still be inaccessible to the converter. If you have your own saved MP4, choose it in the file picker and continue from the trim screen.
 
-1. Save the Reel to your phone, or use your phone's screen recorder while the Reel plays.
-2. Open [gifdrop](/), tap the drop area and pick the video.
-3. Trim off the start and end of the recording and carry on as normal.
+## How do I send the whole Reel with its audio?
 
-## Getting a clean sticker from a Reel
-
-- **Avoid the overlay.** Instagram puts the username, caption and buttons over the bottom of the video. Pick a moment where the subject is in the top two-thirds, then use Square crop.
-- **Short loops win.** One gesture, looped, reads better than a whole scene.
+For an accessible public Reel, use the [Instagram video downloader](/instagram-video-downloader) and attach the saved video to your chat. For a reusable silent reaction, copy the animation from the sticker maker. Look for **Custom sticker** in WhatsApp, send it, then tap it to save to Favorites.
 `,
     faq: [
-      ['Can I make a sticker from a private Instagram account?', 'Not from the link. Screen-record the Reel on your phone and upload the recording instead.'],
-      ['Does gifdrop post anything to my Instagram?', 'No. It never asks you to log in to Instagram and only reads the public video.'],
+      ['Can I use my own Reel before I post it?', 'Yes. If you have the exported MP4 on your phone, choose the file directly in gifdrop.'],
+      ['Can I remove text that is already part of the Reel?', 'The editor can crop edges. Text over the subject remains in the clip. Use your original video before captions were added if you have it.'],
     ],
   },
   {
     slug: 'twitter-gif-to-whatsapp-sticker',
-    title: 'X (Twitter) GIF Not Working in WhatsApp? Here’s the Fix',
+    title: 'How do I send a GIF from Twitter (X) in WhatsApp?',
     description:
-      'GIFs saved from X arrive as videos, so they never become WhatsApp stickers. Paste the post link into gifdrop to get a real sticker instead.',
+      'An X GIF can download as an MP4. Send the animation in a chat, save a looping GIF, or copy it into WhatsApp as a sticker you can use again.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** GIFs on X aren't actually GIFs. They're short MP4 videos, so when you save or share one, WhatsApp gets a video, not a sticker. Copy the post link, paste it into [gifdrop](/), tap **Make a sticker**, and you get a real animated sticker you can copy into any chat.
+That reaction labeled **GIF** on X may download as an MP4. The movement is still there. To send it in WhatsApp, copy the post link, open the [X downloader](/twitter-video-downloader), and save the file. Select it from the media picker in your chat. If WhatsApp offers **GIF** in the preview, tap it to send the clip as a loop.
 
-## Why X GIFs break
+## How do I get an actual GIF file?
 
-When you upload a GIF to X, X converts it to an MP4 video to save bandwidth. It plays like a GIF on the site (silent, looping, autoplay), but the file underneath is a video. That's why:
+1. Copy the link to the individual post on X and load it in [gifdrop](/).
+2. When the editor shows a video timeline, drag the window to the reaction. Keep up to four seconds. Choose **Fit entire clip** if you need to keep words at the edges.
+3. Tap **Make a sticker**, then **Download GIF** under the finished animation. You now have a square, silent .gif file to reuse.
 
-- **Save** gives you a video in your camera roll, not a GIF.
-- **Share to WhatsApp** sends a link or a video bubble.
-- **WhatsApp's own sticker tools** don't see it as animated.
+## How do I get it into my sticker tray?
 
-## The fix
+Press and hold the finished animation in your phone’s browser and choose **Copy image**. In WhatsApp, hold the message field and paste. If you see **Custom sticker**, send it, tap the sent sticker and add it to Favorites.
 
-1. On the post, tap **Share → Copy link**.
-2. Open [gifdrop](/) and tap **Paste**.
-3. Pick the bit you want (up to 4 seconds), then tap **Make a sticker**.
-4. Press and hold the result, tap **Copy image**, and paste into a WhatsApp chat. Look for **Custom sticker** and send.
-
-gifdrop turns the MP4 back into a small, square, transparent GIF, which is the format WhatsApp accepts as a sticker.
-
-## Still sending as a GIF?
-
-That means the file is still too big for a sticker. Remake it at **Compact** size or with a shorter clip. More in [why WhatsApp sends stickers as GIFs](/blog/whatsapp-sticker-sent-as-gif).
+If the preview is a still image or a GIF bubble, check [why a sticker sends as a GIF](/blog/whatsapp-sticker-sent-as-gif). If you want the whole clip, including any original audio, follow [how to send an X video to WhatsApp](/blog/send-twitter-x-video-gif-on-whatsapp).
 `,
     faq: [
-      ['Why does a GIF from X save as a video?', 'X stores every GIF as an MP4 video. Saving it gives you the video, not a GIF file.'],
-      ['Do I need an X account?', 'No. Paste the link of any public post.'],
+      ['Do I need to change the filename from .mp4 to .gif?', 'Changing the extension leaves the underlying video untouched. Play the MP4 as it is, or convert it and use Download GIF for a GIF file.'],
+      ['Why did my friend get a link when I shared the GIF?', 'Sharing the post sends its address. Attach the saved media in WhatsApp to let your friend play it in the chat.'],
     ],
   },
   {
     slug: 'whatsapp-sticker-sent-as-gif',
-    title: 'Why Does WhatsApp Send My Sticker as a GIF? (And How to Fix It)',
+    title: 'Why does my WhatsApp sticker send as a GIF or a photo?',
     description:
-      'WhatsApp sends your sticker as a GIF when the file is too big, not square, or has a solid background. Here’s how to fix each one.',
+      'Check what WhatsApp previews when you paste a reaction. Fix a copied link, a still frame, or a large animated GIF and try sending the sticker again.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** WhatsApp only treats a pasted image as a sticker when it's small enough. If it's too big, it sends a regular GIF. Make it again with a **shorter clip** or **Compact (320 × 320)** quality in [gifdrop](/), copy it again and paste again.
+Look at the preview before you send. If it says **Custom sticker**, send it and tap it to save to Favorites. If you see a web address, a still photo, or a GIF preview, the next step depends on what made it onto your clipboard.
 
-## How to tell which one you got
+## I pasted a link or a still photo
 
-- **Sticker:** before you send, the preview says **Custom sticker**. Once sent, it floats with no bubble and no background.
-- **GIF:** the preview has a GIF badge or an edit-as-GIF option, and once sent it sits in a grey message bubble.
+Go back to the finished sticker in gifdrop and watch it move. Press and hold the **animation itself**, choose **Copy image**, then paste into the message field in the WhatsApp mobile app. Copying the browser address shares the page. Taking a screenshot captures a single frame.
 
-## The causes, most common first
+If the copy option is missing inside X or Instagram’s in-app browser, open gifdrop in Safari or Chrome on your phone and try again.
 
-### 1. The file is too big
+## The animation moves, but WhatsApp calls it a GIF
 
-Animated stickers have a tight size limit, about 500 KB. Long clips, big dimensions and busy footage (camera shake, confetti, fast cuts) all make the file bigger.
+Return to the result and tap **Make it again in Compact or shorter**. Select **Compact**. For a video, shorten the selection to a single gesture. For a GIF file, choose a shorter source loop if needed. Make it again, copy the new result and check the preview.
 
-**Fix:** pick 1 to 2 seconds instead of 4, choose **Compact**, and avoid shaky footage. gifdrop already shrinks automatically and shows the final size under the sticker, so you can see it.
+The result displays its dimensions and file size. A busy shot can stay large even after shrinking. A second of someone nodding against a plain wall usually compresses better than a crowd waving flags. WhatsApp’s published file limits cover sticker packs. The paste preview is the check for this workflow. [Sticker sizes and formats explained](/blog/whatsapp-sticker-size-requirements).
 
-### 2. You copied the wrong thing
+## I just want my friend to see the animation
 
-Copying a link or sharing the file sends whatever the share sheet picks, often a GIF or video.
-
-**Fix:** press and hold the **animation itself** and tap **Copy image**. Then paste in the message box.
-
-### 3. You're on WhatsApp Web or desktop
-
-Custom stickers from paste only work in the mobile app.
-
-**Fix:** do it on your phone.
-
-### 4. Your browser copies a still
-
-Some in-app browsers (inside Instagram, TikTok or X) copy a flat image or nothing at all.
-
-**Fix:** open the page in Safari or Chrome itself, then copy again.
-
-## Quick checklist
-
-- Clip is 2 seconds or less
-- Compact quality
-- Copied with press-and-hold → Copy image
-- Pasted in the WhatsApp phone app
-- Preview says **Custom sticker** before you send
+A GIF preview is fine for that. If the original was an X video and you want to keep its full length or audio, [send the video as a WhatsApp attachment](/blog/send-twitter-x-video-gif-on-whatsapp).
 `,
     faq: [
-      ['What is the WhatsApp sticker size limit?', 'Animated stickers must be under roughly 500 KB and 512 × 512 pixels. Static stickers have a lower limit of about 100 KB.'],
-      ['Why does my sticker have a black background?', 'The source had no transparency. Use Fit entire clip in gifdrop, which pads the sides with transparent pixels.'],
+      ['Why is the background still visible?', 'Fit entire clip adds transparent padding around the source. A wall or colored background already in the footage stays visible.'],
+      ['Will downloading the GIF put it in my sticker tray?', 'Download GIF saves a file. To keep a sticker in WhatsApp, send it using the sticker preview, tap the sent sticker and add it to Favorites.'],
     ],
   },
   {
     slug: 'whatsapp-sticker-size-requirements',
-    title: 'WhatsApp Sticker Size Requirements (Animated & Static)',
+    title: 'What size should an animated WhatsApp sticker be?',
     description:
-      'Exact WhatsApp sticker requirements: 512 × 512 px, under 100 KB static or 500 KB animated, transparent background, and the rules for sticker packs.',
+      'Check the dimensions, file size and duration for WhatsApp sticker packs, plus the settings to try when a GIF pasted into a chat previews as a regular GIF.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** a WhatsApp sticker is **512 × 512 pixels**, has a **transparent background**, and stays under **100 KB** if static or **500 KB** if animated. Animations loop and should be short. [gifdrop](/) outputs files that meet these limits automatically.
+For an animated WebP in a third-party WhatsApp sticker pack, use a **512 × 512 pixel** canvas, keep the file within **500 KB**, and keep the animation to **10 seconds or less**. If you are copying a gifdrop reaction into one chat, the practical check is whether WhatsApp offers the **Custom sticker** preview. [WhatsApp’s sticker pack documentation](https://github.com/WhatsApp/stickers/blob/main/Android/README.md).
 
-## The numbers
+## What are the limits for a sticker pack?
 
-- **Dimensions:** exactly 512 × 512 pixels. Non-square images need transparent padding.
-- **Static sticker:** under 100 KB.
-- **Animated sticker:** under 500 KB, looping, and short (WhatsApp's own pack spec allows up to 10 seconds, but anything over a few seconds rarely fits the size limit).
-- **Background:** transparent. Solid backgrounds work but look like a pasted photo.
-- **Margin:** WhatsApp recommends a small transparent margin around the art so it doesn't touch the edges.
+- **Static WebP sticker** — 512 × 512 pixels, up to 100 KB.
+- **Animated WebP sticker** — 512 × 512 pixels, up to 500 KB, with at least 8 milliseconds per frame.
+- **Pack** — 3 to 30 stickers, all static or all animated. A pack also needs a separate 96 × 96 pixel tray icon.
 
-## Extra rules for sticker packs
+Pick a first frame that makes sense on its own. WhatsApp’s guide notes that the animation ends on its first frame after looping. For a waving hand, choose a frame where the hand is already visible. [WhatsApp’s authoring guide](https://github.com/WhatsApp/stickers/blob/main/Android/README.md).
 
-These only matter if you're building an installable pack, not when you paste a single sticker into a chat:
+## Which size should I choose in gifdrop?
 
-- **3 to 30 stickers** per pack.
-- A **tray icon** of 96 × 96 pixels, under 50 KB.
-- Packs are either all static or all animated.
-- Pack files use the WebP format.
+For a single reaction, start with **High** if fine details matter. gifdrop builds a looping GIF on your device and can step down in size as it encodes. The dimensions and file size under the result tell you what it actually made.
 
-## How to hit 500 KB with an animated sticker
+For an exact canvas, choose **Custom dimensions** and enter a width and height from 64 to 512 pixels each. For a visible edge, set **Border** to a thickness from 1 to 24 pixels and choose a color. The border sits inside the canvas. Set it to zero for a borderless loop.
 
-Size depends on pixels × frames × how much changes between frames. To shrink it:
-
-1. **Shorten it.** Half the seconds is roughly half the size.
-2. **Lower the frame rate.** 10 to 12 frames per second looks smooth for reactions.
-3. **Use fewer colours.** 64 to 128 colours is plenty for most clips.
-4. **Reduce dimensions.** 320 × 320 is still sharp in a chat.
-5. **Avoid noise.** Camera grain and shake change every pixel and balloon the file.
-
-gifdrop tries 512 px first and steps down through smaller sizes and fewer colours until the sticker fits.
+If your pasted GIF stays a GIF, choose **Compact** and try a shorter moment. The four-second cap is a gifdrop editor setting. Downloading its GIF gives you a reusable image file. Building an installable pack requires exporting the assets for that pack. [Troubleshoot the WhatsApp paste preview](/blog/whatsapp-sticker-sent-as-gif).
 `,
     faq: [
-      ['What size is a WhatsApp sticker in pixels?', '512 × 512 pixels.'],
-      ['What is the maximum file size for an animated WhatsApp sticker?', 'About 500 KB. Static stickers are limited to about 100 KB.'],
-      ['What format are WhatsApp stickers?', 'Sticker packs use WebP. When you paste a single sticker into a chat, an animated GIF that meets the size limits works too.'],
+      ['Does 512 × 512 mean the subject must be square?', 'The canvas is square. You can fit wide or tall artwork inside it and leave transparent padding around the subject.'],
+      ['Why did my 512-pixel selection produce a smaller file?', 'gifdrop can reduce the dimensions, frame rate and colors to shrink an animation. Check the actual dimensions below the finished result.'],
     ],
   },
   {
     slug: 'how-to-convert-video-to-gif',
-    title: 'How to Convert a Video to a GIF on iPhone, Android or PC (Free)',
+    title: 'How do I turn a video into a GIF on my phone or computer?',
     description:
-      'Convert any video to a GIF for free in your browser. Trim it, pick the size, and download. Nothing is uploaded, no watermark.',
+      'Convert a short MP4 moment into a looping GIF on iPhone, Android or desktop. Choose a starting point, check the crop, and download the finished GIF.',
     date: '2026-11-18',
+    updated: '2026-11-29',
     body: `
-**Short answer:** open [gifdrop](/), pick your video, drag to the part you want (up to 4 seconds), tap **Make a sticker**, then tap **Download GIF**. It runs entirely in your browser, so the video never leaves your device.
+Open the [gifdrop converter](/), pick your MP4, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. The downloaded file loops silently. The default canvas is square, and **Custom dimensions** lets you export a wide or tall GIF. The same controls work on a phone or a computer.
 
-## Step by step
+## How do I turn just part of a video into a GIF?
 
-1. **Open gifdrop** on any phone or computer.
-2. **Add the video.** Tap the drop area and pick an MP4, or paste a link from X, TikTok or Instagram.
-3. **Trim.** Drag to the start of the moment and pick a length.
-4. **Pick size and framing.** High (512 px) for sharpness, Compact (320 px) for small files. *Fit* keeps the whole frame; *Square crop* fills the square.
-5. **Make it.** Tap **Make a sticker**.
-6. **Save it.** Tap **Download GIF**, or press and hold it and **Copy image** to paste it somewhere.
+1. Choose the video file or paste a supported public post link. For a clip from X, copy the address of the post containing the video.
+2. Move the trim window to your starting frame. Drag its edges to keep up to four seconds. For a looping dance step, try ending just before the dancer returns to the opening pose.
+3. Use **Fit entire clip** to keep a wide shot intact with transparent padding. **Square crop** fills the square and cuts the outer edges.
+4. Make the animation and watch it loop. Tap **Download GIF** to save the file. If the loop jumps, return to the editor and adjust the video selection.
 
-## Getting a good GIF from a video
+## How do I make the GIF smaller?
 
-- **Keep it short.** GIFs store every frame as an image, so a 10-second GIF can be 20 times the size of the same video. 2 to 4 seconds is the sweet spot.
-- **Start on the motion.** Begin right as the action starts so the loop doesn't have a dead pause.
-- **Steady footage compresses better.** Tripod or still-camera clips stay small and sharp.
+Choose **Compact** or shorten the selection. If a two-second clip is still large, look for a stretch with less camera movement. gifdrop shows the final file size under the result, so you can compare two cuts of the same scene.
 
-## GIF or video?
+## What should I send in WhatsApp?
 
-Use a GIF when it needs to loop silently and play everywhere: chats, docs, emails, stickers. Use a video when it's longer than a few seconds or needs sound. GIFs are always silent.
-
-## Is it private?
-
-Yes. gifdrop converts on your device with WebAssembly. Uploaded files are never sent to a server. (Links you paste are fetched through gifdrop so your browser can read them, and aren't stored.)
+For a silent reaction you want to save, [copy the animation as a WhatsApp sticker](/blog/gif-to-whatsapp-sticker). For the entire scene with its soundtrack, keep the MP4. If your source is a Twitter post, follow [how to send the X video in WhatsApp](/blog/send-twitter-x-video-gif-on-whatsapp).
 `,
     faq: [
-      ['Is there a free video to GIF converter without a watermark?', 'Yes. gifdrop is free and adds no watermark.'],
-      ['Can I convert a video to a GIF on iPhone without an app?', 'Yes. Open gifdrop in Safari, pick the video from Photos, and tap Download GIF when it’s ready.'],
-      ['How long can the GIF be?', 'Up to 4 seconds in gifdrop, which keeps files small enough to share and use as stickers.'],
+      ['Why is there no sound in my GIF?', 'The GIF format has no audio track. Keep the original video when the sound is part of the moment.'],
+      ['Does gifdrop upload the video I choose?', 'A file selected from your device is converted in your browser. If you paste a post link, gifdrop fetches the source media so your browser can convert it.'],
     ],
   },
 ]

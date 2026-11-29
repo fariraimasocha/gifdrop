@@ -1,9 +1,10 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { GuideRows, ReactionPreview, cover } from '#/components/blog-guides'
 import { POSTS } from '#/content/posts'
 import { SITE_URL } from '#/lib/site'
 
-const TITLE = 'WhatsApp sticker guides | gifdrop blog'
-const DESCRIPTION = 'How to turn GIFs, TikToks, Reels and X clips into animated WhatsApp stickers, plus fixes for when they send as GIFs.'
+const TITLE = 'WhatsApp video, GIF and sticker guides | gifdrop blog'
+const DESCRIPTION = 'Send X videos and GIFs in WhatsApp, make animated stickers from your favorite clips, and fix common sharing problems.'
 
 export const Route = createFileRoute('/blog/')({
   head: () => ({
@@ -19,24 +20,25 @@ export const Route = createFileRoute('/blog/')({
 })
 
 function Blog() {
+  const [lead, ...archive] = POSTS
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 pt-8 pb-20 sm:px-8 sm:pt-12">
-      <h1 className="font-display text-4xl font-extrabold tracking-[-0.03em]">Sticker guides</h1>
-      <p className="mt-3 text-[17px] text-muted-foreground">Everything about getting clips into WhatsApp as stickers.</p>
-      <ul className="mt-8 grid gap-3">
-        {POSTS.map((p) => (
-          <li key={p.slug}>
-            <Link
-              to="/blog/$slug"
-              params={{ slug: p.slug }}
-              className="block rounded-[24px] border border-border bg-card p-5 transition hover:border-foreground"
-            >
-              <h2 className="font-display text-xl font-extrabold tracking-[-0.02em]">{p.title}</h2>
-              <p className="mt-1.5 leading-relaxed text-muted-foreground">{p.description}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <main className="guide-shell">
+      <header className="guide-mast">
+        <h1>Sharing guides<span>.</span></h1>
+        <p>Send videos, loop GIFs, and turn the best reactions into WhatsApp stickers.</p>
+      </header>
+      <section className="guide-feature" aria-labelledby="featured-guide">
+        <div className="feature-copy">
+          <span className="guide-label">Featured guide / {cover(lead)[0]}</span>
+          <h2 id="featured-guide"><Link to="/blog/$slug" params={{ slug: lead.slug }}>{lead.title}</Link></h2>
+          <Link className="guide-button" to="/blog/$slug" params={{ slug: lead.slug }}>Read the guide <span aria-hidden>→</span></Link>
+        </div>
+        <ReactionPreview clip={cover(lead)[1]} />
+      </section>
+      <section className="guide-archive" aria-labelledby="more-guides">
+        <h2 id="more-guides">More guides</h2>
+        <GuideRows posts={archive} />
+      </section>
     </main>
   )
 }
