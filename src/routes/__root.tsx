@@ -73,7 +73,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         />}
         {!isPrivate && <script
           defer
-          src="https://open-analytics.farirai.workers.dev/js/script.js"
+          src="https://analyitika.farirai.workers.dev/js/script.js"
           data-website-id="545h701d0z370u05"
         />}
       </head>
