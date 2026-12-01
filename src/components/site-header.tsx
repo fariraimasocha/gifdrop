@@ -156,6 +156,13 @@ export function SiteHeader() {
   )
 }
 
+const SOCIALS = [
+  ['GitHub', 'https://github.com/fariraimasocha'],
+  ['LinkedIn', 'https://www.linkedin.com/in/fariraimasocha'],
+  ['X', 'https://x.com/fariraijames'],
+  ['Website', 'https://fariraimasocha.co.zw'],
+] as const
+
 export function SiteFooter() {
   const link = 'text-muted-foreground hover:text-foreground'
   return (
@@ -190,6 +197,18 @@ export function SiteFooter() {
             ))}
           </div>
         </nav>
+      </div>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-5 text-sm text-muted-foreground sm:px-6">
+        <p>Built by Farirai Masocha</p>
+        <ul className="flex gap-5">
+          {SOCIALS.map(([label, href]) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </footer>
   )
