@@ -12,6 +12,121 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-send-gif-on-iphone',
+    title: 'How do I send a GIF on iPhone?',
+    description:
+      'Send a GIF in iMessage with the #images keyboard, share one you saved in Photos, or send it in WhatsApp. Plus how to save a GIF from a link or X post.',
+    date: '2026-12-02',
+    body: `
+In Messages, tap **+** next to the text field, open **#images** (look under **More** if you don’t see it), search for a GIF and tap it to add it to your message. To send a GIF you already saved, open it in Photos, tap **Share** and pick the chat. In WhatsApp, tap the sticker icon in the text field and switch to the **GIF** tab.
+
+## How do I send a GIF I saved in Photos?
+
+1. Open **Photos** and find the GIF. Saved GIFs are grouped under **Media Types → Animated**.
+2. Tap **Share** and pick Messages, WhatsApp or another app.
+3. Check that it moves in the preview before you send it.
+
+In WhatsApp you can also tap **+**, choose **Photo & Video Library**, and select the GIF from there.
+
+## How do I save a GIF from a website?
+
+Press and hold the GIF in Safari and tap **Save to Photos**. It lands in the **Animated** album. If the menu only offers to save a still, the site is probably showing a video, not a real GIF file. Use the next section instead.
+
+## How do I send a GIF from X (Twitter) on iPhone?
+
+X stores GIFs as short MP4 videos, so pressing and holding one won’t save a GIF. Copy the post link, paste it into [gifdrop](/), trim the moment, tap **Make a sticker**, then **Download GIF**. Open the download in **Files → Downloads**, tap **Share**, then **Save Image** to put it in Photos. [More on X GIFs in WhatsApp](/blog/twitter-gif-to-whatsapp-sticker).
+
+## Why does my GIF send as a still image?
+
+Some apps flatten a GIF to its first frame when they compress it. Send it from Photos with **Share**, not as a screenshot, and check the preview moves before tapping send. In WhatsApp, a clip that arrives as a still can usually be resent from the **GIF** option in the media preview. [Why WhatsApp changes how a GIF sends](/blog/whatsapp-sticker-sent-as-gif).
+`,
+    faq: [
+      ['Where is the GIF keyboard on iPhone?', 'In Messages it’s the #images app. Tap + next to the text field; if #images isn’t in the list, tap More.'],
+      ['Why don’t I see #images?', 'It may be turned off or unavailable in your region. You can still send GIFs saved in Photos with Share.'],
+      ['Can I turn my own video into a GIF on iPhone?', 'Yes. Pick the video in gifdrop, trim up to four seconds and download the GIF. See “How do I make a GIF on iPhone?”.'],
+    ],
+  },
+  {
+    slug: 'how-to-make-a-gif-on-iphone',
+    title: 'How do I make a GIF on iPhone?',
+    description:
+      'Turn a video or Live Photo into a real GIF on iPhone in Safari, with no app to install. Trim the moment, pick the shape, and save the GIF to Photos.',
+    date: '2026-12-02',
+    body: `
+Open [gifdrop](/) in Safari, tap to pick a video from your library, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. Open the file in **Files → Downloads**, tap **Share**, then **Save Image** to add it to Photos. It’s a real looping .gif file, made in your browser, with no app to install.
+
+## How do I make a GIF from a video on iPhone?
+
+1. Record the clip with the Camera app, or pick one you already have.
+2. Open [gifdrop](/) and choose the video. It’s converted on your phone; the file isn’t uploaded.
+3. Drag the trim window to keep up to four seconds. Short moments loop best.
+4. Choose **Fit entire clip** to keep the whole frame, or **Square crop** to fill a square. **Custom dimensions** gives you a wide or tall GIF.
+5. Tap **Make a sticker**, watch the loop, then **Download GIF**.
+
+## How do I turn a Live Photo into a GIF?
+
+Open the Live Photo in Photos, tap **Share**, then **Save as Video**. That saves the moving part as a short video. Pick that video in gifdrop and follow the steps above.
+
+Photos also has **Loop** and **Bounce** effects in the **Live** menu at the top of a Live Photo. They play as loops inside Photos, but many apps receive them as a video, not a GIF file.
+
+## Can I use Shortcuts instead?
+
+Yes. The Shortcuts app has a **Make GIF** action that builds a GIF from photos or a video. It gives you less control over the trim and size, but works offline once the shortcut is set up.
+
+## How do I make the GIF smaller?
+
+Pick **Compact** or shorten the selection. Clips with less camera movement compress better. gifdrop shows the file size under the finished GIF so you can compare. [More on video to GIF](/blog/how-to-convert-video-to-gif).
+`,
+    faq: [
+      ['Is there a GIF maker built into iPhone?', 'Not in Photos. Loop and Bounce look like GIFs but are shared as video by many apps. The Shortcuts Make GIF action and browser tools like gifdrop make real GIF files.'],
+      ['Why is there no sound?', 'GIFs can’t hold audio. Keep the original video if the sound matters.'],
+      ['Where does the GIF go after I download it?', 'Safari saves it to Files → Downloads. Open it, tap Share, then Save Image to move it to Photos.'],
+    ],
+  },
+  {
+    slug: 'how-to-download-twitter-videos',
+    title: 'How do I download videos from X (Twitter)?',
+    description:
+      'Save any public X video as an MP4 on iPhone, Android or a computer. Copy the post link, paste it into a downloader, pick a quality, done.',
+    date: '2026-12-02',
+    body: `
+Copy the post link on X (tap **Share → Copy link**), paste it into the [X video downloader](/x-video-downloader), and pick a quality. The MP4 saves to your phone or computer, with no sign-up and no watermark. It works for videos and GIFs on public posts, from x.com or twitter.com links.
+
+## How do I download an X video on iPhone?
+
+1. In the X app, tap **Share** on the post, then **Copy link**.
+2. Open the [X video downloader](/x-video-downloader) in Safari and paste the link.
+3. Pick a quality and tap **Download**.
+4. Open **Files → Downloads**, tap the video, then **Share → Save Video** to put it in Photos.
+
+## How do I download an X video on Android?
+
+Copy the post link the same way, paste it into the downloader in Chrome, and tap **Download**. The MP4 lands in your **Downloads** folder and shows up in your gallery app.
+
+## How do I download an X video on a computer?
+
+Click **Share** on the post, then **Copy link**. Paste it into the downloader and pick a quality. The file goes to your browser’s downloads folder.
+
+## Which quality should I pick?
+
+The top option is the best version X has, sometimes up to 4K. Every option shows its file size, so pick a smaller one on mobile data or if you’re sending it in a chat app with a size limit.
+
+## Can I download videos from X without a tool?
+
+Sometimes. X shows a **Download video** option on some posts, depending on your account and what the person who posted allows. [X’s video help](https://help.x.com/en/using-x/x-videos). Bookmarks don’t save a copy: if the post is deleted, the bookmark goes with it.
+
+## What about GIFs on X?
+
+X stores GIFs as short MP4s, so the downloader gives you an MP4. To get a real .gif, paste the link into [gifdrop](/) instead and tap **Download GIF**. [Save a GIF from X](/blog/twitter-gif-to-whatsapp-sticker).
+`,
+    faq: [
+      ['Is it free?', 'Yes. No sign-up, no watermark, no limit on qualities.'],
+      ['Can I download from a private account?', 'No. Only posts anyone can see will work.'],
+      ['Why does the downloader say it can’t find a video?', 'Check the link points to the post with the video (it has /status/ and a number), not to a profile. Deleted and protected posts can’t be loaded.'],
+      ['Is it OK to download someone’s video?', 'Save videos for yourself and respect the person who made them. Ask before you repost someone else’s work.'],
+    ],
+  },
+  {
     slug: 'send-twitter-x-video-gif-on-whatsapp',
     title: 'How do I send a video or GIF from X to WhatsApp?',
     description:

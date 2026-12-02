@@ -74,7 +74,7 @@ function PostPage() {
             {p.faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden>+</span></summary><p>{a}</p></details>)}
           </section>
           <div className="article-tools">
-            {p.slug === 'send-twitter-x-video-gif-on-whatsapp'
+            {['send-twitter-x-video-gif-on-whatsapp', 'how-to-download-twitter-videos'].includes(p.slug)
               ? <Link className="guide-button" to="/twitter-video-downloader">Download an X video <span aria-hidden>→</span></Link>
               : <Link className="guide-button" to="/" hash="make">Make a sticker <span aria-hidden>→</span></Link>}
           </div>
