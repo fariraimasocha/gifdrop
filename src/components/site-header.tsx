@@ -15,6 +15,10 @@ export const TOOLS = [
     ],
   },
   {
+    label: 'Download photos',
+    links: [{ title: 'X photo downloader', url: '/x-photo-downloader' }],
+  },
+  {
     label: 'Make stickers',
     links: [
       { title: 'TikTok to sticker', url: '/tiktok', hash: 'make' },

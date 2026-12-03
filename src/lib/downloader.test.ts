@@ -144,3 +144,25 @@ assert.equal(rangeTotal(null), null)
 assert.equal(rangeTotal(''), null)
 
 console.log('downloader ok')
+
+// ---------- X photos ----------
+{
+  const { parseTweetPhotos } = await import('./downloader.ts')
+  const photos = parseTweetPhotos({
+    media: {
+      all: [
+        { type: 'photo', url: 'https://pbs.twimg.com/media/A.jpg?name=small', width: 800, height: 600 },
+        { type: 'video', formats: [] },
+        { type: 'photo', url: 'https://pbs.twimg.com/media/B.png', width: 10, height: 20 },
+        { type: 'photo', url: 'https://evil.com/media/C.jpg' },
+      ],
+    },
+  })
+  assert.deepEqual(
+    photos.map((p) => p.url),
+    ['https://pbs.twimg.com/media/A.jpg?name=orig', 'https://pbs.twimg.com/media/B.png?name=orig'],
+    'every photo, in order, full size, allowlisted only',
+  )
+  assert.equal(downloadName('jack-20-2', 'jpg'), 'jack-20-2.jpg')
+  assert.equal(downloadName('', 'jpg'), 'photo.jpg')
+}

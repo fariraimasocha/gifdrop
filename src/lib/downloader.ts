@@ -7,7 +7,8 @@ export type Platform = 'x' | 'tiktok' | 'instagram'
 // label is the quality ("720p") when we know it, empty when the platform only offers one unnamed file
 export type Variant = { url: string; width: number; height: number; label: string; size: number | null }
 export type PostVideo = { kind: 'video' | 'gif'; thumbnail: string | null; duration: number; variants: Variant[] }
-export type Post = { platform: Platform; id: string; author: string; handle: string; text: string; videos: PostVideo[] }
+export type Photo = { url: string; width: number; height: number; size: number | null }
+export type Post = { platform: Platform; id: string; author: string; handle: string; text: string; videos: PostVideo[]; photos: Photo[] }
 export type Lookup = Post | 'missing' | 'no-video'
 
 // "720p" means the short side, so portrait clips are named the way people expect
@@ -19,6 +20,7 @@ const thumb = (url: string | undefined) => (url && isAllowedMediaUrl(url) ? url 
 type FxFormat = { url?: string; container?: string }
 type FxMedia = {
   type?: string
+  url?: string
   thumbnail_url?: string
   duration?: number
   width?: number
@@ -46,6 +48,16 @@ export function parseTweetVideos(tweet: FxTweet): PostVideo[] {
   })
 }
 
+// every photo in the post (X allows up to four), full size, in post order
+export function parseTweetPhotos(tweet: FxTweet): Photo[] {
+  return (tweet.media?.all ?? []).flatMap((m): Photo[] => {
+    if (m.type !== 'photo' || !m.url || !isAllowedMediaUrl(m.url)) return []
+    const url = new URL(m.url)
+    url.searchParams.set('name', 'orig') // the original upload, not a resized preview
+    return [{ url: url.href, width: m.width ?? 0, height: m.height ?? 0, size: null }]
+  })
+}
+
 async function resolveTweetPost(id: string): Promise<Lookup> {
   const res = await fetch(`https://api.fxtwitter.com/status/${id}`, {
     headers: { 'user-agent': 'gifdrop/0.1' },
@@ -56,8 +68,9 @@ async function resolveTweetPost(id: string): Promise<Lookup> {
   const tweet = data?.tweet
   if (!tweet) return 'missing'
   const videos = parseTweetVideos(tweet)
-  if (!videos.length) return 'no-video'
-  return { platform: 'x', id, author: tweet.author?.name ?? '', handle: tweet.author?.screen_name ?? '', text: tweet.text ?? '', videos }
+  const photos = parseTweetPhotos(tweet)
+  if (!videos.length && !photos.length) return 'no-video'
+  return { platform: 'x', id, author: tweet.author?.name ?? '', handle: tweet.author?.screen_name ?? '', text: tweet.text ?? '', videos, photos }
 }
 
 // ---------- TikTok ----------
@@ -115,6 +128,7 @@ async function resolveTikTokPost(url: string): Promise<Lookup> {
         variants: [{ url: file, width, height, label: qualityLabel(width, height), size: null }],
       },
     ],
+    photos: [],
   }
 }
 
@@ -131,6 +145,7 @@ async function resolveInstagramPost(id: string): Promise<Lookup> {
     text: post.caption,
     // the mirror offers one file and no cover image or dimensions
     videos: [{ kind: 'video', thumbnail: null, duration: 0, variants: [{ url: post.url, width: 0, height: 0, label: '', size: null }] }],
+    photos: [],
   }
 }
 
@@ -163,22 +178,20 @@ export async function lookupPost(target: Resolved): Promise<Lookup | null> {
 
   // real file sizes so people on mobile data can choose; a failed lookup just hides the size
   await Promise.all(
-    post.videos.flatMap((v) =>
-      v.variants.map(async (variant) => {
-        variant.size = await fileSize(variant.url)
-      }),
-    ),
+    [...post.videos.flatMap((v) => v.variants), ...post.photos].map(async (file) => {
+      file.size = await fileSize(file.url)
+    }),
   )
   return post
 }
 
 // filename for the download; only safe characters ever reach the content-disposition header
 // (dots stay because TikTok and Instagram handles use them, but never leading or doubled)
-export function downloadName(raw: string | undefined): string {
+export function downloadName(raw: string | undefined, ext = 'mp4'): string {
   const stem = raw
     ?.replace(/[^\w.-]/g, '')
     .replace(/\.{2,}/g, '.')
     .replace(/^\.+/, '')
     .slice(0, 80)
-  return `${stem || 'video'}.mp4`
+  return `${stem || (ext === 'mp4' ? 'video' : 'photo')}.${ext}`
 }

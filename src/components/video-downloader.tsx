@@ -14,7 +14,7 @@ import { PixelarticonsSparkles } from '#/components/icons/pixelarticons/sparkles
 import { Button } from '#/components/ui/button'
 import { fetchLink, reach } from '#/lib/client'
 import { cn } from '#/lib/utils'
-import type { Platform, Post, PostVideo, Variant } from '#/lib/downloader'
+import type { Photo, Platform, Post, PostVideo, Variant } from '#/lib/downloader'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
 
@@ -118,6 +118,31 @@ const COPY: Record<Platform, Copy> = {
   },
 }
 
+// same tool as X videos, pitched at photos: the lookup returns both, so mixed posts just work
+const X_PHOTOS: Copy = {
+  name: 'X',
+  headline: 'X (Twitter) photo.',
+  blurb: 'Paste a post link and save every photo in it at full size, even when the post has four.',
+  chips: ['No sign-up', 'Original quality', 'Every photo in the post'],
+  label: 'Paste an X post link',
+  placeholder: 'https://x.com/…/status/…',
+  hint: 'Works with x.com and twitter.com links to public posts.',
+  how: [
+    ['Copy the post link.', 'On X, tap Share → Copy link on any post with photos.'],
+    ['Paste it here.', 'We find every photo in the post at the size it was uploaded, not the smaller preview X shows.'],
+    ['Download one or all.', 'Save a single photo, or tap Download all to get every image in the post.'],
+  ],
+  faq: [
+    ['Is the X photo downloader free?', 'Yes. No sign-up and no watermark.'],
+    ['What if a post has several photos?', 'You see all of them. Download the ones you want, or use Download all to save every photo at once.'],
+    ['Are the photos full quality?', 'Yes. You get the original file that was uploaded to X, not the compressed preview in the app.'],
+    ['Does it work with videos too?', 'Yes. If the post has videos or GIFs, they show up below the photos as MP4 downloads.'],
+    ['Where do the photos go on my phone?', 'On iPhone they land in Files → Downloads; open one and tap Share → Save Image to add it to Photos. On Android they’re in your Downloads folder.'],
+    PRIVATE,
+    FAIR_USE,
+  ],
+}
+
 async function fetchVideos(link: string): Promise<Post> {
   const res = await reach(`/api/video?url=${encodeURIComponent(link)}`)
   const body = (await res.json().catch(() => ({}))) as Partial<Post> & { error?: string }
@@ -125,8 +150,8 @@ async function fetchVideos(link: string): Promise<Post> {
   return body as Post
 }
 
-const fileUrl = (post: Post, v: Variant) =>
-  `/api/video-file?${new URLSearchParams({ file: v.url, name: [post.handle, post.id, v.label].filter(Boolean).join('-') })}`
+const fileUrl = (post: Post, v: Variant | Photo, label = 'label' in v ? v.label : '') =>
+  `/api/video-file?${new URLSearchParams({ file: v.url, name: [post.handle, post.id, label].filter(Boolean).join('-') })}`
 
 const formatSize = (bytes: number) => {
   const mb = bytes / (1024 * 1024)
@@ -141,10 +166,10 @@ const formatDuration = (seconds: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function VideoDownloader({ platform }: { platform: Platform }) {
+export function VideoDownloader({ platform, photos }: { platform: Platform; photos?: boolean }) {
   // the link is kept with the result so the next step (sticker) can reuse it
   const [found, setFound] = useState<{ post: Post; link: string } | null>(null)
-  const copy = COPY[platform]
+  const copy = photos ? X_PHOTOS : COPY[platform]
 
   return (
     <main className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
@@ -169,7 +194,7 @@ export function VideoDownloader({ platform }: { platform: Platform }) {
 
       <section
         id="download"
-        aria-label="Video downloader"
+        aria-label={photos ? 'Photo downloader' : 'Video downloader'}
         className="relative z-10 mx-auto mt-12 max-w-3xl scroll-mt-24 rounded-[32px] border border-border bg-card p-5 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.05)] sm:p-10"
       >
         {found ? <Result {...found} onReset={() => setFound(null)} /> : <PasteLink copy={copy} onPost={(post, link) => setFound({ post, link })} />}
@@ -242,7 +267,7 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
   const busy = formState.isSubmitting
 
   const onSubmit = handleSubmit(async ({ link: l }) => {
-    const id = toast.loading('Finding the video…')
+    const id = toast.loading('Finding the post…')
     try {
       const post = await fetchVideos(l)
       toast.success('Found it', { id })
@@ -308,9 +333,9 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
             {...register('link')}
           />
           {link ? (
-            <Button type="submit" disabled={busy} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black" aria-label="Find video">
+            <Button type="submit" disabled={busy} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black" aria-label="Find">
               {busy ? <PixelarticonsLoader className="animate-spin" /> : <PixelarticonsArrowRight />}
-              <span className="hidden sm:inline">Find video</span>
+              <span className="hidden sm:inline">Find</span>
             </Button>
           ) : (
             <Button type="button" onClick={pasteFromClipboard} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black">
@@ -352,6 +377,8 @@ function Result({ post, link, onReset }: { post: Post; link: string; onReset: ()
         {post.text && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{post.text}</p>}
       </div>
 
+      {post.photos.length > 0 && <PhotoGrid post={post} />}
+
       {post.videos.map((video, i) => (
         <VideoCard key={video.variants[0].url} post={post} video={video} title={post.videos.length > 1 ? `Video ${i + 1} of ${post.videos.length}` : undefined} />
       ))}
@@ -359,11 +386,13 @@ function Result({ post, link, onReset }: { post: Post; link: string; onReset: ()
       {/* never a dead end: the same clip can go straight into the sticker maker */}
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button type="button" variant="secondary" size="lg" onClick={onReset}>
-          <PixelarticonsReload /> Download another video
+          <PixelarticonsReload /> Download another
         </Button>
-        <Button type="button" variant="secondary" size="lg" onClick={toSticker}>
-          <PixelarticonsSparkles /> Make it a sticker
-        </Button>
+        {post.videos.length > 0 && (
+          <Button type="button" variant="secondary" size="lg" onClick={toSticker}>
+            <PixelarticonsSparkles /> Make it a sticker
+          </Button>
+        )}
       </div>
     </>
   )
@@ -423,6 +452,54 @@ function VideoCard({ post, video, title }: { post: Post; video: PostVideo; title
           ))}
         </ul>
       </div>
+    </div>
+  )
+}
+
+function PhotoGrid({ post }: { post: Post }) {
+  const many = post.photos.length > 1
+  // ponytail: one download per photo, a beat apart so browsers don't drop them; zip it if people ask
+  const downloadAll = async () => {
+    toast.success(`Downloading ${post.photos.length} photos`)
+    for (const [i, p] of post.photos.entries()) {
+      const a = document.createElement('a')
+      a.href = fileUrl(post, p, String(i + 1))
+      a.download = ''
+      a.click()
+      await new Promise((r) => setTimeout(r, 400))
+    }
+  }
+
+  return (
+    <div className="mt-6 border-t border-border pt-6">
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <h3 className="text-sm font-bold text-muted-foreground">{many ? `${post.photos.length} photos` : 'Photo'}</h3>
+        {many && (
+          <Button type="button" onClick={downloadAll} className={`rounded-full border-2 border-foreground bg-brand text-foreground hover:bg-[#7fdcae] ${INK_SHADOW}`}>
+            <PixelarticonsDownload /> Download all
+          </Button>
+        )}
+      </div>
+      <ul className={cn('grid gap-4', many && 'sm:grid-cols-2')}>
+        {post.photos.map((p, i) => (
+          <li key={p.url} className="overflow-hidden rounded-2xl border-2 border-border bg-card">
+            <img src={p.url} alt={`Photo ${i + 1} from the post`} width={p.width || undefined} height={p.height || undefined} loading="lazy" className="h-auto max-h-96 w-full bg-foreground object-contain" />
+            <a
+              href={fileUrl(post, p, String(i + 1))}
+              download
+              onClick={() => toast.success('Download started')}
+              className="flex h-14 items-center gap-3 px-4 transition outline-none hover:bg-brand/30 focus-visible:ring-4 focus-visible:ring-brand/40"
+            >
+              <span className="min-w-0 flex-1 text-xs font-medium text-muted-foreground">
+                {[many ? `Photo ${i + 1}` : 'Photo', p.width && p.height ? `${p.width}×${p.height}` : '', p.size ? formatSize(p.size) : ''].filter(Boolean).join(' · ')}
+              </span>
+              <span className="flex shrink-0 items-center gap-1.5 text-sm font-bold">
+                Download <PixelarticonsDownload className="size-5" aria-hidden />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

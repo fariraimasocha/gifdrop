@@ -6,10 +6,13 @@ import { downloadName } from '#/lib/downloader'
 
 const Query = z.object({ file: z.string().min(8).max(4096), name: z.string().max(200).optional() })
 
+// videos, and the photos in X posts
+const FILE_TYPES: Record<string, string | undefined> = { 'video/mp4': 'mp4', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+
 const fail = (status: number, error: string) =>
   Response.json({ error }, { status, headers: { 'cache-control': 'no-store' } })
 
-// Streams one video file as a download. The browser can't fetch it directly: X's CDN refuses requests
+// Streams one video (or X photo) file as a download. The browser can't fetch it directly: X's CDN refuses requests
 // that carry another site's Referer, and a cross-site link can't be forced to download instead of play.
 // So the Worker fetches it and passes the bytes straight through.
 export const Route = createFileRoute('/api/video-file')({
@@ -31,11 +34,12 @@ export const Route = createFileRoute('/api/video-file')({
         }
 
         const type = (upstream.headers.get('content-type') ?? '').split(';')[0].trim()
-        if (type !== 'video/mp4') return fail(415, "That file isn't a video.")
+        const ext = FILE_TYPES[type]
+        if (!ext) return fail(415, "That file isn't a video or photo.")
 
         const headers = new Headers({
-          'content-type': 'video/mp4',
-          'content-disposition': `attachment; filename="${downloadName(parsed.data.name)}"`,
+          'content-type': type,
+          'content-disposition': `attachment; filename="${downloadName(parsed.data.name, ext)}"`,
           'cache-control': 'private, max-age=3600',
           'x-content-type-options': 'nosniff',
         })
