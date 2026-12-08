@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -29,9 +30,9 @@ const HOW = [
   ['Copy, paste, send.', 'Hold the sticker → Copy image. Paste it in any WhatsApp chat and send it as a Custom sticker.'],
 ] as const
 
-type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string }
+type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string; children?: ReactNode }
 
-export function Converter({ eyebrow, headline, blurb, placeholder }: Props) {
+export function Converter({ eyebrow, headline, blurb, placeholder, children }: Props) {
   const current = useGif((s) => s.current)
   const made = useGif((s) => s.made)
   const step = !current ? 0 : current.gif ? 2 : 1
@@ -141,6 +142,9 @@ export function Converter({ eyebrow, headline, blurb, placeholder }: Props) {
           ))}
         </ul>
       </section>
+
+      {/* page-specific answers to the questions this page ranks for in Search Console */}
+      {children && <section className="mx-auto mt-20 max-w-3xl border-t border-foreground/5 pt-20 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-bold [&_h2]:tracking-tight [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-muted-foreground">{children}</section>}
 
       <section className="mx-auto mt-20 flex max-w-5xl flex-col gap-12 border-t border-foreground/5 pt-20 md:flex-row" aria-labelledby="faq">
         <div className="md:w-1/3">

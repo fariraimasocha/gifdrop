@@ -201,9 +201,15 @@ Check that the link opens the post with the original video. A profile link gives
     description:
       'Make an animated WhatsApp sticker from a saved GIF or a GIF link. Choose the framing, copy the moving image, and save it to Favorites.',
     date: '2026-11-18',
-    updated: '2026-11-29',
+    updated: '2026-12-08',
     body: `
 Open [gifdrop](/) on your phone, choose your GIF, and tap **Make a sticker**. Press and hold the finished animation, choose **Copy image**, then paste it into a WhatsApp chat. Look for **Custom sticker** in the preview before you send.
+
+## How do I send a GIF as a sticker in WhatsApp?
+
+Turn the GIF into a sticker first: open [gifdrop](/), pick the GIF or paste its GIPHY link, and tap **Make a sticker**. Then hold the result, tap **Copy image**, paste it into the WhatsApp chat, and send it when the preview says **Custom sticker**.
+
+On iPhone the steps are the same in Safari. On Android, use Chrome.
 
 ## Choose your GIF and frame the loop
 

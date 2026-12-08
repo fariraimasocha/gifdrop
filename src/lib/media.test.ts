@@ -9,6 +9,10 @@ assert.deepEqual(classify('https://giphy.com/gifs/cat-dance-abc123XYZ'), {
   kind: 'direct',
   url: 'https://i.giphy.com/media/abc123XYZ/giphy.gif',
 })
+assert.deepEqual(classify('https://giphy.com/stickers/happy-wave-Xyz789abc'), {
+  kind: 'direct',
+  url: 'https://i.giphy.com/media/Xyz789abc/giphy.gif',
+})
 assert.equal(classify('https://media.tenor.com/x/y.gif').kind, 'direct')
 assert.equal(classify('https://evil.com/a.gif').kind, 'invalid')
 assert.equal(classify('http://169.254.169.254/latest').kind, 'invalid')

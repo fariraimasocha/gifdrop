@@ -57,9 +57,9 @@ export function classify(raw: string): Resolved {
     return m ? { kind: 'instagram', id: m[1] } : { kind: 'invalid' }
   }
 
-  // giphy.com/gifs/some-slug-ID → i.giphy.com/media/ID/giphy.gif
+  // giphy.com/gifs|stickers/some-slug-ID → i.giphy.com/media/ID/giphy.gif (Instagram story stickers are GIPHY stickers)
   if (host === 'giphy.com') {
-    const m = u.pathname.match(/\/gifs\/(?:.*-)?([A-Za-z0-9]{6,40})\/?$/)
+    const m = u.pathname.match(/\/(?:gifs|stickers)\/(?:.*-)?([A-Za-z0-9]{6,40})\/?$/)
     return m ? { kind: 'direct', url: `https://i.giphy.com/media/${m[1]}/giphy.gif` } : { kind: 'invalid' }
   }
 
