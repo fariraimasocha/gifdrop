@@ -197,30 +197,63 @@ Check that the link opens the post with the original video. A profile link gives
   },
   {
     slug: 'gif-to-whatsapp-sticker',
-    title: 'How to Convert a GIF to a WhatsApp Sticker on Your Phone',
+    title: 'How to Turn a GIF Into a WhatsApp Sticker (iPhone & Android)',
     description:
-      'Make an animated WhatsApp sticker from a saved GIF or a GIF link. Choose the framing, copy the moving image, and save it to Favorites.',
+      'Send any GIF as an animated WhatsApp sticker on iPhone or Android. Try the built-in copy-paste trick first, then fix GIFs that are too long, too big or stuck.',
     date: '2026-11-18',
-    updated: '2026-12-08',
+    updated: '2026-12-13',
     body: `
-Open [gifdrop](/) on your phone, choose your GIF, and tap **Make a sticker**. Press and hold the finished animation, choose **Copy image**, then paste it into a WhatsApp chat. Look for **Custom sticker** in the preview before you send.
+You can often do it inside WhatsApp: send the GIF in a chat, then copy it and paste it back as a sticker. If that option doesn’t show up, or the GIF is too long or only exists as a link, open [gifdrop](/), choose the GIF, tap **Make a sticker**, and paste the result into the chat.
 
 ## How do I send a GIF as a sticker in WhatsApp?
 
-Turn the GIF into a sticker first: open [gifdrop](/), pick the GIF or paste its GIPHY link, and tap **Make a sticker**. Then hold the result, tap **Copy image**, paste it into the WhatsApp chat, and send it when the preview says **Custom sticker**.
+Send the GIF in any chat first, even a chat with yourself. Then turn that sent GIF into a sticker with the steps for your phone below.
 
-On iPhone the steps are the same in Safari. On Android, use Chrome.
+These menus come from recent WhatsApp and keyboard updates. WhatsApp’s Help Center doesn’t document them yet, so they may not appear on every version.
 
-## Choose your GIF and frame the loop
+### On iPhone
 
-1. If the GIF is saved on your phone, tap the file picker and select it. If you found it on GIPHY, open the individual GIF and copy its share link. Paste that address into the link field and tap the arrow to load it.
-2. Watch the opening of the GIF. For a GIF file, gifdrop uses up to the first four seconds. If your favorite moment happens later, trim the GIF before opening it here.
-3. Choose **Fit entire clip** if the GIF has a caption near the edge. This keeps the words in frame and pads the spare space with transparency. For a close-up reaction, try **Square crop** and check that the face stays in view.
-4. Tap **Make a sticker** and wait for the finished animation to appear.
+1. Open the chat and press and hold the GIF you sent.
+2. Tap **Copy**. On some versions it’s under **More**.
+3. Press and hold the message field, tap **Paste**, and send. WhatsApp should send it as a sticker. Tap **Edit Sticker** first if you want to add text.
 
-## Copy it into a chat and keep it
+### On Android
 
-Press and hold the moving image itself and tap **Copy image**. Open WhatsApp on your phone, press and hold the message field, and tap **Paste**. Once you see the **Custom sticker** preview, send it. Tap the sticker in the conversation and choose **Add to Favorites** to find it in your sticker tray next time.
+1. With Gboard as your keyboard, tap the emoji key, open the **GIF** tab, and pick a GIF.
+2. Choose **Send as sticker**, or **Edit as sticker** to crop it first.
+3. Not using Gboard? Open a GIF that’s already in the chat, tap **⋮**, choose **Create sticker**, then tap **Done** and send.
+
+Long-press the sticker in the chat and tap **Add to Favorites** to keep it in your sticker tray.
+
+## When the built-in way doesn’t work
+
+- **No sticker option appears.** Update WhatsApp. If it’s still missing, your version doesn’t have the feature yet.
+- **The GIF is long or large.** Animated stickers must be **10 seconds or less** and under **500 KB**, so long GIFs get refused or turn into a still image.
+- **The caption gets cut off.** WhatsApp crops to a square, so the words at the edge of a wide GIF disappear.
+- **You only have a link.** A GIF you found on GIPHY or X has to be saved and sent before WhatsApp can turn it into a sticker.
+
+gifdrop handles each of these. It keeps up to the first four seconds, shrinks the file, lets you fit the whole frame in the square, and takes GIPHY and X links directly.
+
+## Make the sticker with gifdrop
+
+1. Open [gifdrop](/) on your phone. If the GIF is saved, tap the file picker and select it. If you found it on GIPHY, copy the GIF’s share link, paste it into the link field, and tap the arrow.
+2. Watch the opening of the GIF. gifdrop uses up to the first four seconds of a GIF file. If your favorite moment happens later, trim the GIF before opening it here.
+3. Choose **Fit entire clip** if the GIF has a caption near the edge. This keeps the words in frame and fills the spare space with transparency. For a close-up reaction, try **Square crop** and check that the face stays in view.
+4. Tap **Make a sticker** and wait for the finished animation.
+5. Press and hold the moving image and tap **Copy image**. In WhatsApp, press and hold the message field and tap **Paste**. Send it once you see the **Custom sticker** preview.
+
+It works the same in Safari on iPhone and Chrome on Android, and there’s no app to install.
+
+## WhatsApp sticker size limits
+
+WhatsApp’s rules for animated stickers, from its [custom sticker help page](https://faq.whatsapp.com/1056840314992666/):
+
+- **Size:** 512 × 512 pixels.
+- **File size:** up to 500 KB.
+- **Length:** 10 seconds or less.
+- **Format:** animated WebP. WhatsApp converts a pasted image for you, which is why gifdrop’s copy-and-paste works.
+
+Full details are in [WhatsApp sticker size requirements](/blog/whatsapp-sticker-size-requirements).
 
 ## Why did the animation stop moving?
 
@@ -229,6 +262,9 @@ Play the result on gifdrop first. If it moves there, open the page in your phone
 If the preview shows a regular GIF, go back to gifdrop and remake it at **Compact** quality. Copy the new animation and try pasting again. [More fixes for stickers that send as GIFs](/blog/whatsapp-sticker-sent-as-gif).
 `,
     faq: [
+      ['Can I convert a GIF to a sticker online?', 'Yes. Open gifdrop in your phone’s browser, choose the GIF or paste its GIPHY link, and tap Make a sticker. Nothing to install, and the sticker is built on your device.'],
+      ['What’s the difference between sending a GIF and a sticker?', 'A GIF plays in a bubble with a play badge and can be any shape. A sticker is a square with a transparent background, loops on its own, and can be saved to your sticker tray.'],
+      ['Can I turn a sticker back into a GIF?', 'Not inside WhatsApp. Stickers are saved as WebP files, so you need a converter to turn one back into a GIF.'],
       ['Can I keep the whole GIF in the square?', 'Yes. Choose Fit entire clip to keep the full frame. Square crop trims the outer edges of a wide or tall GIF. Both options use up to the first four seconds.'],
       ['Can I use a GIF I found on X?', 'Yes. Paste the link to the individual X post. When its animation loads as a video, you can move the trim window to the reaction you want.'],
     ],
