@@ -12,6 +12,69 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
+    slug: 'best-gif-to-whatsapp-sticker-maker-iphone',
+    title: 'Best GIF to WhatsApp Sticker Maker for iPhone (2026)',
+    description:
+      'Four ways to turn a GIF into a WhatsApp sticker on iPhone, compared on price, ads, tracking and limits. WhatsApp’s own copy-paste wins for most people.',
+    date: '2026-12-14',
+    body: `
+For most iPhone users the best option is free and already installed: send the GIF in a WhatsApp chat, copy it, and paste it back as a sticker. Use gifdrop when the GIF is only a link or is too long, and Sticker.ly when you want a full sticker pack.
+
+Prices, ratings and privacy labels below come from each app’s US App Store page, checked on 14 December 2026.
+
+## 1. WhatsApp’s built-in copy and paste
+
+**Verdict:** The fastest way when the GIF is already in a chat.
+
+- **Best for:** turning a GIF a friend just sent into a sticker.
+- **Trade-off:** it only works on GIFs already in a chat, not on links. WhatsApp doesn’t document the feature, so the option can be missing on some versions. Animated stickers also have to stay under 10 seconds and 500 KB ([WhatsApp’s limits](https://faq.whatsapp.com/1056840314992666/)).
+- **Price:** free.
+- **iPhone detail:** press and hold the sent GIF, tap **Copy**, paste it into the message field and send. [Step-by-step guide](/blog/gif-to-whatsapp-sticker).
+
+## 2. gifdrop
+
+**Verdict:** The best pick when you start from a link or need to trim and frame the GIF.
+
+- **Best for:** GIFs from GIPHY, X, TikTok or Instagram links, and GIFs too long or too wide for WhatsApp’s own method.
+- **Trade-off:** one sticker at a time, with no packs. It keeps up to the first four seconds of a GIF file, and WhatsApp Web can’t paste the result.
+- **Price:** free, with no watermark and no sign-up.
+- **iPhone detail:** runs in Safari with nothing to install. The sticker is built on your phone, then you tap **Copy image** and paste it into WhatsApp. [Make one now](/).
+
+## 3. Sticker.ly
+
+**Verdict:** The best choice for building and sharing whole sticker packs.
+
+- **Best for:** people who want a library of packs, or who want to browse packs other people made.
+- **Trade-off:** it shows ads, and its App Store privacy label lists identifiers, usage data and diagnostics under “Data Used to Track You”. It’s a 255.5 MB download and needs iOS 15.6 or later.
+- **Price:** free with in-app purchases. Monthly costs $7.99, six months $19.99 and yearly $39.99 ([App Store](https://apps.apple.com/us/app/sticker-ly-sticker-maker/id1458740001)).
+- **iPhone detail:** it makes animated stickers from your videos with “Auto Cut” and exports GIF stickers to WhatsApp. It’s rated 4.8 from 151K ratings and was updated in December 2026.
+
+## 4. Animated Sticker Maker for WPP
+
+**Verdict:** Only worth it if you specifically want an app that collects no data.
+
+- **Best for:** privacy-minded users who are fine with an older app. Its App Store label says “Data Not Collected”.
+- **Trade-off:** the latest version in its history is from March 2021. It’s rated 2.3 from 137 ratings, and older reviews complain about a Premium pop-up.
+- **Price:** free with in-app purchases. Premium costs $2.49 and Premium Access yearly costs $49.99 ([App Store](https://apps.apple.com/us/app/id1530618727)).
+- **iPhone detail:** it turns GIFs and videos into stickers and lets you search GIPHY inside the app.
+
+## How we picked
+
+- **Works on iPhone without a computer.** Every option here runs on the phone.
+- **Animated stickers within WhatsApp’s limits.** That means 512 × 512 px, up to 500 KB, and 10 seconds or less.
+- **Cost and ads.** This covers what you pay, what pops up, and whether there’s a watermark.
+- **Privacy.** We read each app’s App Store privacy label.
+- **Starting point.** Some options start from a GIF already in a chat, some from a link, and some from your camera roll.
+
+Android user? Gboard can send a GIF as a sticker directly. The [GIF to WhatsApp sticker guide](/blog/gif-to-whatsapp-sticker) has the steps.
+`,
+    faq: [
+      ['Do I need an app to make a WhatsApp sticker from a GIF on iPhone?', 'No. Copy a GIF already sent in a chat and paste it back, or use gifdrop in Safari for GIF links. Apps like Sticker.ly are only needed for full sticker packs.'],
+      ['Is there a free GIF to WhatsApp sticker maker with no watermark?', 'Yes. WhatsApp’s own copy-and-paste is free, and gifdrop is free with no watermark and no sign-up.'],
+      ['Why won’t my GIF turn into a sticker?', 'It may be over WhatsApp’s 10 second or 500 KB limit for animated stickers, or your version may not show the sticker option yet. Trim it in gifdrop and paste it again.'],
+    ],
+  },
+  {
     slug: 'how-to-send-gif-on-iphone',
     title: 'How do I send a GIF on iPhone?',
     description:
