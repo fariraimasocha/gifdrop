@@ -28,21 +28,23 @@
   --border: #e7e7e7;
   /* control outlines (inputs) need 3:1 against white */
   --input: #8e8e8e;
-  --ring: #087868;
+  --ring: #3476d8;
   --dim: #6b6b6b;
-  /* teal is the action colour (white text 5.6:1); the old mint stays for soft fills */
-  --brand: #087868;
-  --brand-soft: #e2f1ee;
-  --brand-deep: #087868;
+  /* uizze's palette: blue is the action colour, red-700 the accent, teal/yellow for the step chain */
+  --brand: #3476d8;
+  --brand-soft: #e8f0fb;
+  --brand-deep: #2a62b8;
   --brand-ink: #ffffff;
-  --brand-edge: #06584c;
+  --brand-edge: #2a62b8;
+  --teal: #087868;
   --sun: #f8c808;
   --sun-edge: #f0c106;
   --sun-ink: #241900;
   --sky: #3476d8;
   --sky-edge: #2a62b8;
   --sky-ink: #2a62b8;
-  --pop: #b91c1c;
+  /* tailwind red-700 (uizze "taste", Works-with strip) and uizze --brand-red (doodle underlines) */
+  --pop: #c10007;
   --pop-ink: #b91c1c;
   --ink-edge: #000000;
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -56,7 +58,7 @@
   --sidebar-accent: #f2f2f2;
   --sidebar-accent-foreground: #101010;
   --sidebar-border: #e7e7e7;
-  --sidebar-ring: #087868;
+  --sidebar-ring: #3476d8;
 }
 
 @theme inline {
@@ -95,6 +97,7 @@
   --color-sun: var(--sun);
   --color-sun-edge: var(--sun-edge);
   --color-sun-ink: var(--sun-ink);
+  --color-teal: var(--teal);
   --color-sky: var(--sky);
   --color-sky-edge: var(--sky-edge);
   --color-sky-ink: var(--sky-ink);

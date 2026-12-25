@@ -102,7 +102,7 @@ export function ToolHero({
         <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">{eyebrow}</p>
         {/* 45 → 64 → 80px, line-height 1.02 like the source */}
         <h1 className="mt-1 text-[clamp(2.8rem,11vw,4rem)] leading-[1.02] font-black tracking-tight text-balance sm:text-[4rem] lg:text-[4.5rem] xl:text-[5rem]">
-          {title} <Jitter text={accent} className="text-brand" />
+          {title} <Jitter text={accent} className="text-pop" />
         </h1>
         <p className="mt-5 max-w-[24em] text-xl leading-snug text-muted-foreground sm:text-[1.6rem]">{blurb}</p>
         <div className="mt-9 max-w-xl">{children}</div>
@@ -165,11 +165,12 @@ function StickerTray() {
 export function WorksWith({ items = ['X / Twitter', 'TikTok', 'Instagram', 'GIPHY', 'your camera roll'] }: { items?: readonly string[] }) {
   return (
     <div className="relative mt-14 lg:mt-20">
-      <div aria-hidden className="absolute top-0 left-1/2 h-px w-screen -translate-x-1/2 bg-border" />
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-b-xl bg-brand px-5 py-2.5 text-white">
-        <span className="text-[15px] text-white/80">Works with</span>
+      <div aria-hidden className="absolute top-0 left-1/2 z-10 h-px w-screen -translate-x-1/2 bg-border" />
+      {/* red-700 strip, rounded bottom only, tucked under the hairline (uizze: pt-5 pb-1.5, shadow-lg) */}
+      <div className="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 rounded-b-lg bg-pop px-4 py-3 text-white shadow-lg sm:px-5 sm:pt-5 sm:pb-1.5">
+        <span className="text-base font-semibold">Works with</span>
         {items.map((t) => (
-          <span key={t} className="text-[15px] font-extrabold">
+          <span key={t} className="text-base font-extrabold">
             {t}
           </span>
         ))}
@@ -234,7 +235,7 @@ function Phone({ children, note, tilt, line }: { children: React.ReactNode; note
 }
 
 // How it works as uizze's stat chain: giant coloured words joined by grey squiggles.
-const CHAIN_COLORS = ['text-brand', 'text-sun', 'text-foreground'] as const
+const CHAIN_COLORS = ['text-teal', 'text-sun', 'text-foreground'] as const
 
 export function HowSteps({
   title,

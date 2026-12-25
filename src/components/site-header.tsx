@@ -81,8 +81,9 @@ export function PromoBanner() {
       Rewriting your CV for every job?{' '}
       <span className="relative inline-block font-bold whitespace-nowrap text-foreground">
         Try FitMyCV free
-        <svg aria-hidden viewBox="0 0 72 10" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1.5 -left-0.5 h-2 w-[calc(100%+0.25rem)] text-pop">
-          <path d="M1 6c6-4 10 3 17 0s10-4 17 0 11 3 18 0 11-3 18 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        {/* uizze's hand underline, its wave repeated for a longer label; non-scaling stroke so stretching never thickens it */}
+        <svg aria-hidden viewBox="0 0 144 10" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute -bottom-1.5 -left-0.5 h-2 w-[calc(100%+0.25rem)] overflow-visible text-pop-ink">
+          <path d="M2 6C8 1 14 9 20 5S31 2 37 5s11 2 17-1 11 0 17 1 11 3 17 0 11-3 17 1 11 2 17-1 11 0 15 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </span>{' '}
       <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
@@ -216,7 +217,7 @@ const GUIDES = [
 
 // uizze's footer: hairline, one big blue link cloud, hairline, a quiet credits row.
 export function SiteFooter() {
-  const cloud = 'text-sky underline decoration-2 underline-offset-[5px] transition-colors hover:text-sky-edge'
+  const cloud = 'text-sky underline decoration-2 underline-offset-4 transition-colors hover:text-sky-edge'
   return (
     <footer className="mx-auto mt-24 w-full max-w-6xl px-4 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] sm:px-6">
       {/* every tool and top guide, crawlable from every page */}

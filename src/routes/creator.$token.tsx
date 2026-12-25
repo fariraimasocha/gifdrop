@@ -180,7 +180,7 @@ function CreatorPage() {
               <button
                 type="button"
                 onClick={() => void copy()}
-                className={`${button} shrink-0 border-transparent bg-brand text-brand-ink hover:bg-mint`}
+                className={`${button} shrink-0 border-transparent bg-brand text-brand-ink hover:bg-brand-deep`}
               >
                 Copy share link
               </button>
