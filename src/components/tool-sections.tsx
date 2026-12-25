@@ -1,6 +1,8 @@
 // Shared look for every tool page (sticker converters, downloaders, future tools).
-// Playful but ordered: chunky Figtree headline + the link box carry the page; doodles,
-// the sticker tray and colour are decoration around that, never competing with it.
+// Soft neutral paper after uizze.com: grey wells hold controls, white chips and glass buttons are
+// the actions, hairlines separate sections. No outlines, no hard shadows. Colour is saved for
+// the accent word, the "works with" strip and the step chain.
+import { Fragment } from 'react'
 import { cn } from '#/lib/utils'
 
 // ponytail: hand-picked from GIPHY trending + one viral X clip; swap files in public/hero when they go stale
@@ -12,23 +14,26 @@ export const HERO_CLIPS = [
   { src: '/hero/harold.mp4', tag: 'it’s fine', at: 'top-56 right-0 rotate-[-5deg] [animation-delay:-3s]' },
 ]
 
-// Pressable keys: colour face + darker bottom edge (see @utility press in styles.css).
+// Button faces (see @utility glass / chip in styles.css). Kept under the old name so call sites stay put.
 export const press = {
-  green: 'press [--edge:var(--brand-edge)] bg-brand text-foreground hover:bg-[#6ff0ab]',
-  dark: 'press [--edge:#000] bg-foreground text-background hover:bg-[#262626]',
-  sun: 'press [--edge:var(--sun-edge)] bg-sun text-foreground hover:bg-[#ffd84f]',
-  white: 'press [--edge:#d4d1ca] border-2 border-foreground bg-card text-foreground hover:bg-[#fffdf7]',
+  green: 'glass font-black',
+  dark: 'glass glass-ink font-black',
+  sun: 'glass glass-sun font-extrabold',
+  white: 'chip btn-pop font-semibold',
 }
 
-// The link box is the main control on every tool page: thick ink outline so it reads as the thing to use.
-export const linkField = 'flex h-16 items-center gap-2 rounded-2xl border-2 border-foreground bg-card pr-2 pl-4 transition focus-within:ring-4 focus-within:ring-brand/40'
-export const pasteButton = cn('h-12 shrink-0 rounded-xl px-5 text-base font-extrabold', press.dark)
+// The link box is a grey well, like uizze's search pill; it lifts to white while you type.
+export const linkField =
+  'flex h-16 items-center gap-2 rounded-[1.35rem] border border-transparent bg-muted pr-1.5 pl-4 transition-[background-color,box-shadow,border-color] duration-200 hover:border-foreground/10 focus-within:border-border focus-within:bg-card focus-within:shadow-[0_10px_24px_rgba(0,0,0,0.08)]'
+// Paste = white chip in the well; Load/Find = the glass primary
+export const pasteButton = 'chip btn-pop h-[3.25rem] shrink-0 rounded-[1.1rem] px-5 text-[15px] font-bold hover:bg-card'
+export const goButton = 'glass h-[3.25rem] shrink-0 px-5 text-[15px] font-black [--glass-r:1.1rem]'
 
 // ── doodles (hand-drawn SVG, decorative) ───────────────────────────────────────
 export function Scribble({ className }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 300 18" preserveAspectRatio="none" className={className}>
-      <path d="M3 12c40-7 90-9 140-6s100 6 154-2" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+      <path d="M3 12c40-7 90-9 140-6s100 6 154-2" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -36,8 +41,8 @@ export function Scribble({ className }: { className?: string }) {
 export function DoodleArrow({ className }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 120 60" className={className}>
-      <path d="M6 40c20-22 52-30 98-14" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M90 14l16 12-18 8" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M6 40c22-26 58-32 100-12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path d="M86 12l20 16-22 10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
@@ -45,10 +50,35 @@ export function DoodleArrow({ className }: { className?: string }) {
 function Squiggle({ className }: { className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 24 72" className={className}>
-      <path d="M12 2c-9 8 9 14 0 22s9 14 0 22 9 14 0 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M12 2c-9 8 9 14 0 22s9 14 0 22 9 14 0 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   )
 }
+
+// letters that jitter in place (uizze's "taste"); screen readers get the plain word
+function Jitter({ text, className }: { text: string; className?: string }) {
+  return (
+    <span className={cn('inline', className)}>
+      <span className="sr-only">{text}</span>
+      {/* words stay whole (nowrap) so lines only break between them */}
+      <span aria-hidden className="jitter">
+        {text.split(' ').map((word, w) => (
+          <Fragment key={w}>
+            {w > 0 && ' '}
+            {/* each word tilts on its own, like a sticker slapped on the line */}
+            <span className="inline-block -rotate-2">
+              {[...word].map((ch, i) => (
+                <span key={i}>{ch}</span>
+              ))}
+            </span>
+          </Fragment>
+        ))}
+      </span>
+    </span>
+  )
+}
+
+const sectionTitle = 'text-[40px] leading-[1.05] font-black tracking-[-0.025em] text-balance sm:text-[56px]'
 
 // ── hero ───────────────────────────────────────────────────────────────────────
 export function ToolHero({
@@ -61,29 +91,28 @@ export function ToolHero({
 }: {
   eyebrow: string
   title: React.ReactNode
-  accent: React.ReactNode
+  accent: string
   blurb: string
   chips: readonly string[]
   children?: React.ReactNode
 }) {
   return (
-    <header className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
-      <div className="min-w-0">
-        <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-pop-ink">{eyebrow}</p>
-        {/* 44 → 60 → 72: the headline shrinks faster than the body copy on phones */}
-        <h1 className="mt-2 text-[44px] leading-[0.98] font-black tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-          {title}{' '}
-          <span className="relative inline-block text-mint-ink">
-            {accent}
-            <Scribble className="absolute -bottom-2 left-0 h-3 w-full text-sun sm:-bottom-3 sm:h-4" />
-          </span>
+    <header className="relative grid items-center gap-12 pt-4 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+      <div className="relative z-10 min-w-0">
+        <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">{eyebrow}</p>
+        {/* 45 → 64 → 80px, line-height 1.02 like the source */}
+        <h1 className="mt-1 text-[clamp(2.8rem,11vw,4rem)] leading-[1.02] font-black tracking-tight text-balance sm:text-[4rem] lg:text-[4.5rem] xl:text-[5rem]">
+          {title} <Jitter text={accent} className="text-brand" />
         </h1>
-        <p className="mt-8 max-w-[30em] text-lg leading-relaxed font-medium text-muted-foreground">{blurb}</p>
-        <div className="mt-8 max-w-xl">{children}</div>
-        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold">
+        <p className="mt-5 max-w-[24em] text-xl leading-snug text-muted-foreground sm:text-[1.6rem]">{blurb}</p>
+        <div className="mt-9 max-w-xl">{children}</div>
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-muted-foreground">
           {chips.map((t) => (
             <li key={t} className="flex items-center gap-1.5">
-              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-brand text-[11px]">✓</span> {t}
+              <svg aria-hidden viewBox="0 0 16 16" className="size-4 text-brand">
+                <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {t}
             </li>
           ))}
         </ul>
@@ -93,54 +122,58 @@ export function ToolHero({
   )
 }
 
-// A WhatsApp-style sticker tray: a ghost grid of tiles with real stickers dropped into it.
-const TRAY: (null | number | { label: string; className: string })[] = [
-  null, 0, null, { label: '𝕏', className: 'bg-foreground text-background text-3xl' },
-  { label: 'GIF', className: 'bg-sun text-foreground' }, null, 3, null,
-  null, 1, null, { label: '♪', className: 'bg-pop text-white text-3xl' },
-  { label: 'IG', className: 'bg-sky text-white' }, null, 4, 2,
+// A ghost grid of rounded tiles (uizze's icon wall) with a few real stickers and platform "app icons" in it.
+type Cell = null | number | { label: string; className: string }
+const TRAY: Cell[] = [
+  null, null, null, null, null, null,
+  null, 0, null, { label: '𝕏', className: 'bg-foreground text-background text-[28px]' }, null, null,
+  null, { label: 'GIF', className: 'bg-sun text-sun-ink' }, null, 3, null, { label: '♪', className: 'bg-[#ff2d55] text-white text-[26px]' },
+  null, null, 1, null, { label: 'IG', className: 'bg-[linear-gradient(45deg,#f9a825,#e91e63_55%,#8e24aa)] text-white' }, null,
+  null, { label: 'GIPHY', className: 'bg-card text-[11px] tracking-wide text-foreground' }, null, 4, 2, null,
+  null, null, null, null, null, null,
 ]
 
 function StickerTray() {
   return (
-    <div aria-hidden className="relative mx-auto hidden w-full max-w-[30rem] lg:block">
-      <div className="grid grid-cols-4 gap-3">
+    <div aria-hidden className="relative mx-auto hidden w-full max-w-[34rem] lg:block">
+      <div className="grid grid-cols-6 gap-4 [mask-image:radial-gradient(75%_75%_at_50%_50%,#000_55%,transparent_100%)]">
         {TRAY.map((cell, i) => {
-          if (cell === null) return <span key={i} className="aspect-square rounded-2xl border-2 border-dashed border-foreground/10" />
+          if (cell === null) return <span key={i} className="aspect-square rounded-[1.1rem] border border-[#ececec]" />
           if (typeof cell === 'number') {
-            const c = HERO_CLIPS[cell]
             return (
-              <span key={i} className="relative aspect-square animate-wiggle" style={{ '--r': `${(i % 3) * 4 - 4}deg`, animationDelay: `${-i * 0.6}s` } as React.CSSProperties}>
-                <video src={c.src} autoPlay loop muted playsInline preload="metadata" className="size-full rounded-2xl border-4 border-card object-cover shadow-[0_10px_24px_-8px_hsl(0_0%_0%/0.35)]" />
-                <span className="absolute -right-2 -bottom-2 rotate-3 rounded-lg bg-foreground px-2 py-0.5 font-hand text-base leading-tight font-bold text-background">{c.tag}</span>
+              <span key={i} className="relative aspect-square animate-bob" style={{ animationDelay: `${-i * 0.7}s` }}>
+                <video src={HERO_CLIPS[cell].src} autoPlay loop muted playsInline preload="metadata" className="size-full rounded-[1.1rem] object-cover shadow-[0_8px_18px_-6px_rgba(0,0,0,0.3)]" />
               </span>
             )
           }
           return (
-            <span key={i} className={cn('grid aspect-square place-items-center rounded-2xl text-xl font-black shadow-[0_4px_0_hsl(0_0%_0%/0.15)]', cell.className)}>
+            <span key={i} className={cn('grid aspect-square place-items-center rounded-[1.1rem] text-lg font-black shadow-[0_6px_14px_-4px_rgba(0,0,0,0.2)]', cell.className)}>
               {cell.label}
             </span>
           )
         })}
       </div>
-      <p className="absolute -bottom-12 left-2 flex items-center gap-2 font-hand text-2xl font-bold text-muted-foreground">
-        <DoodleArrow className="h-8 w-14 -scale-y-100 rotate-[200deg] text-muted-foreground" /> all made right here
+      <p className="absolute right-6 -bottom-6 flex items-center gap-1 font-hand text-[26px] leading-none font-bold text-[#3a3a3a]">
+        <DoodleArrow className="h-7 w-12 -scale-x-100 rotate-[160deg]" /> all made right here
       </p>
     </div>
   )
 }
 
 // ── sections ───────────────────────────────────────────────────────────────────
+// The hero ends on a full-bleed hairline and this strip hangs off it (uizze's "Works with").
 export function WorksWith({ items = ['X / Twitter', 'TikTok', 'Instagram', 'GIPHY', 'your camera roll'] }: { items?: readonly string[] }) {
   return (
-    <div className="mt-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-2xl bg-[#0b5c4f] px-6 py-4 text-white shadow-[0_4px_0_#063d34] sm:justify-start lg:mt-24">
-      <span className="font-hand text-2xl font-bold text-brand">works with</span>
-      {items.map((t, i) => (
-        <span key={t} className="flex items-center gap-6 font-extrabold">
-          {i > 0 && <span aria-hidden className="size-1.5 rounded-full bg-white/50" />}
-          {t}
-        </span>
-      ))}
+    <div className="relative mt-14 lg:mt-20">
+      <div aria-hidden className="absolute top-0 left-1/2 h-px w-screen -translate-x-1/2 bg-border" />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-b-xl bg-brand px-5 py-2.5 text-white">
+        <span className="text-[15px] text-white/80">Works with</span>
+        {items.map((t) => (
+          <span key={t} className="text-[15px] font-extrabold">
+            {t}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
@@ -149,17 +182,17 @@ export function WorksWith({ items = ['X / Twitter', 'TikTok', 'Instagram', 'GIPH
 export function BeforeAfter() {
   const clip = HERO_CLIPS[4].src
   return (
-    <section className="mx-auto mt-24 max-w-5xl text-center sm:mt-32" aria-labelledby="why">
-      <h2 id="why" className="text-4xl leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-5xl">
-        Why not just send the{' '}
-        <span className="relative inline-block font-hand text-[1.25em] font-bold text-pop-ink">GIF?</span>
+    <section className="mx-auto mt-28 max-w-5xl text-center sm:mt-36" aria-labelledby="why">
+      <h2 id="why" className={sectionTitle}>
+        Why not just send the <Jitter text="GIF?" className="text-pop" />
       </h2>
-      <div className="mt-12 grid items-center gap-8 md:grid-cols-[1fr_auto_1fr]">
-        <Phone note="just a GIF 😐">
+      <div className="mt-14 grid items-center gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-4">
+        <Phone note="Just a GIF" tilt="md:-rotate-2" line="text-[#c9c9c9]">
           {/* outgoing bubble with a GIF badge, the way WhatsApp shows a plain GIF */}
           <div className="ml-auto w-[78%] rounded-xl rounded-tr-sm bg-[#d9fdd3] p-1 shadow-sm">
             <div className="relative overflow-hidden rounded-lg">
-              <video src={clip} muted playsInline preload="metadata" className="aspect-square w-full object-cover grayscale-[30%]" />
+              {/* #t= makes the browser paint a still frame without playing */}
+              <video src={`${clip}#t=0.5`} muted playsInline preload="metadata" className="aspect-square w-full object-cover grayscale-[30%]" />
               <span className="absolute inset-0 grid place-items-center">
                 <span className="rounded-full bg-black/60 px-3 py-1.5 text-sm font-extrabold text-white">GIF</span>
               </span>
@@ -167,8 +200,8 @@ export function BeforeAfter() {
             <p className="px-1 pt-1 text-right text-[11px] text-[#5b6b62]">12:04 ✓✓</p>
           </div>
         </Phone>
-        <DoodleArrow className="mx-auto h-12 w-24 rotate-90 text-foreground md:rotate-0" />
-        <Phone note="an actual sticker ✨" good>
+        <DoodleArrow className="mx-auto h-14 w-28 rotate-90 text-foreground md:rotate-0" />
+        <Phone note="With gifdrop" tilt="md:rotate-2" line="text-sun">
           {/* no bubble, transparent edges, loops by itself */}
           <div className="ml-auto w-[62%]">
             <video src={clip} autoPlay loop muted playsInline preload="metadata" className="aspect-square w-full rounded-[28%] object-cover drop-shadow-[0_6px_10px_hsl(0_0%_0%/0.25)]" />
@@ -176,39 +209,63 @@ export function BeforeAfter() {
           </div>
         </Phone>
       </div>
-      <p className="mx-auto mt-12 max-w-[34em] text-lg leading-relaxed font-medium text-muted-foreground">
+      <p className="mx-auto mt-14 max-w-[30em] text-xl leading-snug text-muted-foreground">
         A sticker plays on its own, skips the bubble, and lives in your sticker tray so you can send it again in one tap.
       </p>
     </section>
   )
 }
 
-function Phone({ children, note, good }: { children: React.ReactNode; note: string; good?: boolean }) {
+function Phone({ children, note, tilt, line }: { children: React.ReactNode; note: string; tilt: string; line: string }) {
   return (
-    <figure className="mx-auto w-full max-w-[18rem]">
-      <div className="rounded-[2rem] border-[6px] border-foreground bg-[#efeae2] p-4 shadow-[0_6px_0_#000]">
-        <div className="mb-3 h-1.5 w-16 rounded-full bg-foreground/15" />
-        {children}
+    <figure className="mx-auto w-full max-w-[17rem]">
+      <div className={cn('soft-card rounded-[2.4rem] p-2.5', tilt)}>
+        <div className="rounded-[1.9rem] bg-[#efeae2] p-4 pt-3">
+          <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-black/10" />
+          {children}
+        </div>
       </div>
-      <figcaption className={cn('mt-4 inline-block font-hand text-3xl font-bold', good ? '-rotate-2 text-mint-ink' : 'rotate-2 text-muted-foreground')}>{note}</figcaption>
+      <figcaption className="relative mt-6 inline-block -rotate-2 font-hand text-[32px] leading-none font-bold text-[#2a2a2a]">
+        {note}
+        <Scribble className={cn('absolute -bottom-2.5 left-0 h-2.5 w-full', line)} />
+      </figcaption>
     </figure>
   )
 }
 
-// How it works as a chain of giant coloured verbs joined by squiggles.
-const CHAIN_COLORS = ['text-mint-ink', 'text-sky-ink', 'text-pop-ink'] as const
+// How it works as uizze's stat chain: giant coloured words joined by grey squiggles.
+const CHAIN_COLORS = ['text-brand', 'text-sun', 'text-foreground'] as const
 
-export function HowSteps({ title, words, steps }: { title: string; words: readonly [string, string, string]; steps: readonly (readonly [string, string])[] }) {
+export function HowSteps({
+  title,
+  words,
+  steps,
+  aside,
+}: {
+  title: string
+  words: readonly [string, string, string]
+  steps: readonly (readonly [string, string])[]
+  // a handwritten note that points at the middle step
+  aside?: string
+}) {
   return (
-    <section className="mx-auto mt-24 max-w-3xl text-center sm:mt-32" aria-labelledby="how">
-      <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">how it works</p>
-      <h2 id="how" className="mt-1 text-4xl leading-[1.05] font-black tracking-[-0.03em] text-balance sm:text-5xl">{title}</h2>
+    <section className="mx-auto mt-28 max-w-3xl text-center sm:mt-36" aria-labelledby="how">
+      <h2 id="how" className={sectionTitle}>
+        {title}
+      </h2>
       <ol className="mt-12">
         {steps.map(([t, body], i) => (
           <li key={t}>
-            {i > 0 && <Squiggle className="mx-auto my-4 h-16 w-6 text-foreground/25" />}
-            <h3 className={cn('text-6xl leading-none font-black tracking-[-0.04em] sm:text-7xl', CHAIN_COLORS[i])}>{words[i]}</h3>
-            <p className="mx-auto mt-4 max-w-[28em] text-lg leading-relaxed text-muted-foreground">
+            {i > 0 && <Squiggle className="mx-auto my-5 h-[4.5rem] w-6 text-[#d4d4d4]" />}
+            <h3 className={cn('relative inline-block text-[64px] leading-none font-black tracking-[-0.03em] sm:text-[96px]', CHAIN_COLORS[i])}>
+              {words[i]}
+              {i === 1 && aside && (
+                <span aria-hidden className="absolute top-1/2 left-full ml-4 hidden w-max -translate-y-1/2 items-center gap-2 text-left font-hand text-[28px] leading-[0.9] font-bold tracking-normal text-foreground md:flex">
+                  <DoodleArrow className="h-8 w-14 -scale-x-100" /> {aside}
+                </span>
+              )}
+            </h3>
+            <p className="mx-auto mt-3 max-w-[26em] text-lg leading-relaxed text-muted-foreground">
               <strong className="font-extrabold text-foreground">{t}</strong> {body}
             </p>
           </li>
@@ -219,16 +276,15 @@ export function HowSteps({ title, words, steps }: { title: string; words: readon
 }
 
 // The one raised surface used once a tool is working (editor, results).
-export const toolCard = 'relative z-10 mx-auto scroll-mt-24 rounded-[28px] border-2 border-foreground bg-card p-4 shadow-[0_6px_0_#000] sm:p-8'
+export const toolCard = 'relative z-10 mx-auto scroll-mt-24 rounded-[2rem] soft-card p-4 sm:p-8'
 
 export function FaqSection({ items, children }: { items: readonly (readonly [string, React.ReactNode])[]; children?: React.ReactNode }) {
   return (
-    <section className="mx-auto mt-24 grid max-w-5xl gap-8 sm:mt-32 md:grid-cols-[1fr_2fr] md:gap-16" aria-labelledby="faq">
-      <div>
-        <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">good to know</p>
-        <h2 id="faq" className="mt-1 text-4xl leading-[1.05] font-black tracking-[-0.03em]">Before you ask.</h2>
-      </div>
-      <div className="grid gap-3">
+    <section className="mx-auto mt-28 grid max-w-5xl gap-8 sm:mt-36 md:grid-cols-[1fr_2fr] md:gap-16" aria-labelledby="faq">
+      <h2 id="faq" className={cn(sectionTitle, 'md:text-[48px]')}>
+        Before you ask.
+      </h2>
+      <div className="grid gap-2.5">
         {items.map(([q, a], i) => (
           <Faq key={q} q={q} open={i === 0}>
             {a}
@@ -240,12 +296,13 @@ export function FaqSection({ items, children }: { items: readonly (readonly [str
   )
 }
 
+// a grey well when closed, a white chip when open
 export function Faq({ q, open, children }: { q: string; open?: boolean; children: React.ReactNode }) {
   return (
-    <details open={open} className="group rounded-2xl border-2 border-foreground/10 bg-card px-5 transition-colors open:border-foreground">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
+    <details open={open} className="group rounded-[1.35rem] bg-muted px-5 transition-[background-color,box-shadow] duration-200 open:bg-card open:shadow-[0_10px_24px_rgba(0,0,0,0.08)]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-bold [&::-webkit-details-marker]:hidden">
         {q}
-        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-sun text-xl leading-none font-black transition-transform group-open:rotate-45">
+        <span aria-hidden className="chip grid size-8 shrink-0 place-items-center rounded-full text-lg leading-none font-semibold transition-transform duration-200 group-open:rotate-45 group-open:bg-muted group-open:shadow-none">
           +
         </span>
       </summary>
@@ -258,7 +315,7 @@ export function Faq({ q, open, children }: { q: string; open?: boolean; children
 export function ToolArticle({ children }: { children: React.ReactNode }) {
   return (
     // same left edge as the other sections; the reading measure is capped inside it
-    <section className="mx-auto mt-24 max-w-5xl sm:mt-32 [&_h2]:text-4xl [&_h2]:leading-[1.05] [&_h2]:font-black [&_h2]:tracking-[-0.03em] [&_p]:mt-4 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&>*]:max-w-[34em]">
+    <section className="mx-auto mt-28 max-w-5xl sm:mt-36 [&_h2]:text-[40px] [&_h2]:leading-[1.05] [&_h2]:font-black [&_h2]:tracking-[-0.025em] [&_p]:mt-4 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-muted-foreground [&>*]:max-w-[34em]">
       {children}
     </section>
   )

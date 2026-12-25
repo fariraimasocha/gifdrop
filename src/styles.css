@@ -4,56 +4,59 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Playful paper: chunky Figtree, a handwritten voice, WhatsApp green plus sun/sky/pop accents.
-   Every accent has a darker -edge shade for the pressable 3D bottom edge. */
+/* Soft neutral paper (measured from uizze.com): no outlines, no hard shadows. Depth comes from
+   grey wells, white chips with a soft shadow, and glossy "glass" buttons. Brand = WhatsApp teal. */
 :root {
   color-scheme: light;
-  --background: #f7f7f4;
-  --foreground: #101010;
+  --background: #fafafa;
+  --foreground: #0a0a0a;
   --card: #ffffff;
-  --card-foreground: #101010;
+  --card-foreground: #0a0a0a;
   --popover: #ffffff;
-  --popover-foreground: #101010;
-  --primary: #101010;
+  --popover-foreground: #0a0a0a;
+  --primary: #0a0a0a;
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
-  --secondary-foreground: #101010;
-  --muted: #f5f4f1;
-  --muted-foreground: #6b6966;
-  --accent: #f5f4f1;
-  --accent-foreground: #101010;
+  --secondary-foreground: #0a0a0a;
+  /* the grey "well" every control sits in */
+  --muted: #f2f2f2;
+  --muted-foreground: #575757;
+  --accent: #f2f2f2;
+  --accent-foreground: #0a0a0a;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
-  --border: #e9e7e2;
-  /* control outlines (inputs) need 3:1 against white: #8e8a83 is 3.3:1 */
-  --input: #8e8a83;
-  --ring: #22a36a;
-  /* was #8a8885 (3.4:1). Small text needs 4.5:1, so dim now matches muted text */
-  --dim: #6b6966;
-  --brand: #5be39b;
-  --brand-soft: #e3f4ea;
-  --brand-deep: #22a36a;
-  --brand-ink: #101010;
-  --brand-edge: #1f9a5c;
-  --sun: #ffcf2e;
-  --sun-edge: #d6a300;
-  --sky: #2f6bff;
-  --sky-edge: #1d47c2;
-  --sky-ink: #1d4fd8;
-  --pop: #ff4f6d;
-  --pop-ink: #d81f45;
+  --border: #e7e7e7;
+  /* control outlines (inputs) need 3:1 against white */
+  --input: #8e8e8e;
+  --ring: #087868;
+  --dim: #6b6b6b;
+  /* teal is the action colour (white text 5.6:1); the old mint stays for soft fills */
+  --brand: #087868;
+  --brand-soft: #e2f1ee;
+  --brand-deep: #087868;
+  --brand-ink: #ffffff;
+  --brand-edge: #06584c;
+  --sun: #f8c808;
+  --sun-edge: #f0c106;
+  --sun-ink: #241900;
+  --sky: #3476d8;
+  --sky-edge: #2a62b8;
+  --sky-ink: #2a62b8;
+  --pop: #b91c1c;
+  --pop-ink: #b91c1c;
   --ink-edge: #000000;
-  --mint: #bdf0d2;
-  --mint-ink: #118453;
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --mint: #d5efe9;
+  --mint-ink: #087868;
   --radius: 1.75rem;
   --sidebar: #ffffff;
-  --sidebar-foreground: #6b6966;
+  --sidebar-foreground: #575757;
   --sidebar-primary: #101010;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f5f4f1;
+  --sidebar-accent: #f2f2f2;
   --sidebar-accent-foreground: #101010;
-  --sidebar-border: #e9e7e2;
-  --sidebar-ring: #22a36a;
+  --sidebar-border: #e7e7e7;
+  --sidebar-ring: #087868;
 }
 
 @theme inline {
@@ -91,6 +94,7 @@
   --color-brand-edge: var(--brand-edge);
   --color-sun: var(--sun);
   --color-sun-edge: var(--sun-edge);
+  --color-sun-ink: var(--sun-ink);
   --color-sky: var(--sky);
   --color-sky-edge: var(--sky-edge);
   --color-sky-ink: var(--sky-ink);
@@ -147,13 +151,14 @@
 }
 /* transparent-pixel checkerboard behind the sticker preview */
 @utility bg-checker {
-  background: repeating-conic-gradient(#f5f4f1 0 25%, #fdfcfb 0 50%) 0 0 / 18px
+  background: repeating-conic-gradient(#f2f2f2 0 25%, #fdfdfd 0 50%) 0 0 / 18px
     18px;
 }
 
 /* Editorial pages share one measure for headlines and a narrower one for reading. */
 .guide-shell {
-  width: min(100% - 3rem, 70rem);
+  /* 72rem column minus the 1.5rem gutters = the same left edge as the header and tool pages */
+  width: min(100% - 3rem, 69rem);
   margin: 0 auto;
   padding: clamp(2.5rem, 5vw, 5rem) 0 6rem;
 }
@@ -172,10 +177,10 @@
   margin-bottom: 2rem;
 }
 .guide-mast h1 {
-  font-size: clamp(3.4rem, 7vw, 6.25rem);
+  font-size: clamp(3.4rem, 7vw, 5.5rem);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 .guide-mast h1 span {
   color: var(--pop);
@@ -190,11 +195,11 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   overflow: hidden;
-  border: 2px solid var(--foreground);
-  border-radius: 28px;
-  background: var(--sun);
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--card);
   color: var(--foreground);
-  box-shadow: 0 6px 0 #000;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.1);
 }
 .feature-copy {
   padding: clamp(2rem, 4vw, 4rem);
@@ -206,39 +211,28 @@
 .guide-label {
   display: block;
   font: 700 1.35rem/1.1 var(--font-hand);
-  color: var(--pop-ink);
+  color: var(--muted-foreground);
 }
 .feature-copy .guide-label {
-  color: var(--foreground);
+  color: var(--muted-foreground);
   font-size: 1.6rem;
   transform: rotate(-2deg);
 }
 .feature-copy h2 {
   max-width: 16ch;
-  font-size: clamp(2rem, 3.6vw, 3.55rem);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
 }
 .guide-button {
+  @apply glass;
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.85rem 1.3rem;
-  border: 2px solid var(--foreground);
-  border-radius: 1rem;
-  background: var(--brand);
-  color: var(--foreground);
-  font-weight: 800;
-  box-shadow: 0 4px 0 var(--foreground);
-  transition: transform 0.1s, box-shadow 0.1s;
-}
-.guide-button:hover {
-  background: #6ff0ab;
-}
-.guide-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--foreground);
+  gap: 0.75rem;
+  height: 3.5rem;
+  padding: 0 1.5rem 2px;
+  font-weight: 900;
 }
 .reaction-stage {
   position: relative;
@@ -247,10 +241,9 @@
   place-items: center;
   padding: 2rem;
   overflow: hidden;
-  border-left: 2px solid var(--foreground);
-  background-color: var(--sky);
-  background-image: radial-gradient(#ffffff40 1.5px, transparent 1.5px);
-  background-size: 14px 14px;
+  background-color: var(--muted);
+  background-image: radial-gradient(#d9d9d9 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
 }
 .reaction-print {
   position: relative;
@@ -262,26 +255,26 @@
   content: '';
   position: absolute;
   inset: 0;
-  transform: rotate(-13deg) translate(-5%, 1%);
-  background: var(--pop);
-  border: 2px solid var(--foreground);
-  border-radius: 18px;
+  transform: rotate(-10deg) translate(-6%, 2%);
+  background: var(--sun);
+  border-radius: 1.4rem;
+  box-shadow: 0 8px 18px -6px rgb(0 0 0 / 0.25);
   z-index: -1;
 }
 .reaction-print video {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border: 2px solid var(--foreground);
-  border-radius: 18px;
-  box-shadow: 0 6px 0 #000;
+  border-radius: 1.4rem;
+  box-shadow: 0 12px 28px -8px rgb(0 0 0 / 0.35);
 }
 .reaction-print button {
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
   color: white;
-  background: var(--foreground);
+  background: rgb(10 10 10 / 0.8);
+  backdrop-filter: blur(6px);
   border-radius: 2rem;
   padding: 0.55rem 0.9rem;
   font: 700 0.85rem var(--font-sans);
@@ -306,17 +299,16 @@
   grid-template-columns: auto 1fr auto;
   gap: 1.25rem;
   align-items: center;
-  margin-bottom: 0.75rem;
-  padding: 1rem 1.25rem 1rem 1rem;
-  border: 2px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  border-radius: 22px;
-  background: var(--card);
-  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  margin-bottom: 0.625rem;
+  padding: 0.875rem 1.125rem 0.875rem 0.875rem;
+  border-radius: 1.35rem;
+  background: var(--muted);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-spring);
 }
 .guide-row:hover {
-  border-color: var(--foreground);
-  box-shadow: 0 5px 0 #000;
-  transform: translateY(-2px);
+  background: var(--card);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  transform: scale(1.01);
 }
 .guide-list li:first-child .guide-row {
   margin-top: 0;
@@ -325,17 +317,17 @@
   width: 3.75rem;
   height: 3.75rem;
   object-fit: cover;
-  border: 2px solid var(--foreground);
-  border-radius: 14px;
+  border-radius: 1rem;
   transform: rotate(-4deg);
+  box-shadow: 0 6px 14px -4px rgb(0 0 0 / 0.25);
 }
 .guide-row strong {
   display: block;
-  margin-top: 0.15rem;
-  font-size: clamp(1.12rem, 2vw, 1.45rem);
-  font-weight: 850;
+  margin-top: 0.1rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
 }
 .guide-arrow {
   display: grid;
@@ -343,9 +335,10 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 999px;
-  background: var(--sun);
-  font-size: 1.1rem;
-  font-weight: 900;
+  background: var(--background);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  font-size: 1rem;
+  font-weight: 700;
 }
 .article-heading nav a:hover,
 .article-rail a:hover {
@@ -370,9 +363,9 @@
 .article-heading h1 {
   max-width: 20ch;
   margin: 1.25rem 0 1rem;
-  font-size: clamp(2.5rem, 5.6vw, 5rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   font-weight: 900;
   text-wrap: balance;
 }
@@ -398,7 +391,7 @@
   display: grid;
   grid-template-columns: minmax(10rem, 14rem) minmax(0, 40rem);
   gap: clamp(2rem, 6vw, 6rem);
-  border-top: 2px dashed color-mix(in srgb, var(--foreground) 25%, transparent);
+  border-top: 1px solid var(--border);
   padding-top: 2.5rem;
 }
 .article-rail {
@@ -426,22 +419,20 @@
   position: relative;
   margin-top: 1rem;
   padding: clamp(1.5rem, 3vw, 2rem);
-  border: 2px solid var(--foreground);
-  border-radius: 22px;
-  background: #fff6d6;
-  box-shadow: 0 5px 0 #000;
+  border-radius: 1.6rem;
+  background: var(--muted);
   color: var(--foreground);
 }
 .article-answer::before {
   content: 'the short answer';
   position: absolute;
-  top: -1.05rem;
+  top: -0.95rem;
   left: 1.25rem;
-  padding: 0 0.6rem;
-  border-radius: 0.5rem;
-  background: var(--sun);
-  border: 2px solid var(--foreground);
-  font: 700 1.2rem/1.4 var(--font-hand);
+  padding: 0.1rem 0.75rem;
+  border-radius: 0.8rem;
+  background: var(--background);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  font: 700 1.25rem/1.4 var(--font-hand);
   transform: rotate(-2deg);
 }
 .prose-post :is(p, ol, ul) + :is(p, ol, ul) {
@@ -481,10 +472,10 @@
 }
 .prose-post li::marker {
   font-weight: 900;
-  color: var(--pop-ink);
+  color: var(--brand);
 }
 .prose-post a {
-  color: var(--sky-ink);
+  color: var(--sky);
   font-weight: 700;
   text-decoration: underline;
   text-decoration-thickness: 2px;
@@ -497,14 +488,15 @@
   margin-bottom: 0.75rem;
 }
 .guide-faq details {
-  margin-top: 0.75rem;
+  margin-top: 0.625rem;
   padding: 0 1.25rem;
-  border: 2px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-  border-radius: 18px;
-  background: var(--card);
+  border-radius: 1.35rem;
+  background: var(--muted);
+  transition: background-color 0.2s, box-shadow 0.2s;
 }
 .guide-faq details[open] {
-  border-color: var(--foreground);
+  background: var(--card);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
 }
 .guide-faq summary {
   display: flex;
@@ -513,7 +505,7 @@
   gap: 1rem;
   padding: 1rem 0;
   cursor: pointer;
-  font-weight: 800;
+  font-weight: 700;
 }
 .guide-faq summary::-webkit-details-marker {
   display: none;
@@ -525,9 +517,10 @@
   width: 2rem;
   height: 2rem;
   border-radius: 999px;
-  background: var(--sun);
-  font: 900 1.25rem/1 var(--font-sans);
-  transition: transform 0.15s;
+  background: var(--background);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  font: 600 1.15rem/1 var(--font-sans);
+  transition: transform 0.2s;
 }
 .guide-faq details[open] summary span {
   transform: rotate(45deg);
@@ -566,8 +559,6 @@
   }
   .reaction-stage {
     padding: 1.25rem;
-    border-left: 0;
-    border-top: 2px solid var(--foreground);
   }
   .reaction-print {
     width: 8rem;
@@ -606,15 +597,102 @@
   }
 }
 
-/* Pressable buttons: a solid darker bottom edge instead of a blurry shadow, so they read as
-   physical keys. Pressing sinks the face onto the edge. Set --edge per colour. */
-@utility press {
-  box-shadow: 0 4px 0 var(--edge, var(--ink-edge));
-  transition: translate 80ms ease-out, box-shadow 80ms ease-out, background-color 150ms;
-  &:active {
-    translate: 0 3px;
-    box-shadow: 0 1px 0 var(--edge, var(--ink-edge));
+/* Glass buttons (uizze recipe): a pale accent gradient with two glare stripes forms the rim,
+   and ::before fills the face with the accent. Set --glass-accent / --glass-text per colour. */
+@utility glass {
+  --glass-accent: var(--brand);
+  --glass-hover: color-mix(in srgb, var(--glass-accent), black 12%);
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--glass-accent) 30%, white);
+  border-radius: var(--glass-r, 25px);
+  padding-bottom: 2px;
+  color: var(--glass-text, #fff);
+  background:
+    linear-gradient(112deg, transparent 12%, #fffffff2 14%, transparent 19%, transparent 70%, #fffffff2 74%, transparent 82%),
+    linear-gradient(180deg, #f8fcff 0%, color-mix(in srgb, var(--glass-accent) 24%, white) 35%, #eff7ff 60%, color-mix(in srgb, var(--glass-accent) 32%, white) 86%, #edf5ff 100%);
+  box-shadow:
+    inset 0 1px #fff, inset 1px 0 #fff, inset -1px 0 #fffc, inset 0 -2px 1px #fff,
+    0 1px rgb(126 148 181 / 0.25), 0 4px 8px rgb(35 56 85 / 0.08);
+  transition: transform 0.2s var(--ease-spring), box-shadow 0.2s ease-out;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 2px 2px 4px;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgb(255 255 255 / 0.65);
+    border-radius: calc(var(--glass-r, 25px) - 3.4px);
+    background: var(--glass-accent);
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.4), 0 1px 3px rgb(26 49 83 / 0.25);
+    transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out;
   }
+  &:hover::before {
+    background: var(--glass-hover);
+    box-shadow: inset 0 1px rgb(255 255 255 / 0.55), 0 2px 4px rgb(26 49 83 / 0.3);
+  }
+  &:hover:not(:disabled) {
+    transform: scale(1.02);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+  &:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+    outline-offset: 3px;
+  }
+}
+@utility glass-sun {
+  --glass-accent: var(--sun);
+  --glass-hover: var(--sun-edge);
+  --glass-text: var(--sun-ink);
+}
+@utility glass-ink {
+  --glass-accent: var(--foreground);
+  --glass-text: var(--background);
+}
+@utility glass-sky {
+  --glass-accent: var(--sky);
+}
+/* the white chip that sits inside a grey well (uizze "Get Full Access") */
+@utility chip {
+  background: var(--background);
+  color: var(--foreground);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+}
+/* springy hover/press for anything clickable that isn't glass */
+@utility btn-pop {
+  transition: transform 0.2s var(--ease-spring), background-color 0.15s ease-out, color 0.15s ease-out, box-shadow 0.2s ease-out;
+  &:hover:not(:disabled) {
+    transform: scale(1.02);
+  }
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+}
+/* soft card: white, hairline, one soft shadow */
+@utility soft-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.1);
+}
+/* uizze's "taste": letters jitter in place, two-step, each on its own beat */
+@keyframes jitter {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(0.5px, -1px) rotate(-2deg); }
+  100% { transform: translate(-0.5px, 0.5px) rotate(1.5deg); }
+}
+/* markup: .jitter > word span > letter spans */
+@utility jitter {
+  & > span > span {
+    display: inline-block;
+    animation: jitter 0.52s steps(2) infinite alternate;
+  }
+  & > span > span:nth-child(2n) { animation-duration: 0.48s; animation-delay: -90ms; }
+  & > span > span:nth-child(3n) { animation-duration: 0.56s; animation-delay: -160ms; }
+  & > span > span:nth-child(4n) { animation-duration: 0.5s; animation-delay: -240ms; }
 }
 @keyframes wiggle {
   0%, 100% { rotate: var(--r, 0deg); }
@@ -624,6 +702,7 @@
   animation: wiggle 4s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .animate-wiggle { animation: none; }
-  .press:active { translate: none; }
+  .animate-wiggle,
+  .jitter > span > span { animation: none; }
+  .glass, .btn-pop { transition: none; transform: none !important; }
 }
