@@ -36,9 +36,9 @@ export function DropZone({ onFile, disabled }: { onFile: (f: File) => void; disa
         if (!disabled) pick(e.dataTransfer.files)
       }}
       className={cn(
-        'group relative flex w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/25 bg-transparent px-3 py-3 text-left outline-none transition-colors',
-        'hover:border-foreground hover:bg-card focus-visible:border-foreground',
-        dragging && 'border-foreground bg-brand-soft',
+        'group relative flex w-full cursor-pointer items-center gap-3 rounded-[1.35rem] border border-dashed border-[#d6d6d6] bg-transparent px-3 py-3 text-left outline-none transition-[background-color,border-color] duration-200',
+        'hover:border-transparent hover:bg-muted focus-visible:border-foreground/30',
+        dragging && 'border-brand bg-brand-soft',
         disabled && 'pointer-events-none opacity-50',
       )}
     >
@@ -54,17 +54,17 @@ export function DropZone({ onFile, disabled }: { onFile: (f: File) => void; disa
         }}
       />
       {/* icon at its drawn size inside a coloured tile, so it doesn't out-shout the text */}
-      <span className={cn('grid size-11 shrink-0 -rotate-3 place-items-center rounded-xl bg-sun transition', dragging && 'scale-110 rotate-0')}>
+      <span className={cn('chip grid size-11 shrink-0 -rotate-3 place-items-center rounded-[0.9rem] transition-transform duration-200', dragging && 'scale-110 rotate-0')}>
         <PixelarticonsImagePlus className="size-5" />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-extrabold">{dragging ? 'Drop it!' : 'Or drop the drama here'}</span>
+        <span className="block font-bold">{dragging ? 'Drop it!' : 'Or drop the drama here'}</span>
         <span className="block text-sm text-muted-foreground">
           <span className="pointer-coarse:hidden">A video or GIF, up to 25 MB</span>
           <span className="hidden pointer-coarse:inline">Pick a video or GIF from your phone</span>
         </span>
       </span>
-      <span className="shrink-0 rounded-xl border-2 border-foreground bg-card px-3 py-1.5 text-sm font-extrabold">Choose</span>
+      <span className="shrink-0 rounded-[0.9rem] bg-muted px-3.5 py-2 text-sm font-semibold text-muted-foreground transition-colors group-hover:bg-card group-hover:text-foreground">Choose</span>
     </div>
   )
 }

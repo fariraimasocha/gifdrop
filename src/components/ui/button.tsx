@@ -8,17 +8,20 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/85",
-        brand: "border-2 border-foreground bg-brand text-brand-ink shadow-[0_5px_0_var(--foreground)] hover:bg-[#7fdcae] active:translate-y-[3px] active:shadow-[0_2px_0_var(--foreground)]",
+        default: "glass glass-ink font-black",
+        // glass faces: see @utility glass in styles.css
+        brand: "glass font-black",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:bg-destructive/60 dark:focus-visible:ring-destructive/40",
         outline:
           "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
-          "border-2 border-border bg-secondary text-secondary-foreground hover:bg-muted",
+          "btn-pop rounded-[1.35rem] bg-muted text-foreground hover:bg-[#ebebeb]",
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // no face of its own: for buttons styled by goButton / pasteButton / chip
+        plain: "",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",

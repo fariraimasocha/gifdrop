@@ -8,8 +8,8 @@ import { press } from '#/components/tool-sections'
 function Oops({ title, body, children }: { title: string; body: string; children: React.ReactNode }) {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 pt-10 pb-24 sm:px-6 sm:pt-16">
-      <section className="rounded-[28px] border-2 border-foreground bg-card px-6 py-16 text-center shadow-[0_6px_0_#000] sm:py-20">
-        <p className="font-hand text-3xl font-bold text-pop-ink">well, that’s awkward</p>
+      <section className="soft-card rounded-[2rem] px-6 py-16 text-center sm:py-20">
+        <p className="inline-block -rotate-2 font-hand text-3xl font-bold text-muted-foreground">well, that’s awkward</p>
         <h1 className="mt-1 text-4xl font-black tracking-[-0.035em] text-balance sm:text-5xl">{title}</h1>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-muted-foreground">{body}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">{children}</div>
@@ -18,8 +18,8 @@ function Oops({ title, body, children }: { title: string; body: string; children
   )
 }
 
-const primary = `inline-flex h-12 items-center rounded-2xl border-2 border-foreground px-6 font-extrabold ${press.green}`
-const secondary = `inline-flex h-12 items-center rounded-2xl px-6 font-extrabold ${press.white}`
+const primary = `inline-flex h-14 items-center px-6 ${press.green}`
+const secondary = `inline-flex h-14 items-center rounded-[1.35rem] px-6 ${press.white}`
 
 export function NotFound() {
   return (

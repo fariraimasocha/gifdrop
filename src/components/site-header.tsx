@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from '@tanstack/react-router'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/components/ui/dropdown-menu'
 import { FITMYCV_URL } from '#/lib/site'
@@ -33,43 +34,58 @@ export const NAV = [
   { title: 'My stickers', url: '/history' },
 ] as const
 
-export function Logo() {
+// Wordmark only, every letter knocked a little off its baseline (same trick as uizze's logo).
+// [letter, transform, optional margin-right to fix kerning lost to inline-block]
+const LETTERS: [string, string, string?][] = [
+  ['g', 'translate(-0.5px,-1px) rotate(-3deg)'],
+  ['i', 'translate(0.5px,1.5px) rotate(4deg)'],
+  ['f', 'translate(0,-0.5px) rotate(-2deg)', '-0.02em'],
+  ['d', 'translate(0.5px,1px) rotate(3deg)'],
+  ['r', 'translate(0,-1px) rotate(-4deg)'],
+  ['o', 'translate(-0.5px,1px) rotate(2deg)'],
+  ['p', 'translate(0,-0.5px) rotate(-3deg)'],
+]
+
+export function Logo({ className }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2.5">
-      {/* pixel droplet on a 12x12 grid, so it stays crisp at small sizes; public/favicon.svg uses the same shape */}
-      <span className="grid size-9 -rotate-6 place-items-center rounded-xl bg-brand">
-        <svg viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden className="size-5 rotate-6">
-          <path className="fill-brand-ink" d="M5 0h2v2h1v2h1v1h1v2h1v3h-1v1h-1v1h-6v-1h-1v-1h-1v-3h1v-2h1v-1h1v-2h1z" />
-          <path className="fill-brand" d="M5 5h1v1h1v1h1v1h-1v1h-1v1h-1z" />
-        </svg>
-      </span>
-      <span className="font-display text-[22px] font-black tracking-[-0.04em] text-foreground">
-        gif<span className="bg-[linear-gradient(transparent_60%,var(--brand)_60%)]">drop</span>
-      </span>
+    <span className={cn('flex items-baseline text-[1.75rem] leading-none font-black tracking-[-0.03em] text-[#262626]', className)}>
+      {LETTERS.map(([ch, t, mr = '0.01em']) => (
+        <span key={ch} className="inline-block" style={{ transform: t, marginRight: mr }}>
+          {ch}
+        </span>
+      ))}
     </span>
   )
 }
 
-const pill = 'flex h-11 items-center gap-2 rounded-full border-2 px-4 text-[15px] font-semibold transition'
-// pill links; the page you're on gets a sun highlight, like a marker pen
-const navLink = 'rounded-full px-3.5 py-2 text-[15px] font-bold text-foreground/70 transition-colors hover:bg-foreground/[0.06] hover:text-foreground data-[status=active]:bg-sun data-[status=active]:text-foreground'
-// one panel look for the desktop dropdown and the phone menu
-const menuPanel = 'rounded-3xl border-2 border-foreground bg-card p-2 shadow-[0_6px_0_#000]'
-const menuHeading = 'px-4 pt-2 font-hand text-xl font-bold text-pop-ink'
+// header padding at the top = the 72rem content column, so logo, headline and footer share one left edge.
+// uizze's controls: a grey well with segments inside. Active tab = a background-coloured segment,
+// the call to action = the same segment plus a soft shadow (the "chip").
+const well = 'flex h-12 items-center rounded-[1.35rem] bg-muted p-1'
+const segment =
+  'flex h-full items-center gap-1.5 rounded-[1.1rem] px-4 text-[15px] font-semibold whitespace-nowrap text-muted-foreground outline-none transition-[background-color,color,box-shadow] duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/30 data-[status=active]:bg-background data-[status=active]:text-foreground'
+const menuPanel = 'rounded-[1.6rem] border border-[#ececec] bg-card p-2 shadow-[0_10px_24px_rgba(0,0,0,0.08)]'
+const menuHeading = 'px-4 pt-3 pb-1 text-[13px] font-semibold text-muted-foreground'
+const menuItem = 'rounded-[1.1rem] px-4 py-2.5 text-[15px] font-semibold text-foreground hover:bg-muted data-[status=active]:bg-muted'
 
-// cross-promo for fitmycv; utm tags in FITMYCV_URL let fitmycv's analytics count these clicks
+// cross-promo for fitmycv; utm tags in FITMYCV_URL let fitmycv's analytics count these clicks.
+// A quiet line, not a black bar: same voice as uizze's "Lifetime is on sale".
 export function PromoBanner() {
   return (
     <a
       href={FITMYCV_URL}
       target="_blank"
       rel="noopener"
-      className="group block bg-foreground px-4 py-2.5 text-center text-[14px] leading-snug text-background pt-[calc(env(safe-area-inset-top)+0.625rem)]"
+      className="group block px-4 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-1 text-center text-[14px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
     >
-      Hate rewriting your CV and cover letter for every job?{' '}
-      <span className="font-semibold whitespace-nowrap text-brand underline decoration-2 underline-offset-4 group-hover:no-underline">
-        Try FitMyCV free →
-      </span>
+      Rewriting your CV for every job?{' '}
+      <span className="relative inline-block font-bold whitespace-nowrap text-foreground">
+        Try FitMyCV free
+        <svg aria-hidden viewBox="0 0 72 10" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-1.5 -left-0.5 h-2 w-[calc(100%+0.25rem)] text-pop">
+          <path d="M1 6c6-4 10 3 17 0s10-4 17 0 11 3 18 0 11-3 18 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </span>{' '}
+      <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
     </a>
   )
 }
@@ -81,18 +97,20 @@ function FreeTools() {
   return (
     // not modal: a site menu shouldn't lock the page from scrolling while it's open
     <DropdownMenu modal={false}>
-      <DropdownMenuTrigger className={cn(navLink, 'group flex items-center gap-1.5 outline-none focus-visible:underline data-[state=open]:text-foreground', here && 'bg-sun text-foreground')}>
+      <DropdownMenuTrigger data-status={here ? 'active' : undefined} className={cn(segment, 'group data-[state=open]:bg-background data-[state=open]:text-foreground')}>
         Free tools
-        <span aria-hidden className="mb-1 size-2 rotate-45 border-r-2 border-b-2 border-current transition-transform group-data-[state=open]:mt-1.5 group-data-[state=open]:mb-0 group-data-[state=open]:rotate-[225deg]" />
+        <svg aria-hidden viewBox="0 0 12 12" className="size-3 transition-transform duration-200 group-data-[state=open]:rotate-180">
+          <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" sideOffset={14} className={cn(menuPanel, 'w-72')}>
+      <DropdownMenuContent align="start" sideOffset={10} className={cn(menuPanel, 'w-72')}>
         {TOOLS.map((group, i) => (
           <div key={group.label}>
-            {i > 0 && <DropdownMenuSeparator className="mx-2 my-2" />}
+            {i > 0 && <DropdownMenuSeparator className="mx-3 my-1.5 bg-border" />}
             <DropdownMenuGroup>
               <DropdownMenuLabel className={menuHeading}>{group.label}</DropdownMenuLabel>
               {group.links.map((l) => (
-                <DropdownMenuItem key={l.url} asChild className="cursor-pointer rounded-2xl px-4 py-2.5 text-[15px] font-bold focus:bg-foreground/[0.06] data-[status=active]:bg-sun">
+                <DropdownMenuItem key={l.url} asChild className={cn(menuItem, 'cursor-pointer focus:bg-muted')}>
                   <Link to={l.url} hash={'hash' in l ? l.hash : undefined}>{l.title}</Link>
                 </DropdownMenuItem>
               ))}
@@ -105,57 +123,75 @@ function FreeTools() {
 }
 
 export function SiteHeader() {
+  // uizze: at the top the bar is roomy with a big logo; once you scroll the logo shrinks,
+  // the padding tightens and the bar goes clear so only the pills float over the page
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
   const closeMenu = (e: React.MouseEvent<HTMLElement>) => e.currentTarget.closest('details')?.removeAttribute('open')
-  const mobileLink = 'rounded-2xl px-4 py-3 text-[17px] font-bold hover:bg-foreground/[0.06] data-[status=active]:bg-sun'
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-foreground bg-background/95 pt-[env(safe-area-inset-top)] backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-7xl items-center gap-2 px-4 sm:gap-8 sm:px-6">
-        <Link to="/" aria-label="gifdrop home" className="mr-auto md:mr-0">
-          <Logo />
+    // phones: the bar scrolls away with the page (like the source); md+: it sticks
+    <header data-scrolled={scrolled || undefined} className="group/bar relative z-30 bg-background transition-colors duration-300 md:sticky md:top-0 md:data-scrolled:bg-transparent">
+      <div className="relative mx-auto flex h-16 items-center gap-2 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.2,0,0,1)] sm:px-6 md:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))] md:group-data-scrolled/bar:px-8">
+        <Link to="/" aria-label="gifdrop home" className="mr-auto flex h-11 items-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-foreground/30">
+          <Logo className="origin-left scale-[1.15] drop-shadow-[0_8px_14px_rgba(0,0,0,0.12)] transition-[scale,filter] duration-300 ease-[cubic-bezier(0.2,0,0,1)] md:scale-[1.45] md:group-data-scrolled/bar:scale-[0.62] md:group-data-scrolled/bar:drop-shadow-none" />
         </Link>
-        <nav aria-label="Main" className="mr-auto hidden items-center gap-1 md:flex">
+
+        <nav aria-label="Main" className={cn(well, 'hidden lg:flex')}>
           <FreeTools />
-          {NAV.map((n) => (
-            <Link key={n.url} to={n.url} className={navLink}>
+          {NAV.slice(0, 2).map((n) => (
+            <Link key={n.url} to={n.url} className={segment}>
               {n.title}
             </Link>
           ))}
         </nav>
-        <Link to="/history" className={`${pill} hidden border-foreground font-bold sm:flex md:hidden ${press.white}`}>
-          My stickers
-        </Link>
-        <Link to="/" hash="make" className={`${pill} border-foreground font-extrabold ${press.green}`}>
-          <span>Make<span className="hidden sm:inline"> a sticker</span></span>
-        </Link>
-        {/* phones: native disclosure menu, no JS; closes on navigation because the page re-renders */}
-        <details className="group relative md:hidden">
-          <summary aria-label="Menu" className={cn('grid size-11 cursor-pointer list-none place-items-center rounded-2xl border-2 border-foreground [&::-webkit-details-marker]:hidden', press.white)}>
-            <span aria-hidden className="grid w-5 gap-1.5">
-              <span className="h-0.5 rounded bg-foreground" />
-              <span className="h-0.5 rounded bg-foreground" />
-              <span className="h-0.5 rounded bg-foreground" />
+        <span aria-hidden className="mx-2 hidden h-4 w-px bg-border lg:block" />
+
+        {/* relative: the phone menu panel lines up with this pill's right edge */}
+        <div className={cn(well, 'relative')}>
+          <Link to="/history" className={cn(segment, 'hidden sm:flex')}>
+            My stickers
+          </Link>
+          {/* phones and tablets: everything else lives behind Menu */}
+          <details className="group/menu lg:hidden">
+            <summary aria-label="Menu" className={cn(segment, 'cursor-pointer list-none group-open/menu:bg-background group-open/menu:text-foreground [&::-webkit-details-marker]:hidden')}>
+              <span aria-hidden className="grid w-4 gap-[3px]">
+                <span className="h-[2px] rounded bg-current" />
+                <span className="h-[2px] rounded bg-current" />
+                <span className="h-[2px] rounded bg-current" />
+              </span>
+              Menu
+            </summary>
+            <nav aria-label="Mobile" className={cn(menuPanel, 'absolute right-0 mt-3 grid max-h-[calc(100svh-7rem)] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto')}>
+              {TOOLS.map((group) => (
+                <div key={group.label} className="grid">
+                  <p className={menuHeading}>{group.label}</p>
+                  {group.links.map((l) => (
+                    <Link key={l.url} to={l.url} hash={'hash' in l ? l.hash : undefined} onClick={closeMenu} className={menuItem}>
+                      {l.title}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+              <hr className="mx-3 my-1.5 border-border" />
+              {NAV.map((n) => (
+                <Link key={n.url} to={n.url} onClick={closeMenu} className={menuItem}>
+                  {n.title}
+                </Link>
+              ))}
+            </nav>
+          </details>
+          <Link to="/" hash="make" className={cn(segment, 'chip px-4 text-foreground sm:px-5')}>
+            <span>
+              Make<span className="hidden sm:inline"> a sticker</span>
             </span>
-          </summary>
-          <nav aria-label="Mobile" className={cn(menuPanel, 'absolute right-0 mt-2 grid max-h-[calc(100svh-9rem)] w-72 overflow-y-auto')}>
-            {TOOLS.map((group) => (
-              <div key={group.label} className="grid">
-                <p className={menuHeading}>{group.label}</p>
-                {group.links.map((l) => (
-                  <Link key={l.url} to={l.url} hash={'hash' in l ? l.hash : undefined} onClick={closeMenu} className={mobileLink}>
-                    {l.title}
-                  </Link>
-                ))}
-              </div>
-            ))}
-            <hr className="mx-2 my-2 border-t-2 border-dashed border-foreground/20" />
-            {NAV.map((n) => (
-              <Link key={n.url} to={n.url} onClick={closeMenu} className={mobileLink}>
-                {n.title}
-              </Link>
-            ))}
-          </nav>
-        </details>
+          </Link>
+        </div>
       </div>
     </header>
   )
@@ -178,49 +214,55 @@ const GUIDES = [
   { title: 'Download X videos', url: '/blog/how-to-download-twitter-videos' },
 ] as const
 
+// uizze's footer: hairline, one big blue link cloud, hairline, a quiet credits row.
 export function SiteFooter() {
-  const link = 'text-muted-foreground hover:text-foreground'
-  const cloud = 'font-extrabold text-sky-ink underline decoration-2 underline-offset-4 hover:decoration-sky hover:text-foreground'
+  const cloud = 'text-sky underline decoration-2 underline-offset-[5px] transition-colors hover:text-sky-edge'
   return (
-    <footer className="mt-16 bg-card">
-      {/* one big link cloud: every tool and top guide, crawlable from every page */}
-      <div className="mx-auto max-w-6xl border-t-2 border-foreground px-4 py-12 sm:px-6">
-        <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">everything gifdrop does</p>
-        <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xl leading-snug sm:text-2xl">
-          <Link to="/" hash="make" className={cloud}>Make a sticker</Link>
-          {TOOLS.flatMap((g): readonly { title: string; url: string; hash?: string }[] => g.links).map((l) => (
-            <Link key={l.url} to={l.url} hash={l.hash} className={cloud}>
-              {l.title}
-            </Link>
-          ))}
-          {GUIDES.map((g) => (
-            <a key={g.url} href={g.url} className={cloud}>
-              {g.title}
+    <footer className="mx-auto mt-24 w-full max-w-6xl px-4 pb-[calc(env(safe-area-inset-bottom)+2.5rem)] sm:px-6">
+      {/* every tool and top guide, crawlable from every page */}
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-10 pb-10 text-[24px] leading-snug font-black sm:text-[32px]">
+        <Link to="/" hash="make" className={cloud}>
+          Make a sticker
+        </Link>
+        {TOOLS.flatMap((g): readonly { title: string; url: string; hash?: string }[] => g.links).map((l) => (
+          <Link key={l.url} to={l.url} hash={l.hash} className={cloud}>
+            {l.title}
+          </Link>
+        ))}
+        {GUIDES.map((g) => (
+          <a key={g.url} href={g.url} className={cloud}>
+            {g.title}
+          </a>
+        ))}
+        <Link to="/blog" className={cloud}>
+          All guides
+        </Link>
+        <Link to="/history" className={cloud}>
+          My stickers
+        </Link>
+      </nav>
+      <div className="flex flex-wrap items-start justify-between gap-6 border-t border-border pt-6 text-[15px]">
+        <div>
+          <p>
+            <b className="font-black">gifdrop</b> is designed, built, and backed by{' '}
+            <a href="https://fariraimasocha.co.zw" target="_blank" rel="noopener noreferrer" className="font-bold underline decoration-2 underline-offset-4">
+              Farirai Masocha
             </a>
-          ))}
-          <Link to="/blog" className={cloud}>All guides</Link>
-          <Link to="/history" className={cloud}>My stickers</Link>
-        </nav>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <Logo />
-            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Turn any clip into a WhatsApp sticker. Free, no app, nothing to sign up for.</p>
-          </div>
-          <a href={FITMYCV_URL} target="_blank" rel="noopener" className={cn('rounded-xl border-2 border-foreground px-4 py-2 text-sm font-extrabold', press.sun)}>
+            .
+          </p>
+          <a href={FITMYCV_URL} target="_blank" rel="noopener" className={cn('mt-4 inline-flex h-11 items-center px-5 text-[15px] [--glass-r:1.1rem]', press.sun)}>
             Job hunting? Tailor your CV with FitMyCV →
           </a>
         </div>
-      </div>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-5 text-sm text-muted-foreground sm:px-6">
-        <p>Built by Farirai Masocha</p>
-        <ul className="flex gap-5">
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium">
           {SOCIALS.map(([label, href]) => (
             <li key={label}>
-              <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
+              <a href={href} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {label}
               </a>
             </li>
           ))}
+          <li className="text-muted-foreground">© 2026</li>
         </ul>
       </div>
     </footer>

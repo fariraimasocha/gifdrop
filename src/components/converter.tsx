@@ -14,7 +14,7 @@ import { StickerEditor, StickerReady } from '#/components/sticker-steps'
 import { useGif } from '#/stores/gif'
 import { fetchLink, loadFile } from '#/lib/client'
 import { cn, scrollBehavior } from '#/lib/utils'
-import { BeforeAfter, FaqSection, HowSteps, ToolArticle, ToolHero, WorksWith, linkField, pasteButton, toolCard } from '#/components/tool-sections'
+import { BeforeAfter, FaqSection, HowSteps, ToolArticle, ToolHero, WorksWith, goButton, linkField, pasteButton, toolCard } from '#/components/tool-sections'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
 
@@ -62,21 +62,18 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
       ) : (
         <>
           {/* progress only matters once there is something in progress */}
-          <ol className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 text-sm font-bold" aria-label="Progress">
+          {/* progress as uizze's segmented control: done steps get a tick, the current one is the white chip */}
+          <ol className="mx-auto flex w-fit max-w-full items-center rounded-[1.45rem] bg-muted p-1 text-[15px] font-semibold" aria-label="Progress">
             {STEPS.map((s, i) => (
-              <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={i === step ? 'step' : undefined}>
-                <span
-                  className={cn(
-                    'grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-black',
-                    i < step && 'border-foreground bg-foreground text-background',
-                    i === step && 'border-foreground bg-brand',
-                    i > step && 'border-foreground/20 bg-card text-muted-foreground',
-                  )}
-                >
-                  {i + 1}
+              <li
+                key={s}
+                aria-current={i === step ? 'step' : undefined}
+                className={cn('flex h-10 items-center gap-2 rounded-[1.1rem] px-3.5 sm:px-5', i === step ? 'chip text-foreground' : 'text-muted-foreground')}
+              >
+                <span className={cn('grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-black', i < step ? 'bg-brand text-white' : i === step ? 'bg-foreground text-background' : 'bg-black/[0.07]')}>
+                  {i < step ? '✓' : i + 1}
                 </span>
-                <span className={cn('hidden sm:inline', i > step && 'text-muted-foreground')}>{s}</span>
-                {i < 2 && <span className="h-0.5 flex-1 rounded bg-foreground/15" aria-hidden />}
+                <span className={cn(i !== step && 'hidden sm:inline')}>{s}</span>
               </li>
             ))}
           </ol>
@@ -87,7 +84,7 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
         </>
       )}
 
-      <HowSteps title="Three moves. That’s it." words={['Paste', 'Trim', 'Send']} steps={HOW} />
+      <HowSteps title="Three moves. That’s it." words={['Paste', 'Trim', 'Send']} steps={HOW} aside="4 seconds of pure drama" />
 
       {/* page-specific answers to the questions this page ranks for in Search Console */}
       {children && <ToolArticle>{children}</ToolArticle>}
@@ -179,12 +176,12 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
             {...register('link')}
           />
           {link ? (
-            <Button type="submit" disabled={busy} className={pasteButton} aria-label="Load clip">
+            <Button type="submit" disabled={busy} variant="plain" className={goButton} aria-label="Load clip">
               {busy ? <PixelarticonsLoader className="animate-spin" /> : <PixelarticonsArrowRight />}
               <span className="hidden sm:inline">Load clip</span>
             </Button>
           ) : (
-            <Button type="button" onClick={pasteFromClipboard} className={pasteButton}>
+            <Button type="button" onClick={pasteFromClipboard} variant="plain" className={pasteButton}>
               <PixelarticonsClipboard /> Paste
             </Button>
           )}
