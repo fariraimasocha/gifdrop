@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Converter } from '#/components/converter'
+import { toolSchema } from '#/lib/schema'
 
 const TITLE = 'TikTok to WhatsApp GIF & sticker | gifdrop'
 const DESCRIPTION = 'Paste a TikTok link, get a looping GIF for WhatsApp, then turn it into an animated sticker. Free, no app needed.'
@@ -12,6 +13,7 @@ export const Route = createFileRoute('/tiktok')({
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },
     ],
+    scripts: toolSchema('/tiktok', 'TikTok to WhatsApp sticker maker', DESCRIPTION),
   }),
   component: () => (
     <Converter
