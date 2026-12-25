@@ -194,7 +194,7 @@ export function StickerEditor({ current }: { current: Current }) {
             {o.crop ? 'Fills the frame. Edges get trimmed.' : 'Keeps the whole clip, with transparent padding.'}
           </p>
 
-          <Button variant="brand" onClick={make} disabled={!!stage || !validSize} className="mt-6 h-16 w-full text-lg shadow-[3px_3px_0_var(--foreground)]">
+          <Button variant="brand" onClick={make} disabled={!!stage || !validSize} className="mt-6 h-14 w-full text-lg shadow-[0_1px_3px_hsl(0_0%_0%/0.2)]">
             {stage ? (
               <>
                 <PixelarticonsLoader className="size-5 animate-spin" /> {stage}

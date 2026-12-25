@@ -24,9 +24,11 @@
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --border: #e9e7e2;
-  --input: #e9e7e2;
+  /* control outlines (inputs) need 3:1 against white: #8e8a83 is 3.3:1 */
+  --input: #8e8a83;
   --ring: #22a36a;
-  --dim: #8a8885;
+  /* was #8a8885 (3.4:1). Small text needs 4.5:1, so dim now matches muted text */
+  --dim: #6b6966;
   --brand: #5be39b;
   --brand-soft: #e3f4ea;
   --brand-deep: #22a36a;
