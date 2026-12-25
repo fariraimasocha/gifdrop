@@ -36,8 +36,8 @@ export function DropZone({ onFile, disabled }: { onFile: (f: File) => void; disa
         if (!disabled) pick(e.dataTransfer.files)
       }}
       className={cn(
-        'group relative flex w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-border bg-background px-6 py-8 text-center outline-none transition-colors',
-        'hover:border-foreground focus-visible:border-foreground',
+        'group relative flex w-full cursor-pointer items-center gap-3 rounded-2xl border-2 border-dashed border-foreground/25 bg-transparent px-3 py-3 text-left outline-none transition-colors',
+        'hover:border-foreground hover:bg-card focus-visible:border-foreground',
         dragging && 'border-foreground bg-brand-soft',
         disabled && 'pointer-events-none opacity-50',
       )}
@@ -53,17 +53,18 @@ export function DropZone({ onFile, disabled }: { onFile: (f: File) => void; disa
           e.target.value = ''
         }}
       />
-      {/* icon at its drawn size inside a tinted circle, so it doesn't out-shout the text */}
-      <span className={cn('grid size-12 place-items-center rounded-full bg-brand-soft text-mint-ink transition', dragging && 'scale-110')}>
-        <PixelarticonsImagePlus className="size-6" />
+      {/* icon at its drawn size inside a coloured tile, so it doesn't out-shout the text */}
+      <span className={cn('grid size-11 shrink-0 -rotate-3 place-items-center rounded-xl bg-sun transition', dragging && 'scale-110 rotate-0')}>
+        <PixelarticonsImagePlus className="size-5" />
       </span>
-      <p className="mt-2 font-semibold">{dragging ? 'Drop it' : 'Drop the drama here.'}</p>
-      <p className="text-sm text-muted-foreground">
-        <span className="pointer-coarse:hidden">Drag in a video or GIF, paste one, or click to choose.</span>
-        <span className="hidden pointer-coarse:inline">Pick a video or GIF from your phone.</span>
-      </p>
-      <span className="mt-2 rounded-full border border-input bg-card px-4 py-2 text-sm font-semibold transition-colors group-hover:border-foreground">Choose video or GIF</span>
-      <p className="text-xs text-muted-foreground">MP4 or GIF, up to 25 MB</p>
+      <span className="min-w-0 flex-1">
+        <span className="block font-extrabold">{dragging ? 'Drop it!' : 'Or drop the drama here'}</span>
+        <span className="block text-sm text-muted-foreground">
+          <span className="pointer-coarse:hidden">A video or GIF, up to 25 MB</span>
+          <span className="hidden pointer-coarse:inline">Pick a video or GIF from your phone</span>
+        </span>
+      </span>
+      <span className="shrink-0 rounded-xl border-2 border-foreground bg-card px-3 py-1.5 text-sm font-extrabold">Choose</span>
     </div>
   )
 }
