@@ -18,6 +18,11 @@ const json = (data: unknown, status = 200) =>
 export default {
   async fetch(request: Request, env: CreatorEnv) {
     const url = new URL(request.url)
+    // http:// was served as a duplicate site and Google chose it as the homepage's canonical
+    if (url.protocol === 'http:' && url.hostname === 'gifdrop.xyz') {
+      url.protocol = 'https:'
+      return Response.redirect(url.href, 301)
+    }
     if (url.pathname.startsWith('/r/')) {
       const target = new URL('/', url)
       for (const [key, value] of url.searchParams) {

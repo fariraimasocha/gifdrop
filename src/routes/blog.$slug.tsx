@@ -29,7 +29,6 @@ export const Route = createFileRoute('/blog/$slug')({
         { property: 'og:title', content: p.title },
         { property: 'og:description', content: p.description },
       ],
-      links: [{ rel: 'canonical', href: url }],
       scripts: [{ type: 'application/ld+json', children: JSON.stringify(schema) }],
     }
   },

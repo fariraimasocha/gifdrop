@@ -1,7 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { GuideRows, ReactionPreview, cover } from '#/components/blog-guides'
 import { POSTS } from '#/content/posts'
-import { SITE_URL } from '#/lib/site'
 
 const TITLE = 'WhatsApp video, GIF and sticker guides | gifdrop blog'
 const DESCRIPTION = 'Send X videos and GIFs in WhatsApp, make animated stickers from your favorite clips, and fix common sharing problems.'
@@ -14,7 +13,6 @@ export const Route = createFileRoute('/blog/')({
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },
     ],
-    links: [{ rel: 'canonical', href: `${SITE_URL}/blog` }],
   }),
   component: Blog,
 })
