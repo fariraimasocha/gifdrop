@@ -31,9 +31,18 @@ const HOW = [
   ['Copy, paste, send.', 'Hold the sticker → Copy image. Paste it in any WhatsApp chat and send it as a Custom sticker.'],
 ] as const
 
-type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string; children?: ReactNode }
+const GIF_STEPS = ['Choose a clip', 'Make it yours', 'Download'] as const
 
-export function Converter({ eyebrow, headline, blurb, placeholder, children }: Props) {
+const GIF_HOW = [
+  ['Choose your video.', 'Pick an MP4 up to 25 MB, or paste a link to a public X, TikTok or Instagram video.'],
+  ['Trim and frame it.', 'Drag to the moment you want, up to 4 seconds. Keep the whole frame, crop it square, or set your own width and height.'],
+  ['Download the GIF.', 'Tap Make GIF, watch the loop, then save the .gif file to your phone or computer.'],
+] as const
+
+// `gif`: the same converter, worded for people who want the .gif file rather than a WhatsApp sticker
+type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string; gif?: boolean; children?: ReactNode }
+
+export function Converter({ eyebrow, headline, blurb, placeholder, gif, children }: Props) {
   const current = useGif((s) => s.current)
   const made = useGif((s) => s.made)
   const step = !current ? 0 : current.gif ? 2 : 1
@@ -60,14 +69,14 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
               </div>
             ))}
           </div>
-          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent="WhatsApp sticker." blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']} />
+          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent={gif ? 'GIF.' : 'WhatsApp sticker.'} blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']} />
         </div>
       )}
 
       {/* progress only matters once there is something in progress */}
       {step > 0 && (
         <ol className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 text-sm font-semibold" aria-label="Progress">
-          {STEPS.map((s, i) => (
+          {(gif ? GIF_STEPS : STEPS).map((s, i) => (
             <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={i === step ? 'step' : undefined}>
               <span
                 className={cn(
@@ -87,17 +96,17 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
       )}
 
       <section ref={card} id="make" className={cn(toolCard, step === 0 ? 'mt-12 max-w-2xl' : 'mt-6', step === 1 ? 'max-w-5xl' : step === 2 && 'max-w-3xl')}>
-        {step === 0 && <ChooseClip placeholder={placeholder} />}
-        {step === 1 && current && <StickerEditor current={current} />}
-        {step === 2 && current?.gif && <StickerReady current={current} made={made} />}
+        {step === 0 && <ChooseClip placeholder={placeholder} gif={gif} />}
+        {step === 1 && current && <StickerEditor current={current} forGif={gif} />}
+        {step === 2 && current?.gif && <StickerReady current={current} made={made} forGif={gif} />}
       </section>
 
-      <HowSteps title="From clip to chat in three steps." steps={HOW} />
+      <HowSteps title={gif ? 'From video to GIF in three steps.' : 'From clip to chat in three steps.'} steps={gif ? GIF_HOW : HOW} />
 
       {/* page-specific answers to the questions this page ranks for in Search Console */}
       {children && <ToolArticle>{children}</ToolArticle>}
 
-      <FaqSection items={FAQ} />
+      <FaqSection items={gif ? GIF_FAQ : FAQ} />
     </main>
   )
 }
@@ -120,7 +129,17 @@ const FAQ = [
   ['Why did it send as a picture, not a sticker?', 'WhatsApp skips the “Custom sticker” preview for big files. Make it again in Compact or a shorter length.'],
 ] as const
 
-function ChooseClip({ placeholder }: { placeholder: string }) {
+const GIF_FAQ = [
+  ['Which video formats work?', 'MP4 files up to 25 MB. MOV, WebM and AVI files aren’t accepted, so save those as MP4 first. You can also paste a link to a public X, TikTok or Instagram video.'],
+  ['How long can the GIF be?', 'Up to 4 seconds. The video itself can be longer: drag the trim window to the part you want.'],
+  ['What size is the GIF?', 'Square, up to 512 × 512 pixels, unless you pick Custom dimensions and set each side from 64 to 512. gifdrop aims for a file under 500 KB, so a busy clip can come out with fewer colors, fewer frames or a smaller square.'],
+  ['Is my video uploaded?', 'No. A video you pick from your device is converted in your browser. If you paste a link, our server fetches the clip and passes it to your browser, which makes the GIF.'],
+  ['Why is the first GIF slow?', 'Your browser downloads the converter first, about 30 MB. After that it is usually cached, so the next one starts sooner.'],
+  ['Does the GIF have sound?', 'No. GIF files can’t hold audio. Keep the original video if the sound matters.'],
+  ['Is it free?', 'Yes. No sign-up and no watermark.'],
+] as const
+
+function ChooseClip({ placeholder, gif }: { placeholder: string; gif?: boolean }) {
   const { register, handleSubmit, setValue, setError, watch, formState } = useForm<Form>({
     resolver: zodResolver(schema),
     defaultValues: { link: '' },
@@ -215,7 +234,7 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
 
       <DropZone onFile={(f) => loadFile(f, 'upload')} disabled={busy} />
       <p className="mt-6 text-center text-sm leading-relaxed text-muted-foreground">
-        Works with X, TikTok, Instagram and GIPHY links. Made for WhatsApp on your phone, since WhatsApp Web can’t paste stickers.
+        Works with X, TikTok, Instagram and GIPHY links. {gif ? 'The GIF is made on your phone or computer.' : 'Made for WhatsApp on your phone, since WhatsApp Web can’t paste stickers.'}
       </p>
     </>
   )

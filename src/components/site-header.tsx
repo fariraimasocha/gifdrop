@@ -18,8 +18,9 @@ export const TOOLS = [
     links: [{ title: 'X photo downloader', url: '/x-photo-downloader' }],
   },
   {
-    label: 'Make stickers',
+    label: 'Stickers and GIFs',
     links: [
+      { title: 'Video to GIF', url: '/video-to-gif' },
       { title: 'TikTok to sticker', url: '/tiktok', hash: 'make' },
       { title: 'Instagram to sticker', url: '/instagram', hash: 'make' },
     ],

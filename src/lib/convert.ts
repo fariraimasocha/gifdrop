@@ -42,6 +42,7 @@ export async function toSticker(
   file: File,
   o: StickerOptions = DEFAULTS,
   onStage?: (s: string) => void,
+  forGif = false,
 ): Promise<{ file: File; width: number; height: number }> {
   const custom = o.side === 'custom'
   if (custom && ![o.width, o.height].every(n => Number.isInteger(n) && n >= 64 && n <= 512)) {
@@ -66,7 +67,7 @@ export async function toSticker(
       const border = custom ? o.border : Math.round(o.border * a.side / Number(o.side))
       const w = width - border * 2
       const h = height - border * 2
-      onStage?.(i === 0 ? 'Making your sticker…' : 'Squeezing it for WhatsApp…')
+      onStage?.(i > 0 ? (forGif ? 'Making it smaller…' : 'Squeezing it for WhatsApp…') : forGif ? 'Making your GIF…' : 'Making your sticker…')
       const scale = `scale=w=${w}:h=${h}:flags=lanczos:force_original_aspect_ratio=`
       const frame = o.crop
         ? `${scale}increase,format=rgba,crop=${w}:${h},`
@@ -81,7 +82,7 @@ export async function toSticker(
       out = (await f.readFile('out.gif')) as Uint8Array
       if (out.byteLength <= TARGET) break
     }
-    return { file: new File([out!.slice()], `gifdrop-sticker-${Date.now()}.gif`, { type: 'image/gif' }), width, height }
+    return { file: new File([out!.slice()], `gifdrop-${forGif ? '' : 'sticker-'}${Date.now()}.gif`, { type: 'image/gif' }), width, height }
   } finally {
     await f.deleteFile(input).catch(() => {})
     await f.deleteFile('out.gif').catch(() => {})
