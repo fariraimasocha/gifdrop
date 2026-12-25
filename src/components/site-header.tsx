@@ -1,5 +1,4 @@
 import { Link, useLocation } from '@tanstack/react-router'
-import { PixelarticonsDownload } from '#/components/icons/pixelarticons/download'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/components/ui/dropdown-menu'
 import { FITMYCV_URL } from '#/lib/site'
 import { cn } from '#/lib/utils'
@@ -37,7 +36,7 @@ export function Logo() {
   return (
     <span className="flex items-center gap-2.5">
       {/* pixel droplet on a 12x12 grid, so it stays crisp at small sizes; public/favicon.svg uses the same shape */}
-      <span className="grid size-10 -rotate-6 place-items-center rounded-xl bg-brand shadow-[2px_2px_0_var(--foreground)]">
+      <span className="grid size-9 -rotate-6 place-items-center rounded-xl bg-brand">
         <svg viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden className="size-5 rotate-6">
           <path className="fill-brand-ink" d="M5 0h2v2h1v2h1v1h1v2h1v3h-1v1h-1v1h-6v-1h-1v-1h-1v-3h1v-2h1v-1h1v-2h1z" />
           <path className="fill-brand" d="M5 5h1v1h1v1h1v1h-1v1h-1v1h-1z" />
@@ -124,8 +123,8 @@ export function SiteHeader() {
         <Link to="/history" className={`${pill} hidden border-border bg-card hover:border-foreground sm:flex md:hidden`}>
           My stickers
         </Link>
-        <Link to="/" hash="make" className={`${pill} border-transparent bg-brand shadow-[2px_2px_0_var(--foreground)] hover:shadow-[4px_4px_0_var(--foreground)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none`}>
-          Make <PixelarticonsDownload className="size-4" />
+        <Link to="/" hash="make" className={`${pill} border-transparent bg-foreground text-background hover:bg-black`}>
+          <span>Make<span className="hidden sm:inline"> a sticker</span></span>
         </Link>
         {/* phones: native disclosure menu, no JS; closes on navigation because the page re-renders */}
         <details className="group relative md:hidden">

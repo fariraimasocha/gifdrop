@@ -14,6 +14,7 @@ import { PixelarticonsSparkles } from '#/components/icons/pixelarticons/sparkles
 import { Button } from '#/components/ui/button'
 import { fetchLink, reach } from '#/lib/client'
 import { cn } from '#/lib/utils'
+import { Faq, FaqSection, HowSteps, ToolHero, linkField, toolCard } from '#/components/tool-sections'
 import type { Photo, Platform, Post, PostVideo, Variant } from '#/lib/downloader'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
@@ -23,8 +24,6 @@ const schema = z.object({
 })
 type Form = z.infer<typeof schema>
 
-const INK_SHADOW = 'shadow-[2px_2px_0_var(--foreground)]'
-const INK_SHADOW_LG = 'shadow-[4px_4px_0_var(--foreground)]'
 
 type Copy = {
   name: string
@@ -173,88 +172,24 @@ export function VideoDownloader({ platform, photos }: { platform: Platform; phot
 
   return (
     <main className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
-      <header className="mx-auto flex max-w-4xl flex-col items-center text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-sm">
-          <span className="text-brand-deep">✦</span> saved it before it got deleted
-        </span>
-        <h1 className="mt-8 max-w-[18ch] font-pixel text-[clamp(2.4rem,8vw,4.5rem)] leading-[1.05] font-normal tracking-[-0.01em] text-balance">
-          Download any <span className="text-mint-ink">{copy.headline}</span>
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed font-medium text-muted-foreground md:text-xl">
-          {copy.blurb}
-        </p>
-        <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-medium">
-          {copy.chips.map((t) => (
-            <li key={t} className="flex items-center gap-2">
-              <span className="font-bold text-mint-ink">✓</span> {t}
-            </li>
-          ))}
-        </ul>
-      </header>
+      <ToolHero eyebrow="saved it before it got deleted" title="Download any" accent={copy.headline} blurb={copy.blurb} chips={copy.chips} />
 
-      <section
-        id="download"
-        aria-label={photos ? 'Photo downloader' : 'Video downloader'}
-        className="relative z-10 mx-auto mt-12 max-w-3xl scroll-mt-24 rounded-[32px] border border-border bg-card p-5 shadow-[0_20px_60px_-15px_rgb(0_0_0/0.05)] sm:p-10"
-      >
+      <section id="download" aria-label={photos ? 'Photo downloader' : 'Video downloader'} className={cn(toolCard, 'mt-12 max-w-2xl')}>
         {found ? <Result {...found} onReset={() => setFound(null)} /> : <PasteLink copy={copy} onPost={(post, link) => setFound({ post, link })} />}
       </section>
 
-      <section className="mx-auto mt-24 max-w-5xl" aria-labelledby="how">
-        <div className="text-center">
-          <span className={`inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold ${INK_SHADOW}`}>How it works</span>
-          <h2 id="how" className="mt-4 font-display text-[clamp(1.9rem,6vw,2.25rem)] leading-tight font-bold tracking-tight text-balance">
-            From post to camera roll in three steps.
-          </h2>
-        </div>
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
-          {copy.how.map(([title, body], i) => (
-            <li key={title} className="rounded-[24px] border border-border bg-card p-8 shadow-sm transition-shadow hover:shadow-[0_8px_30px_rgb(0_0_0/0.04)]">
-              <span className={`grid size-12 place-items-center rounded-xl bg-brand font-display text-xl font-bold ${INK_SHADOW}`}>{i + 1}</span>
-              <h3 className="mt-6 text-xl font-bold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{body}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <HowSteps title="From post to camera roll in three steps." steps={copy.how} />
 
-      <section className="mx-auto mt-20 flex max-w-5xl flex-col gap-12 border-t border-foreground/5 pt-20 md:flex-row" aria-labelledby="faq">
-        <div className="md:w-1/3">
-          <span className={`inline-block rounded-full bg-brand px-3 py-1 text-xs font-bold ${INK_SHADOW}`}>Good to know</span>
-          <h2 id="faq" className="mt-4 font-display text-4xl font-bold tracking-tight">
-            Before you ask.
-          </h2>
-        </div>
-        <div className="flex flex-col gap-2 md:w-2/3">
-          {copy.faq.map(([q, a], i) => (
-            <Faq key={q} q={q} open={i === 0}>
-              {a}
-            </Faq>
-          ))}
-          <Faq q="Can I turn the video into a WhatsApp sticker?">
-            Yes.{' '}
-            <Link to="/" hash="make" className="font-semibold text-mint-ink underline underline-offset-4">
-              Use the sticker maker
-            </Link>{' '}
-            with the same link.
-          </Faq>
-        </div>
-      </section>
+      <FaqSection items={copy.faq}>
+        <Faq q="Can I turn the video into a WhatsApp sticker?">
+          Yes.{' '}
+          <Link to="/" hash="make" className="font-semibold text-mint-ink underline underline-offset-4">
+            Use the sticker maker
+          </Link>{' '}
+          with the same link.
+        </Faq>
+      </FaqSection>
     </main>
-  )
-}
-
-function Faq({ q, open, children }: { q: string; open?: boolean; children: React.ReactNode }) {
-  return (
-    <details open={open} className="group border-b border-foreground/10 py-4">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
-        {q}
-        <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border border-border bg-background text-sm transition-transform group-open:rotate-45">
-          +
-        </span>
-      </summary>
-      <p className="pt-4 pr-8 text-sm leading-relaxed text-muted-foreground">{children}</p>
-    </details>
   )
 }
 
@@ -306,16 +241,12 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
 
   return (
     <>
-      <span aria-hidden className={`mx-auto grid size-16 rotate-3 place-items-center rounded-2xl bg-brand ${INK_SHADOW_LG}`}>
-        <PixelarticonsDownload className="size-8" />
-      </span>
-
-      <form onSubmit={onSubmit} noValidate className="mx-auto mt-6 max-w-xl">
-        <label htmlFor="link" className="mb-3 block text-center font-display text-2xl font-bold tracking-tight md:text-3xl">
+      <form onSubmit={onSubmit} noValidate>
+        <label htmlFor="link" className="mb-2 block text-sm font-semibold">
           {copy.label}
         </label>
-        <div className="flex h-16 items-center gap-2 rounded-full border-2 border-border bg-card pr-2 pl-5 transition focus-within:border-foreground focus-within:ring-4 focus-within:ring-brand/20">
-          <PixelarticonsLink className="size-5 shrink-0 text-dim" aria-hidden />
+        <div className={linkField}>
+          <PixelarticonsLink className="size-5 shrink-0 text-muted-foreground" aria-hidden />
           {/* 16px+ so iOS Safari doesn't zoom the page on focus */}
           <input
             id="link"
@@ -329,7 +260,7 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
             placeholder={copy.placeholder}
             aria-invalid={!!formState.errors.link || undefined}
             aria-describedby={formState.errors.link ? 'link-error' : undefined}
-            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-dim"
+            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground"
             {...register('link')}
           />
           {link ? (
@@ -350,9 +281,7 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
         )}
       </form>
 
-      <p className="mx-auto mt-8 w-fit rounded-full border border-border bg-background px-4 py-2 text-center text-xs font-medium text-muted-foreground">
-        {copy.hint}
-      </p>
+      <p className="mt-4 text-sm text-muted-foreground">{copy.hint}</p>
     </>
   )
 }
@@ -372,7 +301,7 @@ function Result({ post, link, onReset }: { post: Post; link: string; onReset: ()
         {/* Instagram gives a handle but no display name; show whichever we have, never an empty line */}
         <p className="truncate text-lg font-bold">
           {post.author || (post.handle ? `@${post.handle}` : `${COPY[post.platform].name} video`)}
-          {post.author && post.handle && <span className="font-medium text-dim"> @{post.handle}</span>}
+          {post.author && post.handle && <span className="font-medium text-muted-foreground"> @{post.handle}</span>}
         </p>
         {post.text && <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">{post.text}</p>}
       </div>
@@ -429,8 +358,8 @@ function VideoCard({ post, video, title }: { post: Post; video: PostVideo; title
                 className={cn(
                   'flex h-16 items-center gap-3 rounded-2xl border-2 px-4 transition outline-none focus-visible:ring-4 focus-visible:ring-brand/40',
                   i === 0
-                    ? `border-foreground bg-brand ${INK_SHADOW_LG} hover:bg-[#7fdcae] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none`
-                    : 'border-border bg-card hover:border-foreground',
+                    ? 'border-transparent bg-brand shadow-[0_1px_3px_hsl(0_0%_0%/0.2)] hover:bg-[#4fd68d] active:shadow-none'
+                    : 'border-border bg-card hover:border-input',
                 )}
               >
                 <span className="min-w-0 flex-1">
@@ -475,7 +404,7 @@ function PhotoGrid({ post }: { post: Post }) {
       <div className="mb-4 flex items-center justify-between gap-4">
         <h3 className="text-sm font-bold text-muted-foreground">{many ? `${post.photos.length} photos` : 'Photo'}</h3>
         {many && (
-          <Button type="button" onClick={downloadAll} className={`rounded-full border-2 border-foreground bg-brand text-foreground hover:bg-[#7fdcae] ${INK_SHADOW}`}>
+          <Button type="button" onClick={downloadAll} className="rounded-full bg-brand text-foreground shadow-[0_1px_3px_hsl(0_0%_0%/0.2)] hover:bg-[#4fd68d]">
             <PixelarticonsDownload /> Download all
           </Button>
         )}
