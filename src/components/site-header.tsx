@@ -70,20 +70,21 @@ const menuItem = 'rounded-[1.1rem] px-4 py-2.5 text-[15px] font-semibold text-fo
 
 // cross-promo for fitmycv; utm tags in FITMYCV_URL let fitmycv's analytics count these clicks.
 // A quiet line, not a black bar: same voice as uizze's "Lifetime is on sale".
+// pb-3.5 + z-40: the wave hangs below the text, so it needs room and must sit above the sticky header's background.
 export function PromoBanner() {
   return (
     <a
       href={FITMYCV_URL}
       target="_blank"
       rel="noopener"
-      className="group block px-4 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-1 text-center text-[14px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
+      className="group relative z-40 block px-4 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-3.5 text-center text-[14px] font-semibold text-muted-foreground transition-colors hover:text-foreground"
     >
       Rewriting your CV for every job?{' '}
       <span className="relative inline-block font-bold whitespace-nowrap text-foreground">
         Try FitMyCV free
         {/* uizze's hand underline, its wave repeated for a longer label; non-scaling stroke so stretching never thickens it */}
         <svg aria-hidden viewBox="0 0 144 10" preserveAspectRatio="none" fill="none" className="pointer-events-none absolute -bottom-1.5 -left-0.5 h-2 w-[calc(100%+0.25rem)] overflow-visible text-pop-ink">
-          <path d="M2 6C8 1 14 9 20 5S31 2 37 5s11 2 17-1 11 0 17 1 11 3 17 0 11-3 17 1 11 2 17-1 11 0 15 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d="M2 6C8 1 14 9 20 5S31 2 37 5s11 2 17-1 11 0 17 1 11 3 17 0 11-3 17 1 11 2 17-1 11 0 15 1" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </svg>
       </span>{' '}
       <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>
