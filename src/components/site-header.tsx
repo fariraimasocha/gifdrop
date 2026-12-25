@@ -2,6 +2,7 @@ import { Link, useLocation } from '@tanstack/react-router'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/components/ui/dropdown-menu'
 import { FITMYCV_URL } from '#/lib/site'
 import { cn } from '#/lib/utils'
+import { press } from '#/components/tool-sections'
 
 // every label says what the page does: "TikTok" alone could be a downloader or a sticker maker
 export const TOOLS = [
@@ -123,7 +124,7 @@ export function SiteHeader() {
         <Link to="/history" className={`${pill} hidden border-border bg-card hover:border-foreground sm:flex md:hidden`}>
           My stickers
         </Link>
-        <Link to="/" hash="make" className={`${pill} border-transparent bg-foreground text-background hover:bg-black`}>
+        <Link to="/" hash="make" className={`${pill} border-foreground font-extrabold ${press.green}`}>
           <span>Make<span className="hidden sm:inline"> a sticker</span></span>
         </Link>
         {/* phones: native disclosure menu, no JS; closes on navigation because the page re-renders */}
@@ -166,40 +167,48 @@ const SOCIALS = [
   ['Website', 'https://fariraimasocha.co.zw'],
 ] as const
 
+// Guides people actually search for; linked from every page so they're one hop from anywhere.
+const GUIDES = [
+  { title: 'GIF to WhatsApp sticker', url: '/blog/gif-to-whatsapp-sticker' },
+  { title: 'Best sticker maker for iPhone', url: '/blog/best-gif-to-whatsapp-sticker-maker-iphone' },
+  { title: 'Sticker sent as a GIF?', url: '/blog/whatsapp-sticker-sent-as-gif' },
+  { title: 'Sticker size rules', url: '/blog/whatsapp-sticker-size-requirements' },
+  { title: 'Video to GIF', url: '/blog/how-to-convert-video-to-gif' },
+  { title: 'Download X videos', url: '/blog/how-to-download-twitter-videos' },
+] as const
+
 export function SiteFooter() {
   const link = 'text-muted-foreground hover:text-foreground'
+  const cloud = 'font-extrabold text-sky-ink underline decoration-2 underline-offset-4 hover:decoration-sky hover:text-foreground'
   return (
-    <footer className="mt-8 border-t border-border bg-card">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 md:flex-row md:items-start md:justify-between sm:px-6">
-        <div className="max-w-xs">
-          <Logo />
-          <p className="mt-3 leading-relaxed text-muted-foreground">
-            Turn any clip into a WhatsApp sticker. Free, no app, nothing to sign up for.
-          </p>
-        </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 text-[15px] sm:grid-cols-3">
-          {TOOLS.map((group) => (
-            <div key={group.label} className="grid content-start gap-3">
-              <p className="font-mono text-[11px] font-medium tracking-wider text-dim uppercase">{group.label}</p>
-              {group.links.map((l) => (
-                <Link key={l.url} to={l.url} hash={'hash' in l ? l.hash : undefined} className={link}>
-                  {l.title}
-                </Link>
-              ))}
-            </div>
-          ))}
-          <div className="grid content-start gap-3">
-            <p className="font-mono text-[11px] font-medium tracking-wider text-dim uppercase">gifdrop</p>
-            <Link to="/" className={link}>
-              Make a sticker
+    <footer className="mt-16 bg-card">
+      {/* one big link cloud: every tool and top guide, crawlable from every page */}
+      <div className="mx-auto max-w-6xl border-t-2 border-foreground px-4 py-12 sm:px-6">
+        <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">everything gifdrop does</p>
+        <nav aria-label="Footer" className="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-xl leading-snug sm:text-2xl">
+          <Link to="/" hash="make" className={cloud}>Make a sticker</Link>
+          {TOOLS.flatMap((g): readonly { title: string; url: string; hash?: string }[] => g.links).map((l) => (
+            <Link key={l.url} to={l.url} hash={l.hash} className={cloud}>
+              {l.title}
             </Link>
-            {NAV.map((n) => (
-              <Link key={n.url} to={n.url} className={link}>
-                {n.title}
-              </Link>
-            ))}
-          </div>
+          ))}
+          {GUIDES.map((g) => (
+            <a key={g.url} href={g.url} className={cloud}>
+              {g.title}
+            </a>
+          ))}
+          <Link to="/blog" className={cloud}>All guides</Link>
+          <Link to="/history" className={cloud}>My stickers</Link>
         </nav>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="flex items-center gap-4">
+            <Logo />
+            <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">Turn any clip into a WhatsApp sticker. Free, no app, nothing to sign up for.</p>
+          </div>
+          <a href={FITMYCV_URL} target="_blank" rel="noopener" className={cn('rounded-xl border-2 border-foreground px-4 py-2 text-sm font-extrabold', press.sun)}>
+            Job hunting? Tailor your CV with FitMyCV →
+          </a>
+        </div>
       </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-border px-4 py-5 text-sm text-muted-foreground sm:px-6">
         <p>Built by Farirai Masocha</p>

@@ -14,7 +14,7 @@ import { StickerEditor, StickerReady } from '#/components/sticker-steps'
 import { useGif } from '#/stores/gif'
 import { fetchLink, loadFile } from '#/lib/client'
 import { cn, scrollBehavior } from '#/lib/utils'
-import { FaqSection, HowSteps, ToolArticle, ToolHero, linkField, toolCard } from '#/components/tool-sections'
+import { BeforeAfter, FaqSection, HowSteps, ToolArticle, ToolHero, WorksWith, linkField, pasteButton, toolCard } from '#/components/tool-sections'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
 
@@ -48,51 +48,46 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
 
   return (
     <main className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
-      {/* hero shrinks away once a clip is loaded: the work is the page now */}
-      {step === 0 && (
-        <div className="relative">
-          {/* floating reaction clips (public/hero, 240px 4s loops), desktop only so they never cover the headline on phones */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
-            {HERO_CLIPS.map((c) => (
-              <div key={c.src} className={cn('absolute animate-bob', c.at)}>
-                <video src={c.src} autoPlay loop muted playsInline preload="metadata" className="size-24 rounded-2xl border-4 border-card object-cover shadow-[0_4px_6px_hsl(0_0%_0%/0.08),0_10px_24px_hsl(0_0%_0%/0.12)]" />
-                <span className="absolute -right-2 -bottom-2 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">{c.tag}</span>
-              </div>
+      {step === 0 ? (
+        <>
+          {/* the tool lives in the hero: paste is the first thing you can do on the page */}
+          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent="WhatsApp sticker." blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']}>
+            <div id="make" className="scroll-mt-28">
+              <ChooseClip placeholder={placeholder} />
+            </div>
+          </ToolHero>
+          <WorksWith />
+          <BeforeAfter />
+        </>
+      ) : (
+        <>
+          {/* progress only matters once there is something in progress */}
+          <ol className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 text-sm font-bold" aria-label="Progress">
+            {STEPS.map((s, i) => (
+              <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={i === step ? 'step' : undefined}>
+                <span
+                  className={cn(
+                    'grid size-8 shrink-0 place-items-center rounded-full border-2 text-sm font-black',
+                    i < step && 'border-foreground bg-foreground text-background',
+                    i === step && 'border-foreground bg-brand',
+                    i > step && 'border-foreground/20 bg-card text-muted-foreground',
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <span className={cn('hidden sm:inline', i > step && 'text-muted-foreground')}>{s}</span>
+                {i < 2 && <span className="h-0.5 flex-1 rounded bg-foreground/15" aria-hidden />}
+              </li>
             ))}
-          </div>
-          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent="WhatsApp sticker." blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']} />
-        </div>
+          </ol>
+          <section ref={card} id="make" className={cn(toolCard, 'mt-6', step === 1 ? 'max-w-5xl' : 'max-w-3xl')}>
+            {step === 1 && current && <StickerEditor current={current} />}
+            {step === 2 && current?.gif && <StickerReady current={current} made={made} />}
+          </section>
+        </>
       )}
 
-      {/* progress only matters once there is something in progress */}
-      {step > 0 && (
-        <ol className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 text-sm font-semibold" aria-label="Progress">
-          {STEPS.map((s, i) => (
-            <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={i === step ? 'step' : undefined}>
-              <span
-                className={cn(
-                  'grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs',
-                  i < step && 'border-foreground bg-foreground text-background',
-                  i === step && 'border-foreground bg-brand',
-                  i > step && 'border-border bg-card text-muted-foreground',
-                )}
-              >
-                {i + 1}
-              </span>
-              <span className={cn('hidden sm:inline', i > step && 'text-muted-foreground')}>{s}</span>
-              {i < 2 && <span className="h-0.5 flex-1 rounded bg-border" aria-hidden />}
-            </li>
-          ))}
-        </ol>
-      )}
-
-      <section ref={card} id="make" className={cn(toolCard, step === 0 ? 'mt-12 max-w-2xl' : 'mt-6', step === 1 ? 'max-w-5xl' : step === 2 && 'max-w-3xl')}>
-        {step === 0 && <ChooseClip placeholder={placeholder} />}
-        {step === 1 && current && <StickerEditor current={current} />}
-        {step === 2 && current?.gif && <StickerReady current={current} made={made} />}
-      </section>
-
-      <HowSteps title="From clip to chat in three steps." steps={HOW} />
+      <HowSteps title="Three moves. That’s it." words={['Paste', 'Trim', 'Send']} steps={HOW} />
 
       {/* page-specific answers to the questions this page ranks for in Search Console */}
       {children && <ToolArticle>{children}</ToolArticle>}
@@ -102,14 +97,6 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
   )
 }
 
-// ponytail: hand-picked from GIPHY trending + one viral X clip; swap files in public/hero when they go stale
-export const HERO_CLIPS = [
-  { src: '/hero/travolta.mp4', tag: 'wait what', at: 'top-0 left-4 rotate-[-12deg]' },
-  { src: '/hero/liotta.mp4', tag: 'LMAO', at: 'top-52 -left-4 rotate-[8deg] [animation-delay:-2s]' },
-  { src: '/hero/obajeeeeeee.mp4', tag: 'us fr', at: 'top-[24rem] -left-2 rotate-[-6deg] [animation-delay:-4s]' },
-  { src: '/hero/costanza.mp4', tag: 'yesss', at: 'top-4 right-6 rotate-[8deg] [animation-delay:-1s]' },
-  { src: '/hero/harold.mp4', tag: 'it’s fine', at: 'top-56 right-0 rotate-[-5deg] [animation-delay:-3s]' },
-]
 
 
 const FAQ = [
@@ -170,7 +157,7 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
   return (
     <>
       <form onSubmit={onSubmit} noValidate>
-        <label htmlFor="link" className="mb-2 block text-sm font-semibold">
+        <label htmlFor="link" className="sr-only">
           Paste a video or GIF link
         </label>
         <div className={linkField}>
@@ -188,16 +175,16 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
             placeholder={placeholder}
             aria-invalid={!!formState.errors.link || undefined}
             aria-describedby={formState.errors.link ? 'link-error' : undefined}
-            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-[17px] font-semibold outline-none placeholder:font-medium placeholder:text-muted-foreground"
             {...register('link')}
           />
           {link ? (
-            <Button type="submit" disabled={busy} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black" aria-label="Load clip">
+            <Button type="submit" disabled={busy} className={pasteButton} aria-label="Load clip">
               {busy ? <PixelarticonsLoader className="animate-spin" /> : <PixelarticonsArrowRight />}
               <span className="hidden sm:inline">Load clip</span>
             </Button>
           ) : (
-            <Button type="button" onClick={pasteFromClipboard} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black">
+            <Button type="button" onClick={pasteFromClipboard} className={pasteButton}>
               <PixelarticonsClipboard /> Paste
             </Button>
           )}
@@ -209,14 +196,9 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
         )}
       </form>
 
-      <div className="my-6 flex items-center gap-4 text-sm text-muted-foreground" aria-hidden>
-        <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+      <div className="mt-3">
+        <DropZone onFile={(f) => loadFile(f, 'upload')} disabled={busy} />
       </div>
-
-      <DropZone onFile={(f) => loadFile(f, 'upload')} disabled={busy} />
-      <p className="mt-6 text-center text-sm leading-relaxed text-muted-foreground">
-        Works with X, TikTok, Instagram and GIPHY links. Made for WhatsApp on your phone, since WhatsApp Web can’t paste stickers.
-      </p>
     </>
   )
 }
