@@ -61,11 +61,14 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
-  const isPrivate = useLocation({ select: (location) => location.pathname.startsWith('/creator/') })
+  const pathname = useLocation({ select: (location) => location.pathname })
+  const isPrivate = pathname.startsWith('/creator/')
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        {/* every public page names its https URL, or Google picks http:// or a duplicate as canonical */}
+        {!isPrivate && <link rel="canonical" href={`${SITE_URL}${pathname}`} />}
         {!isPrivate && <script
           defer
           src="https://cloud.umami.is/script.js"
