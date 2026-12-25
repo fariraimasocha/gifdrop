@@ -2,6 +2,7 @@ import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { GuideRows, cover } from '#/components/blog-guides'
 import { POSTS, getPost } from '#/content/posts'
 import { md } from '#/lib/md'
+import { jsonLd } from '#/lib/schema'
 import { SITE_URL } from '#/lib/site'
 
 export const Route = createFileRoute('/blog/$slug')({
@@ -25,11 +26,10 @@ export const Route = createFileRoute('/blog/$slug')({
         { title: `${p.title} | gifdrop` },
         { name: 'description', content: p.description },
         { property: 'og:type', content: 'article' },
-        { property: 'og:url', content: url },
         { property: 'og:title', content: p.title },
         { property: 'og:description', content: p.description },
       ],
-      scripts: [{ type: 'application/ld+json', children: JSON.stringify(schema) }],
+      scripts: [jsonLd(schema)],
     }
   },
   component: PostPage,
@@ -43,6 +43,7 @@ function PostPage() {
   const date = new Date(displayDate).toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
   const [topic] = cover(p)
+  const cta = p.cta ?? { label: 'Make a sticker', to: '/', hash: 'make' }
   const [intro, ...sections] = p.body.trim().split(/^## /m)
   const parts = sections.map((section) => {
     const end = section.indexOf('\n')
@@ -73,9 +74,7 @@ function PostPage() {
             {p.faq.map(([q, a]) => <details key={q}><summary>{q}<span aria-hidden>+</span></summary><p>{a}</p></details>)}
           </section>
           <div className="article-tools">
-            {['send-twitter-x-video-gif-on-whatsapp', 'how-to-download-twitter-videos'].includes(p.slug)
-              ? <Link className="guide-button" to="/twitter-video-downloader">Download an X video <span aria-hidden>→</span></Link>
-              : <Link className="guide-button" to="/" hash="make">Make a sticker <span aria-hidden>→</span></Link>}
+            <Link className="guide-button" to={cta.to} hash={cta.hash}>{cta.label} <span aria-hidden>→</span></Link>
           </div>
         </div>
       </div>

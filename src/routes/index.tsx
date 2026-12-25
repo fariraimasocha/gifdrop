@@ -1,7 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Converter } from '#/components/converter'
+import { toolSchema } from '#/lib/schema'
+import { DESCRIPTION } from './__root'
 
 export const Route = createFileRoute('/')({
+  head: () => ({ scripts: toolSchema('/', 'gifdrop', DESCRIPTION) }),
   component: () => (
     <Converter
       eyebrow="lol. no way"

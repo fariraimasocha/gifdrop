@@ -19,7 +19,6 @@ import { Route as TiktokRouteImport } from './routes/tiktok'
 import { Route as TiktokVideoDownloaderRouteImport } from './routes/tiktok-video-downloader'
 import { Route as TwitterVideoDownloaderRouteImport } from './routes/twitter-video-downloader'
 import { Route as XPhotoDownloaderRouteImport } from './routes/x-photo-downloader'
-import { Route as XVideoDownloaderRouteImport } from './routes/x-video-downloader'
 import { Route as ApiMediaRouteImport } from './routes/api/media'
 import { Route as ApiVideoRouteImport } from './routes/api/video'
 import { Route as ApiVideoFileRouteImport } from './routes/api/video-file'
@@ -78,11 +77,6 @@ const XPhotoDownloaderRoute = XPhotoDownloaderRouteImport.update({
   path: '/x-photo-downloader',
   getParentRoute: () => rootRouteImport,
 } as any)
-const XVideoDownloaderRoute = XVideoDownloaderRouteImport.update({
-  id: '/x-video-downloader',
-  path: '/x-video-downloader',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiMediaRoute = ApiMediaRouteImport.update({
   id: '/api/media',
   path: '/api/media',
@@ -125,7 +119,6 @@ export interface FileRoutesByFullPath {
   '/tiktok-video-downloader': typeof TiktokVideoDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/x-photo-downloader': typeof XPhotoDownloaderRoute
-  '/x-video-downloader': typeof XVideoDownloaderRoute
   '/api/media': typeof ApiMediaRoute
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
@@ -144,7 +137,6 @@ export interface FileRoutesByTo {
   '/tiktok-video-downloader': typeof TiktokVideoDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/x-photo-downloader': typeof XPhotoDownloaderRoute
-  '/x-video-downloader': typeof XVideoDownloaderRoute
   '/api/media': typeof ApiMediaRoute
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
@@ -164,7 +156,6 @@ export interface FileRoutesById {
   '/tiktok-video-downloader': typeof TiktokVideoDownloaderRoute
   '/twitter-video-downloader': typeof TwitterVideoDownloaderRoute
   '/x-photo-downloader': typeof XPhotoDownloaderRoute
-  '/x-video-downloader': typeof XVideoDownloaderRoute
   '/api/media': typeof ApiMediaRoute
   '/api/video': typeof ApiVideoRoute
   '/api/video-file': typeof ApiVideoFileRoute
@@ -185,7 +176,6 @@ export interface FileRouteTypes {
     | '/tiktok-video-downloader'
     | '/twitter-video-downloader'
     | '/x-photo-downloader'
-    | '/x-video-downloader'
     | '/api/media'
     | '/api/video'
     | '/api/video-file'
@@ -204,7 +194,6 @@ export interface FileRouteTypes {
     | '/tiktok-video-downloader'
     | '/twitter-video-downloader'
     | '/x-photo-downloader'
-    | '/x-video-downloader'
     | '/api/media'
     | '/api/video'
     | '/api/video-file'
@@ -223,7 +212,6 @@ export interface FileRouteTypes {
     | '/tiktok-video-downloader'
     | '/twitter-video-downloader'
     | '/x-photo-downloader'
-    | '/x-video-downloader'
     | '/api/media'
     | '/api/video'
     | '/api/video-file'
@@ -243,7 +231,6 @@ export interface RootRouteChildren {
   TiktokVideoDownloaderRoute: typeof TiktokVideoDownloaderRoute
   TwitterVideoDownloaderRoute: typeof TwitterVideoDownloaderRoute
   XPhotoDownloaderRoute: typeof XPhotoDownloaderRoute
-  XVideoDownloaderRoute: typeof XVideoDownloaderRoute
   ApiMediaRoute: typeof ApiMediaRoute
   ApiVideoRoute: typeof ApiVideoRoute
   ApiVideoFileRoute: typeof ApiVideoFileRoute
@@ -324,13 +311,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof XPhotoDownloaderRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/x-video-downloader': {
-      id: '/x-video-downloader'
-      path: '/x-video-downloader'
-      fullPath: '/x-video-downloader'
-      preLoaderRoute: typeof XVideoDownloaderRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/media': {
       id: '/api/media'
       path: '/api/media'
@@ -387,7 +367,6 @@ const rootRouteChildren: RootRouteChildren = {
   TiktokVideoDownloaderRoute: TiktokVideoDownloaderRoute,
   TwitterVideoDownloaderRoute: TwitterVideoDownloaderRoute,
   XPhotoDownloaderRoute: XPhotoDownloaderRoute,
-  XVideoDownloaderRoute: XVideoDownloaderRoute,
   ApiMediaRoute: ApiMediaRoute,
   ApiVideoRoute: ApiVideoRoute,
   ApiVideoFileRoute: ApiVideoFileRoute,

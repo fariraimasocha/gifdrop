@@ -8,7 +8,7 @@ import appCss from '../styles.css?url'
 
 const OG_IMAGE = `${SITE_URL}/og-image-v2.jpg`
 const TITLE = 'gifdrop: turn any GIF or clip into a WhatsApp sticker'
-const DESCRIPTION =
+export const DESCRIPTION =
   'Paste an X, TikTok, Instagram or GIPHY link and get an animated WhatsApp sticker. Copy, paste, send. Free, no app.'
 
 export const Route = createRootRoute({
@@ -23,7 +23,6 @@ export const Route = createRootRoute({
       { name: 'description', content: DESCRIPTION },
       { name: 'theme-color', content: '#fdfcfb' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: `${SITE_URL}/` },
       { property: 'og:site_name', content: 'gifdrop' },
       { property: 'og:title', content: TITLE },
       { property: 'og:description', content: DESCRIPTION },
@@ -67,8 +66,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        {/* every public page names its https URL, or Google picks http:// or a duplicate as canonical */}
+        {/* every public page names its https URL, or Google picks http:// or a duplicate as canonical; og:url sits here so it always matches */}
         {!isPrivate && <link rel="canonical" href={`${SITE_URL}${pathname}`} />}
+        {!isPrivate && <meta property="og:url" content={`${SITE_URL}${pathname}`} />}
         {!isPrivate && <script
           defer
           src="https://cloud.umami.is/script.js"

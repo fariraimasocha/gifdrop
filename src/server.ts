@@ -7,6 +7,10 @@ interface CreatorEnv {
   CREATOR_ADMIN_SECRET?: string
 }
 const codePattern = /^[a-z0-9_-]{2,32}$/
+// old URL → the page that replaced it, sent as a permanent 301
+const REDIRECTS: Partial<Record<string, string>> = {
+  '/x-video-downloader': '/twitter-video-downloader',
+}
 const privateHeaders = {
   'Cache-Control': 'private, no-store',
   'Referrer-Policy': 'no-referrer',
@@ -21,6 +25,11 @@ export default {
     // http:// was served as a duplicate site and Google chose it as the homepage's canonical
     if (url.protocol === 'http:' && url.hostname === 'gifdrop.xyz') {
       url.protocol = 'https:'
+      return Response.redirect(url.href, 301)
+    }
+    const moved = REDIRECTS[url.pathname.replace(/\/$/, '')]
+    if (moved) {
+      url.pathname = moved
       return Response.redirect(url.href, 301)
     }
     if (url.pathname.startsWith('/r/')) {

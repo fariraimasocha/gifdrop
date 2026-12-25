@@ -24,6 +24,7 @@ pnpm install
 pnpm dev                                   # http://localhost:3000
 node --experimental-strip-types src/lib/media.test.ts   # link resolver self-check
 node --experimental-strip-types src/lib/downloader.test.ts  # video downloaders self-check
+node --experimental-strip-types src/lib/schema.test.ts  # JSON-LD self-check
 pnpm run deploy                            # build + wrangler deploy
 ```
 

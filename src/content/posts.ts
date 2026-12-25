@@ -7,6 +7,8 @@ export type Post = {
   date: string
   updated?: string
   body: string
+  // the button under the post; leave out for the default "Make a sticker"
+  cta?: { label: string; to: '/' | '/tiktok' | '/instagram' | '/twitter-video-downloader'; hash?: string }
   faq: [string, string][]
 }
 
@@ -80,6 +82,7 @@ Android user? Gboard can send a GIF as a sticker directly. The [GIF to WhatsApp 
     description:
       'Send a GIF in iMessage with the #images keyboard, share one you saved in Photos, or send it in WhatsApp. Plus how to save a GIF from a link or X post.',
     date: '2026-12-02',
+    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
     body: `
 In Messages, tap **+** next to the text field, open **#images** (look under **More** if you don’t see it), search for a GIF and tap it to add it to your message. To send a GIF you already saved, open it in Photos, tap **Share** and pick the chat. In WhatsApp, tap the sticker icon in the text field and switch to the **GIF** tab.
 
@@ -115,6 +118,7 @@ Some apps flatten a GIF to its first frame when they compress it. Send it from P
     description:
       'Turn a video or Live Photo into a real GIF on iPhone in Safari, with no app to install. Trim the moment, pick the shape, and save the GIF to Photos.',
     date: '2026-12-02',
+    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
     body: `
 Open [gifdrop](/) in Safari, tap to pick a video from your library, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. Open the file in **Files → Downloads**, tap **Share**, then **Save Image** to add it to Photos. It’s a real looping .gif file, made in your browser, with no app to install.
 
@@ -152,13 +156,14 @@ Pick **Compact** or shorten the selection. Clips with less camera movement compr
     description:
       'Save any public X video as an MP4 on iPhone, Android or a computer. Copy the post link, paste it into a downloader, pick a quality, done.',
     date: '2026-12-02',
+    cta: { label: 'Download an X video', to: '/twitter-video-downloader' },
     body: `
-Copy the post link on X (tap **Share → Copy link**), paste it into the [X video downloader](/x-video-downloader), and pick a quality. The MP4 saves to your phone or computer, with no sign-up and no watermark. It works for videos and GIFs on public posts, from x.com or twitter.com links.
+Copy the post link on X (tap **Share → Copy link**), paste it into the [X video downloader](/twitter-video-downloader), and pick a quality. The MP4 saves to your phone or computer, with no sign-up and no watermark. It works for videos and GIFs on public posts, from x.com or twitter.com links.
 
 ## How do I download an X video on iPhone?
 
 1. In the X app, tap **Share** on the post, then **Copy link**.
-2. Open the [X video downloader](/x-video-downloader) in Safari and paste the link.
+2. Open the [X video downloader](/twitter-video-downloader) in Safari and paste the link.
 3. Pick a quality and tap **Download**.
 4. Open **Files → Downloads**, tap the video, then **Share → Save Video** to put it in Photos.
 
@@ -196,6 +201,7 @@ X stores GIFs as short MP4s, so the downloader gives you an MP4. To get a real .
       'Send a Twitter video that plays inside a WhatsApp chat, share the original X post, or turn a few seconds into a GIF or sticker on iPhone and Android.',
     date: '2026-11-29',
     updated: '2026-11-29',
+    cta: { label: 'Download an X video', to: '/twitter-video-downloader' },
     body: `
 To send the actual video, copy the X post link, save its MP4, then attach that file in WhatsApp. Your friend can play it in the chat without opening X. If you want them to read the replies or see who posted it, paste the post link into the chat instead.
 
@@ -368,6 +374,7 @@ Working from a public post? Start with the instructions for [X videos](/blog/twi
       'Use a public TikTok link or a saved video to make a WhatsApp reaction sticker. Trim a gesture, keep the caption in frame, and save it to your sticker tray.',
     date: '2026-11-18',
     updated: '2026-11-29',
+    cta: { label: 'Make a TikTok sticker', to: '/tiktok', hash: 'make' },
     body: `
 On TikTok, open the video, tap **Share**, and choose **Copy link**. Load it in the [TikTok sticker maker](/tiktok). Pick a short reaction, tap **Make a sticker**, and copy the animation into WhatsApp.
 
@@ -395,6 +402,7 @@ For the full dance or dialogue, save the MP4 with the [TikTok video downloader](
       'Copy a public Instagram Reel link or choose a saved MP4, then trim and frame the reaction for WhatsApp. Here’s what to do if the Reel won’t load.',
     date: '2026-11-18',
     updated: '2026-11-29',
+    cta: { label: 'Make a Reel sticker', to: '/instagram', hash: 'make' },
     body: `
 Open the Reel, tap the share icon and choose **Copy link**. Paste the link into the [Instagram sticker maker](/instagram), select up to four seconds and tap **Make a sticker**. Hold the result, copy the image and paste it into your WhatsApp chat.
 
@@ -422,6 +430,7 @@ For an accessible public Reel, use the [Instagram video downloader](/instagram-v
       'An X GIF can download as an MP4. Send the animation in a chat, save a looping GIF, or copy it into WhatsApp as a sticker you can use again.',
     date: '2026-11-18',
     updated: '2026-11-29',
+    cta: { label: 'Download an X GIF', to: '/twitter-video-downloader' },
     body: `
 That reaction labeled **GIF** on X may download as an MP4. The movement is still there. To send it in WhatsApp, copy the post link, open the [X downloader](/twitter-video-downloader), and save the file. Select it from the media picker in your chat. If WhatsApp offers **GIF** in the preview, tap it to send the clip as a loop.
 
@@ -511,6 +520,7 @@ If your pasted GIF stays a GIF, choose **Compact** and try a shorter moment. The
       'Convert a short MP4 moment into a looping GIF on iPhone, Android or desktop. Choose a starting point, check the crop, and download the finished GIF.',
     date: '2026-11-18',
     updated: '2026-11-29',
+    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
     body: `
 Open the [gifdrop converter](/), pick your MP4, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. The downloaded file loops silently. The default canvas is square, and **Custom dimensions** lets you export a wide or tall GIF. The same controls work on a phone or a computer.
 
