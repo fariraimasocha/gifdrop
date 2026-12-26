@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import { POSTS } from '#/content/posts'
 import { SITE_URL } from '#/lib/site'
 
-const PAGES = ['/', '/tiktok', '/instagram', '/twitter-video-downloader', '/x-photo-downloader', '/tiktok-video-downloader', '/instagram-video-downloader', '/help', '/blog']
+const PAGES = ['/', '/tiktok', '/instagram', '/twitter-video-downloader', '/x-photo-downloader', '/tiktok-video-downloader', '/instagram-video-downloader', '/video-to-gif', '/help', '/blog']
 
 const url = (path: string, lastmod?: string) => `  <url><loc>${SITE_URL}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`
 
