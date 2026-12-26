@@ -20,8 +20,9 @@ export const TOOLS = [
     links: [{ title: 'X photo downloader', url: '/x-photo-downloader' }],
   },
   {
-    label: 'Make stickers',
+    label: 'Stickers and GIFs',
     links: [
+      { title: 'Video to GIF', url: '/video-to-gif' },
       { title: 'TikTok to sticker', url: '/tiktok', hash: 'make' },
       { title: 'Instagram to sticker', url: '/instagram', hash: 'make' },
     ],
@@ -212,7 +213,7 @@ const GUIDES = [
   { title: 'Best sticker maker for iPhone', url: '/blog/best-gif-to-whatsapp-sticker-maker-iphone' },
   { title: 'Sticker sent as a GIF?', url: '/blog/whatsapp-sticker-sent-as-gif' },
   { title: 'Sticker size rules', url: '/blog/whatsapp-sticker-size-requirements' },
-  { title: 'Video to GIF', url: '/blog/how-to-convert-video-to-gif' },
+  { title: 'How to turn a video into a GIF', url: '/blog/how-to-convert-video-to-gif' },
   { title: 'Download X videos', url: '/blog/how-to-download-twitter-videos' },
 ] as const
 

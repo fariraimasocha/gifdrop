@@ -19,7 +19,7 @@ const s1 = (n: number) => `${n.toFixed(1)}s`
 // what the last make used, so "Make it again in Compact" can show the numbers that went in
 let lastMade: (StickerOptions & { madeWidth: number; madeHeight: number }) | null = null
 
-export function StickerEditor({ current }: { current: Current }) {
+export function StickerEditor({ current, forGif }: { current: Current; forGif?: boolean }) {
   const setCurrent = useGif((s) => s.setCurrent)
   const setGif = useGif((s) => s.setGif)
   const video = useRef<HTMLVideoElement>(null)
@@ -42,7 +42,7 @@ export function StickerEditor({ current }: { current: Current }) {
   const make = async () => {
     const opts = { ...o, start: isVideo ? start : 0, secs: isVideo ? secs : MAX_SECS }
     try {
-      const out = await toSticker(current.file, opts, setStage)
+      const out = await toSticker(current.file, opts, setStage, forGif)
       if (useGif.getState().current?.file === current.file) {
         lastMade = { ...opts, madeWidth: out.width, madeHeight: out.height }
         setGif(out.file)
@@ -105,13 +105,13 @@ export function StickerEditor({ current }: { current: Current }) {
             </div>
           </div>
           <p className="mt-3 flex justify-between gap-4 text-[15px]">
-            <span className="font-semibold">Sticker preview</span>
+            <span className="font-semibold">{forGif ? 'GIF preview' : 'Sticker preview'}</span>
             <span className="truncate text-muted-foreground">{current.file.name}</span>
           </p>
         </div>
 
         <fieldset disabled={!!stage} className="min-w-0">
-          <legend className="sr-only">Sticker settings</legend>
+          <legend className="sr-only">{forGif ? 'GIF settings' : 'Sticker settings'}</legend>
           {isVideo && duration > 0 ? (
             <>
               <p className="text-[17px] leading-relaxed text-muted-foreground">
@@ -156,10 +156,10 @@ export function StickerEditor({ current }: { current: Current }) {
                   className="mt-1 block h-11 w-full rounded-[1rem] border border-transparent bg-muted px-3 outline-none focus:border-border focus:bg-card" />
               </label>)}
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">64–512 px per side. Use a square for WhatsApp stickers.</p>
+            <p className="mt-2 text-sm text-muted-foreground">64–512 px per side.{!forGif && ' Use a square for WhatsApp stickers.'}</p>
           </fieldset>}
           <fieldset className="mt-5 rounded-[1.35rem] bg-muted p-4">
-            <legend className="sr-only">Sticker border</legend>
+            <legend className="sr-only">Border</legend>
             <div className="flex items-center justify-between gap-4">
               <label htmlFor="border-width" className="font-semibold">Border <span className="text-sm font-medium text-muted-foreground tabular-nums">{o.border} px</span></label>
               <label className="flex items-center gap-2 text-sm">Color <input type="color" value={o.color}
@@ -201,7 +201,7 @@ export function StickerEditor({ current }: { current: Current }) {
               </>
             ) : (
               <>
-                Make a sticker <PixelarticonsSparkles className="size-5" />
+                {forGif ? 'Make GIF' : 'Make a sticker'} <PixelarticonsSparkles className="size-5" />
               </>
             )}
           </Button>
@@ -393,12 +393,42 @@ const CHEERS = [
   'Send it before you overthink it.',
 ]
 
-export function StickerReady({ current, made }: { current: Current; made: number }) {
+export function StickerReady({ current, made, forGif }: { current: Current; made: number; forGif?: boolean }) {
   const setCurrent = useGif((s) => s.setCurrent)
   const setGif = useGif((s) => s.setGif)
   const gif = current.gif!
   const cheer = useMemo(() => CHEERS[Math.floor(Math.random() * CHEERS.length)], [gif.previewUrl])
   const info = lastMade
+  const size = (
+    <p className="mt-3 text-center text-[15px] text-muted-foreground tabular-nums">
+      {info && `${info.secs.toFixed(1)} seconds · ${info.madeWidth} × ${info.madeHeight} · `}
+      {kb(gif.file.size)}
+    </p>
+  )
+
+  if (forGif)
+    return (
+      <>
+        <h2 className="text-[28px] leading-tight font-black tracking-[-0.025em] sm:text-[36px]" aria-live="polite">Your GIF is ready.</h2>
+        <div className="mt-4 grid aspect-square w-full place-items-center rounded-[1.6rem] border border-border bg-checker p-6">
+          <img src={`${gif.previewUrl}#gifdrop.gif`} alt="Your finished GIF" className="size-full object-contain [-webkit-touch-callout:default]" />
+        </div>
+        {size}
+        <div className="mt-6 grid gap-3">
+          <Button variant="brand" className="h-16 w-full text-lg" onClick={() => download(gif.file)}>
+            Download GIF <PixelarticonsDownload className="size-5" />
+          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="secondary" className="h-13" onClick={() => setGif(null)}>
+              <PixelarticonsReload /> Edit again
+            </Button>
+            <Button variant="secondary" className="h-13" onClick={() => setCurrent(null)}>
+              <PixelarticonsSparkles /> Make another
+            </Button>
+          </div>
+        </div>
+      </>
+    )
 
   return (
     <>
@@ -419,10 +449,7 @@ export function StickerReady({ current, made }: { current: Current; made: number
         <span className="pointer-coarse:hidden">Right-click the animation → Copy image</span>
         <span className="hidden pointer-coarse:inline">Press &amp; hold the animation → Copy image</span>
       </p>
-      <p className="mt-3 text-center text-[15px] text-muted-foreground tabular-nums">
-        {info && `${info.secs.toFixed(1)} seconds · ${info.madeWidth} × ${info.madeHeight} · `}
-        {kb(gif.file.size)}
-      </p>
+      {size}
 
       <h3 className="mt-8 text-2xl font-black tracking-[-0.02em]">Get it into WhatsApp.</h3>
       <ol className="mt-4 grid gap-4">

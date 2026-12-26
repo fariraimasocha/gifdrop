@@ -8,7 +8,7 @@ export type Post = {
   updated?: string
   body: string
   // the button under the post; leave out for the default "Make a sticker"
-  cta?: { label: string; to: '/' | '/tiktok' | '/instagram' | '/twitter-video-downloader'; hash?: string }
+  cta?: { label: string; to: '/' | '/tiktok' | '/instagram' | '/twitter-video-downloader' | '/video-to-gif'; hash?: string }
   faq: [string, string][]
 }
 
@@ -82,7 +82,7 @@ Android user? Gboard can send a GIF as a sticker directly. The [GIF to WhatsApp 
     description:
       'Send a GIF in iMessage with the #images keyboard, share one you saved in Photos, or send it in WhatsApp. Plus how to save a GIF from a link or X post.',
     date: '2026-12-02',
-    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
+    cta: { label: 'Make a GIF', to: '/video-to-gif', hash: 'make' },
     body: `
 In Messages, tap **+** next to the text field, open **#images** (look under **More** if you don’t see it), search for a GIF and tap it to add it to your message. To send a GIF you already saved, open it in Photos, tap **Share** and pick the chat. In WhatsApp, tap the sticker icon in the text field and switch to the **GIF** tab.
 
@@ -118,7 +118,7 @@ Some apps flatten a GIF to its first frame when they compress it. Send it from P
     description:
       'Turn a video or Live Photo into a real GIF on iPhone in Safari, with no app to install. Trim the moment, pick the shape, and save the GIF to Photos.',
     date: '2026-12-02',
-    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
+    cta: { label: 'Make a GIF', to: '/video-to-gif', hash: 'make' },
     body: `
 Open [gifdrop](/) in Safari, tap to pick a video from your library, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. Open the file in **Files → Downloads**, tap **Share**, then **Save Image** to add it to Photos. It’s a real looping .gif file, made in your browser, with no app to install.
 
@@ -519,17 +519,17 @@ If your pasted GIF stays a GIF, choose **Compact** and try a shorter moment. The
     description:
       'Convert a short MP4 moment into a looping GIF on iPhone, Android or desktop. Choose a starting point, check the crop, and download the finished GIF.',
     date: '2026-11-18',
-    updated: '2026-11-29',
-    cta: { label: 'Make a GIF', to: '/', hash: 'make' },
+    updated: '2026-12-25',
+    cta: { label: 'Make a GIF', to: '/video-to-gif', hash: 'make' },
     body: `
-Open the [gifdrop converter](/), pick your MP4, and move the trim window to the moment you want. Tap **Make a sticker**, then **Download GIF**. The downloaded file loops silently. The default canvas is square, and **Custom dimensions** lets you export a wide or tall GIF. The same controls work on a phone or a computer.
+Open the [video to GIF converter](/video-to-gif), pick your MP4, and move the trim window to the moment you want. Tap **Make GIF**, then **Download GIF**. The downloaded file loops silently. The default canvas is square, and **Custom dimensions** lets you export a wide or tall GIF. The same controls work on a phone or a computer.
 
 ## How do I turn just part of a video into a GIF?
 
 1. Choose the video file or paste a supported public post link. For a clip from X, copy the address of the post containing the video.
 2. Move the trim window to your starting frame. Drag its edges to keep up to four seconds. For a looping dance step, try ending just before the dancer returns to the opening pose.
 3. Use **Fit entire clip** to keep a wide shot intact with transparent padding. **Square crop** fills the square and cuts the outer edges.
-4. Make the animation and watch it loop. Tap **Download GIF** to save the file. If the loop jumps, return to the editor and adjust the video selection.
+4. Tap **Make GIF** and watch it loop. Tap **Download GIF** to save the file. If the loop jumps, return to the editor and adjust the video selection.
 
 ## How do I make the GIF smaller?
 
