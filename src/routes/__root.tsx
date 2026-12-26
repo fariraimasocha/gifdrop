@@ -94,12 +94,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             style: {
               background: '#ffffff',
               color: '#101010',
-              border: '1px solid #e9e7e2',
+              border: '1px solid #e7e7e7',
               borderRadius: 999,
               fontSize: 15, fontWeight: 600,
             },
             success: {
-              iconTheme: { primary: '#118453', secondary: '#ffffff' },
+              iconTheme: { primary: '#087868', secondary: '#ffffff' },
             },
           }}
         />

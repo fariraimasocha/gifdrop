@@ -14,7 +14,7 @@ import { StickerEditor, StickerReady } from '#/components/sticker-steps'
 import { useGif } from '#/stores/gif'
 import { fetchLink, loadFile } from '#/lib/client'
 import { cn, scrollBehavior } from '#/lib/utils'
-import { FaqSection, HowSteps, ToolArticle, ToolHero, linkField, toolCard } from '#/components/tool-sections'
+import { BeforeAfter, FaqSection, HowSteps, ToolArticle, ToolHero, WorksWith, goButton, linkField, pasteButton, toolCard } from '#/components/tool-sections'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
 
@@ -31,9 +31,18 @@ const HOW = [
   ['Copy, paste, send.', 'Hold the sticker → Copy image. Paste it in any WhatsApp chat and send it as a Custom sticker.'],
 ] as const
 
-type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string; children?: ReactNode }
+const GIF_STEPS = ['Choose a clip', 'Make it yours', 'Download'] as const
 
-export function Converter({ eyebrow, headline, blurb, placeholder, children }: Props) {
+const GIF_HOW = [
+  ['Choose your video.', 'Pick an MP4 up to 25 MB, or paste a link to a public X, TikTok or Instagram video.'],
+  ['Trim and frame it.', 'Drag to the moment you want, up to 4 seconds. Keep the whole frame, crop it square, or set your own width and height.'],
+  ['Download the GIF.', 'Tap Make GIF, watch the loop, then save the .gif file to your phone or computer.'],
+] as const
+
+// `gif`: the same converter, worded for people who want the .gif file rather than a WhatsApp sticker
+type Props = { eyebrow: string; headline: string; blurb: string; placeholder: string; gif?: boolean; children?: ReactNode }
+
+export function Converter({ eyebrow, headline, blurb, placeholder, gif, children }: Props) {
   const current = useGif((s) => s.current)
   const made = useGif((s) => s.made)
   const step = !current ? 0 : current.gif ? 2 : 1
@@ -48,68 +57,53 @@ export function Converter({ eyebrow, headline, blurb, placeholder, children }: P
 
   return (
     <main className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
-      {/* hero shrinks away once a clip is loaded: the work is the page now */}
-      {step === 0 && (
-        <div className="relative">
-          {/* floating reaction clips (public/hero, 240px 4s loops), desktop only so they never cover the headline on phones */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
-            {HERO_CLIPS.map((c) => (
-              <div key={c.src} className={cn('absolute animate-bob', c.at)}>
-                <video src={c.src} autoPlay loop muted playsInline preload="metadata" className="size-24 rounded-2xl border-4 border-card object-cover shadow-[0_4px_6px_hsl(0_0%_0%/0.08),0_10px_24px_hsl(0_0%_0%/0.12)]" />
-                <span className="absolute -right-2 -bottom-2 rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">{c.tag}</span>
-              </div>
-            ))}
-          </div>
-          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent="WhatsApp sticker." blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']} />
-        </div>
-      )}
-
-      {/* progress only matters once there is something in progress */}
-      {step > 0 && (
-        <ol className="mx-auto flex max-w-3xl items-center justify-between gap-2 px-2 text-sm font-semibold" aria-label="Progress">
-          {STEPS.map((s, i) => (
-            <li key={s} className="flex flex-1 items-center gap-2 last:flex-none" aria-current={i === step ? 'step' : undefined}>
-              <span
-                className={cn(
-                  'grid size-7 shrink-0 place-items-center rounded-full border-2 text-xs',
-                  i < step && 'border-foreground bg-foreground text-background',
-                  i === step && 'border-foreground bg-brand',
-                  i > step && 'border-border bg-card text-muted-foreground',
-                )}
+      {step === 0 ? (
+        <>
+          {/* the tool lives in the hero: paste is the first thing you can do on the page */}
+          <ToolHero eyebrow={eyebrow} title={`${headline} into a`} accent={gif ? 'GIF.' : 'WhatsApp sticker.'} blurb={blurb} chips={['No sign-up', 'Made on your device', 'Free, no watermark']}>
+            <div id="make" className="scroll-mt-28">
+              <ChooseClip placeholder={placeholder} />
+            </div>
+          </ToolHero>
+          <WorksWith />
+          {/* argues for stickers over GIFs, so not on the GIF page */}
+          {!gif && <BeforeAfter />}
+        </>
+      ) : (
+        <>
+          {/* progress only matters once there is something in progress */}
+          {/* progress as uizze's segmented control: done steps get a tick, the current one is the white chip */}
+          <ol className="mx-auto flex w-fit max-w-full items-center rounded-[1.45rem] bg-muted p-1 text-[15px] font-semibold" aria-label="Progress">
+            {(gif ? GIF_STEPS : STEPS).map((s, i) => (
+              <li
+                key={s}
+                aria-current={i === step ? 'step' : undefined}
+                className={cn('flex h-10 items-center gap-2 rounded-[1.1rem] px-3.5 sm:px-5', i === step ? 'chip text-foreground' : 'text-muted-foreground')}
               >
-                {i + 1}
-              </span>
-              <span className={cn('hidden sm:inline', i > step && 'text-muted-foreground')}>{s}</span>
-              {i < 2 && <span className="h-0.5 flex-1 rounded bg-border" aria-hidden />}
-            </li>
-          ))}
-        </ol>
+                <span className={cn('grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-black', i < step ? 'bg-brand text-white' : i === step ? 'bg-foreground text-background' : 'bg-black/[0.07]')}>
+                  {i < step ? '✓' : i + 1}
+                </span>
+                <span className={cn(i !== step && 'hidden sm:inline')}>{s}</span>
+              </li>
+            ))}
+          </ol>
+          <section ref={card} id="make" className={cn(toolCard, 'mt-6', step === 1 ? 'max-w-5xl' : 'max-w-3xl')}>
+            {step === 1 && current && <StickerEditor current={current} forGif={gif} />}
+            {step === 2 && current?.gif && <StickerReady current={current} made={made} forGif={gif} />}
+          </section>
+        </>
       )}
 
-      <section ref={card} id="make" className={cn(toolCard, step === 0 ? 'mt-12 max-w-2xl' : 'mt-6', step === 1 ? 'max-w-5xl' : step === 2 && 'max-w-3xl')}>
-        {step === 0 && <ChooseClip placeholder={placeholder} />}
-        {step === 1 && current && <StickerEditor current={current} />}
-        {step === 2 && current?.gif && <StickerReady current={current} made={made} />}
-      </section>
-
-      <HowSteps title="From clip to chat in three steps." steps={HOW} />
+      <HowSteps title="Three moves. That’s it." words={['Paste', 'Trim', gif ? 'Save' : 'Send']} steps={gif ? GIF_HOW : HOW} aside="4 seconds of pure drama" />
 
       {/* page-specific answers to the questions this page ranks for in Search Console */}
       {children && <ToolArticle>{children}</ToolArticle>}
 
-      <FaqSection items={FAQ} />
+      <FaqSection items={gif ? GIF_FAQ : FAQ} />
     </main>
   )
 }
 
-// ponytail: hand-picked from GIPHY trending + one viral X clip; swap files in public/hero when they go stale
-export const HERO_CLIPS = [
-  { src: '/hero/travolta.mp4', tag: 'wait what', at: 'top-0 left-4 rotate-[-12deg]' },
-  { src: '/hero/liotta.mp4', tag: 'LMAO', at: 'top-52 -left-4 rotate-[8deg] [animation-delay:-2s]' },
-  { src: '/hero/obajeeeeeee.mp4', tag: 'us fr', at: 'top-[24rem] -left-2 rotate-[-6deg] [animation-delay:-4s]' },
-  { src: '/hero/costanza.mp4', tag: 'yesss', at: 'top-4 right-6 rotate-[8deg] [animation-delay:-1s]' },
-  { src: '/hero/harold.mp4', tag: 'it’s fine', at: 'top-56 right-0 rotate-[-5deg] [animation-delay:-3s]' },
-]
 
 
 const FAQ = [
@@ -118,6 +112,16 @@ const FAQ = [
   ['Is gifdrop free?', 'Yes. No watermark and no sign-up.'],
   ['Are my clips uploaded anywhere?', 'No. The sticker is built on your device. Links are only fetched so your phone can grab the clip.'],
   ['Why did it send as a picture, not a sticker?', 'WhatsApp skips the “Custom sticker” preview for big files. Make it again in Compact or a shorter length.'],
+] as const
+
+const GIF_FAQ = [
+  ['Which video formats work?', 'MP4 files up to 25 MB. MOV, WebM and AVI files aren’t accepted, so save those as MP4 first. You can also paste a link to a public X, TikTok or Instagram video.'],
+  ['How long can the GIF be?', 'Up to 4 seconds. The video itself can be longer: drag the trim window to the part you want.'],
+  ['What size is the GIF?', 'Square, up to 512 × 512 pixels, unless you pick Custom dimensions and set each side from 64 to 512. gifdrop aims for a file under 500 KB, so a busy clip can come out with fewer colors, fewer frames or a smaller square.'],
+  ['Is my video uploaded?', 'No. A video you pick from your device is converted in your browser. If you paste a link, our server fetches the clip and passes it to your browser, which makes the GIF.'],
+  ['Why is the first GIF slow?', 'Your browser downloads the converter first, about 30 MB. After that it is usually cached, so the next one starts sooner.'],
+  ['Does the GIF have sound?', 'No. GIF files can’t hold audio. Keep the original video if the sound matters.'],
+  ['Is it free?', 'Yes. No sign-up and no watermark.'],
 ] as const
 
 function ChooseClip({ placeholder }: { placeholder: string }) {
@@ -170,7 +174,7 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
   return (
     <>
       <form onSubmit={onSubmit} noValidate>
-        <label htmlFor="link" className="mb-2 block text-sm font-semibold">
+        <label htmlFor="link" className="sr-only">
           Paste a video or GIF link
         </label>
         <div className={linkField}>
@@ -188,16 +192,16 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
             placeholder={placeholder}
             aria-invalid={!!formState.errors.link || undefined}
             aria-describedby={formState.errors.link ? 'link-error' : undefined}
-            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-[17px] font-semibold outline-none placeholder:font-medium placeholder:text-muted-foreground"
             {...register('link')}
           />
           {link ? (
-            <Button type="submit" disabled={busy} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black" aria-label="Load clip">
+            <Button type="submit" disabled={busy} variant="plain" className={goButton} aria-label="Load clip">
               {busy ? <PixelarticonsLoader className="animate-spin" /> : <PixelarticonsArrowRight />}
               <span className="hidden sm:inline">Load clip</span>
             </Button>
           ) : (
-            <Button type="button" onClick={pasteFromClipboard} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black">
+            <Button type="button" onClick={pasteFromClipboard} variant="plain" className={pasteButton}>
               <PixelarticonsClipboard /> Paste
             </Button>
           )}
@@ -209,14 +213,9 @@ function ChooseClip({ placeholder }: { placeholder: string }) {
         )}
       </form>
 
-      <div className="my-6 flex items-center gap-4 text-sm text-muted-foreground" aria-hidden>
-        <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+      <div className="mt-3">
+        <DropZone onFile={(f) => loadFile(f, 'upload')} disabled={busy} />
       </div>
-
-      <DropZone onFile={(f) => loadFile(f, 'upload')} disabled={busy} />
-      <p className="mt-6 text-center text-sm leading-relaxed text-muted-foreground">
-        Works with X, TikTok, Instagram and GIPHY links. Made for WhatsApp on your phone, since WhatsApp Web can’t paste stickers.
-      </p>
     </>
   )
 }

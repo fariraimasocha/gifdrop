@@ -19,7 +19,7 @@ const s1 = (n: number) => `${n.toFixed(1)}s`
 // what the last make used, so "Make it again in Compact" can show the numbers that went in
 let lastMade: (StickerOptions & { madeWidth: number; madeHeight: number }) | null = null
 
-export function StickerEditor({ current }: { current: Current }) {
+export function StickerEditor({ current, forGif }: { current: Current; forGif?: boolean }) {
   const setCurrent = useGif((s) => s.setCurrent)
   const setGif = useGif((s) => s.setGif)
   const video = useRef<HTMLVideoElement>(null)
@@ -42,7 +42,7 @@ export function StickerEditor({ current }: { current: Current }) {
   const make = async () => {
     const opts = { ...o, start: isVideo ? start : 0, secs: isVideo ? secs : MAX_SECS }
     try {
-      const out = await toSticker(current.file, opts, setStage)
+      const out = await toSticker(current.file, opts, setStage, forGif)
       if (useGif.getState().current?.file === current.file) {
         lastMade = { ...opts, madeWidth: out.width, madeHeight: out.height }
         setGif(out.file)
@@ -62,11 +62,11 @@ export function StickerEditor({ current }: { current: Current }) {
   return (
     <>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className="font-display text-[28px] leading-tight font-semibold tracking-[-0.03em] sm:text-[34px]">Pick the part worth sending.</h2>
+        <h2 className="text-[28px] leading-tight font-black tracking-[-0.025em] sm:text-[36px]">Pick the part worth sending.</h2>
         <button
           type="button"
           onClick={() => setCurrent(null)}
-          className="inline-flex items-center gap-1.5 py-1 text-[16px] font-semibold underline decoration-brand decoration-[3px] underline-offset-[6px]"
+          className="btn-pop inline-flex h-10 items-center gap-1.5 rounded-[1.1rem] bg-muted px-4 text-[15px] font-semibold hover:bg-[#ebebeb]"
         >
           <PixelarticonsReload className="size-4" /> Change clip
         </button>
@@ -74,7 +74,7 @@ export function StickerEditor({ current }: { current: Current }) {
 
       <div className="mt-6 grid gap-8 md:grid-cols-2 md:gap-10">
         <div>
-          <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-[22px] bg-muted p-3">
+          <div className="grid aspect-square w-full place-items-center overflow-hidden rounded-[1.6rem] bg-muted p-3">
             <div className="relative bg-checker" style={{
               width: Math.min(1, previewWidth / previewHeight) * 100 + '%',
               aspectRatio: previewWidth + ' / ' + previewHeight,
@@ -105,13 +105,13 @@ export function StickerEditor({ current }: { current: Current }) {
             </div>
           </div>
           <p className="mt-3 flex justify-between gap-4 text-[15px]">
-            <span className="font-semibold">Sticker preview</span>
+            <span className="font-semibold">{forGif ? 'GIF preview' : 'Sticker preview'}</span>
             <span className="truncate text-muted-foreground">{current.file.name}</span>
           </p>
         </div>
 
         <fieldset disabled={!!stage} className="min-w-0">
-          <legend className="sr-only">Sticker settings</legend>
+          <legend className="sr-only">{forGif ? 'GIF settings' : 'Sticker settings'}</legend>
           {isVideo && duration > 0 ? (
             <>
               <p className="text-[17px] leading-relaxed text-muted-foreground">
@@ -119,7 +119,7 @@ export function StickerEditor({ current }: { current: Current }) {
               </p>
               <div className="mt-5 flex items-center justify-between">
                 <span className="text-[17px] font-semibold">Clip</span>
-                <span className="rounded-full bg-muted px-3 py-1 font-mono text-[13px] font-medium tabular-nums">
+                <span className="rounded-full bg-muted px-3 py-1 text-[14px] font-semibold tabular-nums">
                   {s1(start)} – {s1(start + secs)} · {s1(secs)}
                 </span>
               </div>
@@ -137,13 +137,13 @@ export function StickerEditor({ current }: { current: Current }) {
               id="res"
               value={o.side}
               onChange={(e) => setO({ ...o, side: e.target.value === 'custom' ? 'custom' : Number(e.target.value) as 512 | 320 })}
-              className="h-14 w-full appearance-none rounded-2xl border-2 border-border bg-card px-5 text-[17px] outline-none focus:border-foreground"
+              className="h-14 w-full appearance-none rounded-[1.35rem] border border-transparent bg-muted px-5 text-[17px] font-semibold outline-none transition-[background-color,border-color,box-shadow] duration-200 hover:border-foreground/10 focus:border-border focus:bg-card focus:shadow-[0_10px_24px_rgba(0,0,0,0.08)]"
             >
               <option value={512}>High · 512 × 512</option>
               <option value={320}>Compact · 320 × 320</option>
               <option value="custom">Custom dimensions</option>
             </select>
-            <span aria-hidden className="pointer-events-none absolute top-1/2 right-5 size-2.5 -translate-y-3/4 rotate-45 border-r-2 border-b-2 border-foreground" />
+            <svg aria-hidden viewBox="0 0 12 12" className="pointer-events-none absolute top-1/2 right-5 size-3.5 -translate-y-1/2 text-muted-foreground"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </div>
 
           {custom && <fieldset className="mt-4">
@@ -153,15 +153,15 @@ export function StickerEditor({ current }: { current: Current }) {
                 {axis === 'width' ? 'Width (px)' : 'Height (px)'}
                 <input type="number" min={64} max={512} step={1} value={Number.isFinite(o[axis]) ? o[axis] : ''}
                   onChange={e => setO({ ...o, [axis]: e.target.valueAsNumber })}
-                  className="mt-1 block h-11 w-full rounded-lg border bg-card px-3" />
+                  className="mt-1 block h-11 w-full rounded-[1rem] border border-transparent bg-muted px-3 outline-none focus:border-border focus:bg-card" />
               </label>)}
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">64–512 px per side. Use a square for WhatsApp stickers.</p>
+            <p className="mt-2 text-sm text-muted-foreground">64–512 px per side.{!forGif && ' Use a square for WhatsApp stickers.'}</p>
           </fieldset>}
-          <fieldset className="mt-5 rounded-xl bg-muted p-4">
-            <legend className="sr-only">Sticker border</legend>
+          <fieldset className="mt-5 rounded-[1.35rem] bg-muted p-4">
+            <legend className="sr-only">Border</legend>
             <div className="flex items-center justify-between gap-4">
-              <label htmlFor="border-width" className="font-semibold">Border <span className="font-mono text-sm">{o.border} px</span></label>
+              <label htmlFor="border-width" className="font-semibold">Border <span className="text-sm font-medium text-muted-foreground tabular-nums">{o.border} px</span></label>
               <label className="flex items-center gap-2 text-sm">Color <input type="color" value={o.color}
                 onChange={e => setO({ ...o, color: e.target.value })} className="h-9 w-10 cursor-pointer" /></label>
             </div>
@@ -170,7 +170,7 @@ export function StickerEditor({ current }: { current: Current }) {
           </fieldset>
 
           <p className="mt-6 text-[17px] font-semibold">Framing</p>
-          <div className="mt-2 grid grid-cols-2 gap-1 rounded-full bg-muted p-1.5" role="radiogroup" aria-label="Framing">
+          <div className="mt-2 grid grid-cols-2 gap-1 rounded-[1.45rem] bg-muted p-1" role="radiogroup" aria-label="Framing">
             {[
               [false, 'Fit entire clip'],
               [true, custom ? 'Fill frame' : 'Square crop'],
@@ -182,8 +182,8 @@ export function StickerEditor({ current }: { current: Current }) {
                 aria-checked={o.crop === crop}
                 onClick={() => setO({ ...o, crop: crop as boolean })}
                 className={cn(
-                  'h-12 rounded-full text-[16px] font-semibold transition',
-                  o.crop === crop ? 'bg-card shadow-[0_1px_3px_rgb(16_16_16/0.15)]' : 'text-muted-foreground',
+                  'h-11 rounded-[1.1rem] text-[15px] font-semibold transition-[background-color,color,box-shadow] duration-200',
+                  o.crop === crop ? 'chip' : 'text-muted-foreground hover:text-foreground',
                 )}
               >
                 {label as string}
@@ -194,14 +194,14 @@ export function StickerEditor({ current }: { current: Current }) {
             {o.crop ? 'Fills the frame. Edges get trimmed.' : 'Keeps the whole clip, with transparent padding.'}
           </p>
 
-          <Button variant="brand" onClick={make} disabled={!!stage || !validSize} className="mt-6 h-14 w-full text-lg shadow-[0_1px_3px_hsl(0_0%_0%/0.2)]">
+          <Button variant="brand" onClick={make} disabled={!!stage || !validSize} className="mt-6 h-16 w-full text-lg">
             {stage ? (
               <>
                 <PixelarticonsLoader className="size-5 animate-spin" /> {stage}
               </>
             ) : (
               <>
-                Make a sticker <PixelarticonsSparkles className="size-5" />
+                {forGif ? 'Make GIF' : 'Make a sticker'} <PixelarticonsSparkles className="size-5" />
               </>
             )}
           </Button>
@@ -362,7 +362,7 @@ function TrimStrip({
           onKeyDown={key('start')}
           className={cn(handle, '-left-px rounded-l-2xl')}
         >
-          <span className="h-6 w-1 rounded-full bg-foreground" />
+          <span className="h-6 w-1 rounded-full bg-white" />
         </span>
         <span
           role="slider"
@@ -373,7 +373,7 @@ function TrimStrip({
           onKeyDown={key('end')}
           className={cn(handle, '-right-px rounded-r-2xl')}
         >
-          <span className="h-6 w-1 rounded-full bg-foreground" />
+          <span className="h-6 w-1 rounded-full bg-white" />
         </span>
       </div>
 
@@ -393,38 +393,65 @@ const CHEERS = [
   'Send it before you overthink it.',
 ]
 
-export function StickerReady({ current, made }: { current: Current; made: number }) {
+export function StickerReady({ current, made, forGif }: { current: Current; made: number; forGif?: boolean }) {
   const setCurrent = useGif((s) => s.setCurrent)
   const setGif = useGif((s) => s.setGif)
   const gif = current.gif!
   const cheer = useMemo(() => CHEERS[Math.floor(Math.random() * CHEERS.length)], [gif.previewUrl])
   const info = lastMade
+  const size = (
+    <p className="mt-3 text-center text-[15px] text-muted-foreground tabular-nums">
+      {info && `${info.secs.toFixed(1)} seconds · ${info.madeWidth} × ${info.madeHeight} · `}
+      {kb(gif.file.size)}
+    </p>
+  )
+
+  if (forGif)
+    return (
+      <>
+        <h2 className="text-[28px] leading-tight font-black tracking-[-0.025em] sm:text-[36px]" aria-live="polite">Your GIF is ready.</h2>
+        <div className="mt-4 grid aspect-square w-full place-items-center rounded-[1.6rem] border border-border bg-checker p-6">
+          <img src={`${gif.previewUrl}#gifdrop.gif`} alt="Your finished GIF" className="size-full object-contain [-webkit-touch-callout:default]" />
+        </div>
+        {size}
+        <div className="mt-6 grid gap-3">
+          <Button variant="brand" className="h-16 w-full text-lg" onClick={() => download(gif.file)}>
+            Download GIF <PixelarticonsDownload className="size-5" />
+          </Button>
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="secondary" className="h-13" onClick={() => setGif(null)}>
+              <PixelarticonsReload /> Edit again
+            </Button>
+            <Button variant="secondary" className="h-13" onClick={() => setCurrent(null)}>
+              <PixelarticonsSparkles /> Make another
+            </Button>
+          </div>
+        </div>
+      </>
+    )
 
   return (
     <>
-      <h2 className="font-display text-[28px] leading-tight font-extrabold tracking-[-0.03em]">{cheer}</h2>
+      <h2 className="text-[28px] leading-tight font-black tracking-[-0.025em] sm:text-[36px]">{cheer}</h2>
       <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-mint px-4 py-1.5 text-[16px] font-semibold text-mint-ink" aria-live="polite">
         ✓ Sticker ready{made > 1 && <span className="font-normal">· #{made} you’ve made</span>}
       </p>
 
-      <div className="mt-4 grid aspect-square w-full place-items-center rounded-[22px] border border-border bg-checker p-6">
+      <div className="mt-4 grid aspect-square w-full place-items-center rounded-[1.6rem] border border-border bg-checker p-6">
         {/* a plain <img> on purpose: iOS/Android "Copy image" keeps the animation, the Clipboard API doesn't */}
         <img src={`${gif.previewUrl}#gifdrop.gif`} alt="Your sticker. Press and hold, then Copy image." className="size-full object-contain [-webkit-touch-callout:default]" />
       </div>
 
-      <p className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-[#a8e9c6] bg-brand-soft px-5 py-4 text-[16px] font-semibold">
-        <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full border-2 border-foreground">
-          <span className="size-2 rounded-full bg-foreground" />
+      <p className="mt-4 flex items-center gap-3 rounded-[1.35rem] bg-brand-soft px-5 py-4 text-[16px] font-semibold">
+        <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-brand">
+          <span className="size-2 rounded-full bg-white" />
         </span>
         <span className="pointer-coarse:hidden">Right-click the animation → Copy image</span>
         <span className="hidden pointer-coarse:inline">Press &amp; hold the animation → Copy image</span>
       </p>
-      <p className="mt-3 text-center text-[15px] text-muted-foreground tabular-nums">
-        {info && `${info.secs.toFixed(1)} seconds · ${info.madeWidth} × ${info.madeHeight} · `}
-        {kb(gif.file.size)}
-      </p>
+      {size}
 
-      <h3 className="mt-8 font-display text-2xl font-extrabold tracking-[-0.02em]">Get it into WhatsApp.</h3>
+      <h3 className="mt-8 text-2xl font-black tracking-[-0.02em]">Get it into WhatsApp.</h3>
       <ol className="mt-4 grid gap-4">
         {[
           ['Copy the moving image', 'Hold the animation → Copy image.'],
@@ -441,7 +468,7 @@ export function StickerReady({ current, made }: { current: Current; made: number
         ))}
       </ol>
 
-      <div className="mt-6 rounded-2xl bg-muted p-4 text-[15px] leading-relaxed">
+      <div className="mt-6 rounded-[1.35rem] bg-muted p-4 text-[15px] leading-relaxed">
         <span className="font-semibold">No “Custom sticker” preview?</span>{' '}
         <span className="text-muted-foreground">WhatsApp skips big files. </span>
         <button type="button" onClick={() => setGif(null)} className="font-semibold underline decoration-brand decoration-[3px] underline-offset-4">

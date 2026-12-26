@@ -3,7 +3,7 @@ import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import toast from 'react-hot-toast'
 import { PixelarticonsDownload } from '#/components/icons/pixelarticons/download'
 import { PixelarticonsReload } from '#/components/icons/pixelarticons/reload'
-import { HERO_CLIPS } from '#/components/converter'
+import { HERO_CLIPS, press } from '#/components/tool-sections'
 import { useGif } from '#/stores/gif'
 import { download, fetchLink } from '#/lib/client'
 import { MAX, clearStickers, deleteSticker, listStickers, restoreStickers } from '#/lib/stickers'
@@ -91,16 +91,16 @@ function HistoryPage() {
     <main className="mx-auto w-full max-w-5xl px-4 pt-10 pb-24 sm:px-6 sm:pt-16">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+          <p className="inline-block -rotate-1 font-hand text-2xl font-bold text-muted-foreground">
             {/* no count until the board has loaded: "0 stickers" for a moment would look like they were lost */}
             {stickers && `${stickers.length} sticker${stickers.length === 1 ? '' : 's'} · `}
             {made > (stickers?.length ?? made) && `${made} made in total · `}
             saved only in this browser
           </p>
-          <h1 className="mt-3 font-display text-[clamp(2.2rem,6vw,3.25rem)] leading-none font-semibold tracking-[-0.03em]">My stickers</h1>
+          <h1 className="mt-1 text-[clamp(2.8rem,8vw,4.5rem)] leading-[0.95] font-black tracking-[-0.045em]">My stickers.</h1>
         </div>
         {!empty && (
-          <button type="button" onClick={clearAll} className="h-10 rounded-full border border-border px-4 text-sm font-semibold text-muted-foreground hover:border-foreground hover:text-foreground">
+          <button type="button" onClick={clearAll} className="btn-pop h-11 rounded-[1.1rem] bg-muted px-4 text-sm font-semibold text-muted-foreground hover:text-foreground">
             Clear all
           </button>
         )}
@@ -108,7 +108,7 @@ function HistoryPage() {
 
       {stickers && stickers.length > 0 && (
         <>
-          <p className="mt-6 inline-flex rounded-full bg-mint px-4 py-1.5 text-sm font-semibold text-mint-ink">
+          <p className="mt-6 inline-flex rounded-full bg-brand-soft px-4 py-1.5 text-sm font-semibold text-brand">
             <span className="pointer-coarse:hidden">Right-click a sticker → Copy image, then paste in WhatsApp</span>
             <span className="hidden pointer-coarse:inline">Hold a sticker → Copy image, then paste in WhatsApp</span>
           </p>
@@ -120,15 +120,15 @@ function HistoryPage() {
                   <img src={`${s.url}#gifdrop.gif`} alt="Your sticker" className={`size-32 object-contain [-webkit-touch-callout:default] sm:size-40 ${DIE_CUT}`} />
                 </div>
                 <div className="mt-4 flex gap-1 opacity-100 transition sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
-                  <button type="button" onClick={() => download(new File([s.blob], `gifdrop-${s.id}.gif`, { type: s.blob.type }))} aria-label="Download" className="grid size-9 place-items-center rounded-full border border-border bg-card hover:border-foreground">
+                  <button type="button" onClick={() => download(new File([s.blob], `gifdrop-${s.id}.gif`, { type: s.blob.type }))} aria-label="Download" className="chip btn-pop grid size-10 place-items-center rounded-full">
                     <PixelarticonsDownload className="size-4" />
                   </button>
                   {s.link && (
-                    <button type="button" onClick={() => reuse(s.link!)} aria-label="Remake from link" className="grid size-9 place-items-center rounded-full border border-border bg-card hover:border-foreground">
+                    <button type="button" onClick={() => reuse(s.link!)} aria-label="Remake from link" className="chip btn-pop grid size-10 place-items-center rounded-full">
                       <PixelarticonsReload className="size-4" />
                     </button>
                   )}
-                  <button type="button" onClick={() => remove(s)} aria-label="Delete" className="grid size-9 place-items-center rounded-full border border-border bg-card text-lg leading-none hover:border-foreground">
+                  <button type="button" onClick={() => remove(s)} aria-label="Delete" className="chip btn-pop grid size-10 place-items-center rounded-full text-lg leading-none font-semibold hover:text-pop">
                     ×
                   </button>
                 </div>
@@ -145,17 +145,18 @@ function HistoryPage() {
 
       {stickers?.length === 0 && (
         // bottomless pit: an empty board still points at the next sticker
-        <section className="relative mt-10 overflow-hidden rounded-3xl border border-border bg-card px-6 py-16 text-center sm:py-24">
+        <section className="relative mt-10 overflow-hidden rounded-[2rem] bg-muted px-6 py-16 text-center sm:py-24">
           <div aria-hidden className="pointer-events-none mb-10 flex flex-wrap justify-center gap-6 sm:gap-10">
             {HERO_CLIPS.map((c, i) => (
               <div key={c.src} className="animate-bob opacity-90" style={scatter(i + 3)}>
-                <video src={c.src} autoPlay loop muted playsInline preload="metadata" className="size-20 rounded-2xl border-4 border-card object-cover shadow-xl sm:size-24" />
+                <video src={c.src} autoPlay loop muted playsInline preload="metadata" className="size-20 rounded-[1.1rem] object-cover shadow-[0_8px_18px_-6px_rgba(0,0,0,0.3)] sm:size-24" />
               </div>
             ))}
           </div>
-          <h2 className="font-display text-3xl font-semibold tracking-[-0.02em]">Your stickers land here.</h2>
+          <p className="inline-block -rotate-2 font-hand text-2xl font-bold text-muted-foreground">nothing yet</p>
+          <h2 className="text-4xl font-black tracking-[-0.03em]">Your stickers land here.</h2>
           <p className="mx-auto mt-3 max-w-sm text-muted-foreground">Every sticker you make is saved on this device, ready to copy into WhatsApp again.</p>
-          <Link to="/" hash="make" className="mt-8 inline-flex h-12 items-center rounded-full bg-foreground px-6 font-semibold text-background hover:bg-black">
+          <Link to="/" hash="make" className={`mt-8 inline-flex h-16 items-center px-8 text-lg ${press.green}`}>
             Make your first sticker →
           </Link>
         </section>
@@ -163,17 +164,17 @@ function HistoryPage() {
 
       {history.length > 0 && (
         <section className="mt-20" aria-labelledby="links">
-          <h2 id="links" className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
+          <h2 id="links" className="text-3xl font-black tracking-[-0.03em]">
             Links you've converted
           </h2>
-          <ul className="mt-4 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <ul className="mt-5 divide-y divide-border overflow-hidden rounded-[1.6rem] bg-muted">
             {history.map((h) => (
               <li key={h.link} className="flex items-center gap-3 py-3 pr-3 pl-5">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm">{h.link}</p>
-                  <p className="font-mono text-[11px] text-dim">{new Date(h.at).toLocaleString()}</p>
+                  <p className="text-xs font-semibold text-dim">{new Date(h.at).toLocaleString()}</p>
                 </div>
-                <button type="button" onClick={() => reuse(h.link)} className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-semibold hover:border-foreground">
+                <button type="button" onClick={() => reuse(h.link)} className={`flex h-10 shrink-0 items-center gap-1.5 rounded-[1.1rem] px-3.5 text-sm ${press.white}`}>
                   <PixelarticonsReload className="size-4" /> <span className="hidden sm:inline">Use again</span>
                 </button>
               </li>

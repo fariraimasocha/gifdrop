@@ -14,7 +14,7 @@ import { PixelarticonsSparkles } from '#/components/icons/pixelarticons/sparkles
 import { Button } from '#/components/ui/button'
 import { fetchLink, reach } from '#/lib/client'
 import { cn } from '#/lib/utils'
-import { Faq, FaqSection, HowSteps, ToolHero, linkField, toolCard } from '#/components/tool-sections'
+import { Faq, FaqSection, HowSteps, ToolHero, WorksWith, goButton, linkField, pasteButton, press, toolCard } from '#/components/tool-sections'
 import type { Photo, Platform, Post, PostVideo, Variant } from '#/lib/downloader'
 
 const isLink = (v: string) => /^https?:\/\/\S+$/i.test(v)
@@ -172,18 +172,28 @@ export function VideoDownloader({ platform, photos }: { platform: Platform; phot
 
   return (
     <main className="relative mx-auto w-full max-w-6xl px-4 pt-8 pb-16 sm:px-6 sm:pt-16">
-      <ToolHero eyebrow="saved it before it got deleted" title="Download any" accent={copy.headline} blurb={copy.blurb} chips={copy.chips} />
+      {found ? (
+        // the result takes over the page, like the sticker editor does
+        <section id="download" aria-label={photos ? 'Photo downloader' : 'Video downloader'} className={cn(toolCard, 'max-w-3xl')}>
+          <Result {...found} onReset={() => setFound(null)} />
+        </section>
+      ) : (
+        <>
+          <ToolHero eyebrow="saved it before it got deleted" title="Download any" accent={copy.headline} blurb={copy.blurb} chips={copy.chips}>
+            <section id="download" aria-label={photos ? 'Photo downloader' : 'Video downloader'} className="scroll-mt-28">
+              <PasteLink copy={copy} onPost={(post, link) => setFound({ post, link })} />
+            </section>
+          </ToolHero>
+          <WorksWith items={['X / Twitter', 'TikTok', 'Instagram', 'no watermark', 'no sign-up']} />
+        </>
+      )}
 
-      <section id="download" aria-label={photos ? 'Photo downloader' : 'Video downloader'} className={cn(toolCard, 'mt-12 max-w-2xl')}>
-        {found ? <Result {...found} onReset={() => setFound(null)} /> : <PasteLink copy={copy} onPost={(post, link) => setFound({ post, link })} />}
-      </section>
-
-      <HowSteps title="From post to camera roll in three steps." steps={copy.how} />
+      <HowSteps title="Post to camera roll. Fast." words={['Copy', 'Paste', 'Save']} steps={copy.how} aside="no watermark, promise" />
 
       <FaqSection items={copy.faq}>
         <Faq q="Can I turn the video into a WhatsApp sticker?">
           Yes.{' '}
-          <Link to="/" hash="make" className="font-semibold text-mint-ink underline underline-offset-4">
+          <Link to="/" hash="make" className="font-bold text-sky underline decoration-2 underline-offset-4">
             Use the sticker maker
           </Link>{' '}
           with the same link.
@@ -242,7 +252,7 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
   return (
     <>
       <form onSubmit={onSubmit} noValidate>
-        <label htmlFor="link" className="mb-2 block text-sm font-semibold">
+        <label htmlFor="link" className="sr-only">
           {copy.label}
         </label>
         <div className={linkField}>
@@ -260,16 +270,16 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
             placeholder={copy.placeholder}
             aria-invalid={!!formState.errors.link || undefined}
             aria-describedby={formState.errors.link ? 'link-error' : undefined}
-            className="h-full min-w-0 flex-1 bg-transparent text-[17px] outline-none placeholder:text-muted-foreground"
+            className="h-full min-w-0 flex-1 bg-transparent text-[17px] font-semibold outline-none placeholder:font-medium placeholder:text-muted-foreground"
             {...register('link')}
           />
           {link ? (
-            <Button type="submit" disabled={busy} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black" aria-label="Find">
+            <Button type="submit" disabled={busy} variant="plain" className={goButton} aria-label="Find">
               {busy ? <PixelarticonsLoader className="animate-spin" /> : <PixelarticonsArrowRight />}
               <span className="hidden sm:inline">Find</span>
             </Button>
           ) : (
-            <Button type="button" onClick={pasteFromClipboard} className="h-12 shrink-0 rounded-full bg-foreground px-6 text-background hover:bg-black">
+            <Button type="button" onClick={pasteFromClipboard} variant="plain" className={pasteButton}>
               <PixelarticonsClipboard /> Paste
             </Button>
           )}
@@ -281,7 +291,7 @@ function PasteLink({ copy, onPost }: { copy: Copy; onPost: (post: Post, link: st
         )}
       </form>
 
-      <p className="mt-4 text-sm text-muted-foreground">{copy.hint}</p>
+      <p className="mt-3 text-sm font-medium text-muted-foreground">{copy.hint}</p>
     </>
   )
 }
@@ -337,7 +347,7 @@ function VideoCard({ post, video, title }: { post: Post; video: PostVideo; title
       {/* no cover image (Instagram): the download fills the row instead of sitting next to an empty box */}
       <div className={cn('grid items-start gap-5', video.thumbnail && 'sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]')}>
         {video.thumbnail && (
-          <div className="relative overflow-hidden rounded-2xl bg-foreground">
+          <div className="relative overflow-hidden rounded-[1.35rem] bg-foreground">
             {/* width/height reserve the right shape before the image loads */}
             <img src={video.thumbnail} alt="" width={best.width || undefined} height={best.height || undefined} className="mx-auto h-auto max-h-80 w-full object-contain" />
             {(isGif || video.duration > 0) && (
@@ -356,20 +366,19 @@ function VideoCard({ post, video, title }: { post: Post; video: PostVideo; title
                 download
                 onClick={() => toast.success('Download started')}
                 className={cn(
-                  'flex h-16 items-center gap-3 rounded-2xl border-2 px-4 transition outline-none focus-visible:ring-4 focus-visible:ring-brand/40',
-                  i === 0
-                    ? 'border-transparent bg-brand shadow-[0_1px_3px_hsl(0_0%_0%/0.2)] hover:bg-[#4fd68d] active:shadow-none'
-                    : 'border-border bg-card hover:border-input',
+                  'flex h-16 items-center gap-3 px-4 outline-none',
+                  // best quality = the glass primary; the rest sit in grey wells
+                  i === 0 ? cn(press.green, '[--glass-r:1.35rem]') : 'btn-pop rounded-[1.35rem] bg-muted hover:bg-[#ebebeb] focus-visible:ring-2 focus-visible:ring-foreground/30',
                 )}
               >
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-2 font-display text-lg leading-tight font-bold">
+                  <span className="flex items-center gap-2 text-lg leading-tight font-black">
                     {isGif ? 'GIF' : v.label || 'Video'}
                     {i === 0 && video.variants.length > 1 && (
-                      <span className="rounded-full bg-foreground px-2 py-0.5 font-sans text-[10px] font-bold tracking-wide text-background uppercase">Best</span>
+                      <span className="rounded-full bg-white/20 px-2 py-0.5 font-sans text-[11px] font-bold">Best</span>
                     )}
                   </span>
-                  <span className={cn('block text-xs font-medium', i === 0 ? 'text-foreground/70' : 'text-muted-foreground')}>
+                  <span className={cn('block text-xs font-medium', i === 0 ? 'text-white/80' : 'text-muted-foreground')}>
                     {['MP4', v.width && v.height ? `${v.width}×${v.height}` : '', v.size ? formatSize(v.size) : ''].filter(Boolean).join(' · ')}
                   </span>
                 </span>
@@ -404,20 +413,20 @@ function PhotoGrid({ post }: { post: Post }) {
       <div className="mb-4 flex items-center justify-between gap-4">
         <h3 className="text-sm font-bold text-muted-foreground">{many ? `${post.photos.length} photos` : 'Photo'}</h3>
         {many && (
-          <Button type="button" onClick={downloadAll} className="rounded-full bg-brand text-foreground shadow-[0_1px_3px_hsl(0_0%_0%/0.2)] hover:bg-[#4fd68d]">
+          <Button type="button" variant="brand" onClick={downloadAll} className="h-11 px-5 [--glass-r:1.1rem]">
             <PixelarticonsDownload /> Download all
           </Button>
         )}
       </div>
       <ul className={cn('grid gap-4', many && 'sm:grid-cols-2')}>
         {post.photos.map((p, i) => (
-          <li key={p.url} className="overflow-hidden rounded-2xl border-2 border-border bg-card">
+          <li key={p.url} className="overflow-hidden rounded-[1.35rem] bg-muted">
             <img src={p.url} alt={`Photo ${i + 1} from the post`} width={p.width || undefined} height={p.height || undefined} loading="lazy" className="h-auto max-h-96 w-full bg-foreground object-contain" />
             <a
               href={fileUrl(post, p, String(i + 1))}
               download
               onClick={() => toast.success('Download started')}
-              className="flex h-14 items-center gap-3 px-4 transition outline-none hover:bg-brand/30 focus-visible:ring-4 focus-visible:ring-brand/40"
+              className="flex h-14 items-center gap-3 px-4 transition-colors outline-none hover:bg-[#ebebeb] focus-visible:ring-2 focus-visible:ring-foreground/30"
             >
               <span className="min-w-0 flex-1 text-xs font-medium text-muted-foreground">
                 {[many ? `Photo ${i + 1}` : 'Photo', p.width && p.height ? `${p.width}×${p.height}` : '', p.size ? formatSize(p.size) : ''].filter(Boolean).join(' · ')}
